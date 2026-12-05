@@ -1,4 +1,4 @@
-D7 DJ Studio / DLoop X D DJ — DJ DaX · Kraków · 1.4.0 Full Pro
+D7 DJ Studio / DLoop X D DJ — DJ DaX · Kraków · 1.4.1 (Full Pro)
 
 ADRESY NA ŻYWO
 Aplikacja:     https://danieldydo-cyber.github.io/super-x-g/dloop.html
@@ -9,7 +9,13 @@ Rozszerzenie:  https://danieldydo-cyber.github.io/super-x-g/downloads/d7-dj-stud
 Windows (exe, za duży na GitHub Pages): folder Drive „D7 DJ Studio / Windows”
 Sync hub:      folder Drive „D7 DJ Studio / 77-Bot-Multitool”
 
-NOWOŚĆ 1.4.0 — Super Studio 77
+NOWOŚĆ 1.4.1 — Hood Remix + Street Set
+- Pro DJ Hood Remix 7:00: karta w DLoop i Super DJ (MP3 320k; teledysk MP4 i teaser otwierają się z sieci — pliki wideo są za duże na paczki).
+- Street Set Loops: 24 oryginalne, syntetyzowane pętle (120/124/128/130 BPM) + 16 one-shotów w banku sampli, Style Core, Smart Ritmus (kit Street Set) i botach / Auto DJ.
+- Super DJ: pełna karta Street Set (odtwarzacz podglądu, 24 pady pętli, 16 padów one-shotów, przyciski Style Core / Smart Ritmus / Bank sampli).
+- Paczki offline (APK, Windows) mają Hood Remix MP3 w środku; ZIP web i rozszerzenie Chrome — link na żywo (żeby zmieścić się w limicie GitHub Pages). Pliki .ogg usunięto z paczek (aplikacja ich nie używa).
+
+POPRZEDNIO 1.4.0 — Super Studio 77
 - Super Mega Looper: 77 slotów (7 banków × 11), Twoje 162 pętle + synteza.
 - Auto Loop Generator: polirytmy Euclidean/swing, bas, staby, voice-FX — zegar Web Workera, nuty na zegarze audio.
 - Gatunki: Techno, Hip-Hop, Minimal, Jungle, Trance, Rasta/DaX DJ, Max Sound G Unit 👽 (ciasny sub + werbel, 0 clipów).
@@ -21,8 +27,8 @@ NOWOŚĆ 1.4.0 — Super Studio 77
 - Play nadal startuje tylko 1 ścieżkę. Jedno okno · ✕ · ⛶ · Esc.
 
 INSTALACJA — ANDROID
-Pobierz D7-DJ-Studio.apk (1.4.0, versionCode 8). Kopia 1.3.3 zostaje jako D7-DJ-Studio-v1.3.3.apk.
-Pakiet com.danieldydo.d7djstudio, podpis debug (nie Sklep Play). Aktualizacja wymaga Twojego kliknięcia.
+Pobierz D7-DJ-Studio.apk (1.4.1, versionCode 9). Kopia 1.4.0 zostaje jako D7-DJ-Studio-v1.4.0.apk (kopia 1.4.1 z numerem wersji: folder Drive Android).
+Pakiet com.danieldydo.d7djstudio, podpis debug (ten sam klucz co 1.4.0, więc aktualizacja nakłada się na starą; nie Sklep Play). Aplikacja nie ma osobnej usługi pierwszoplanowej — dźwięk w tle zależy od Androida; ekran zostaje włączony. Aktualizacja wymaga Twojego kliknięcia.
 
 INSTALACJA — WINDOWS
 Złóż part1+part2 (Polacz-i-uruchom.bat), rozpakuj, D7-DJ-Studio.exe. Aktualizacja też ręcznie z Drive.
