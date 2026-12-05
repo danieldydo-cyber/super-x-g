@@ -7778,5 +7778,15 @@ Aplikacja nie wysyła postów sama — skopiuj tekst i wklej gdzie chcesz.`
 })();
 
 </script>
+<script>
+/* ?hl=style|rit|bank — z superdj.html: przewiń do karty Street Set i podświetl przycisk (bez autostartu) */
+(function(){try{var q=new URLSearchParams(location.search).get('hl');if(!q)return;
+window.addEventListener('load',function(){setTimeout(function(){
+var m={style:'[data-act=styleSet][data-s=street]',rit:'[data-act=ritStreet]',bank:'#streetSetFeat [data-w=samples]'};
+var sec=document.getElementById('streetSetFeat');if(sec)sec.scrollIntoView({block:'start'});
+var b=document.querySelector('#streetSetFeat '+(m[q]||'x').replace('#streetSetFeat ',''));
+if(b){b.classList.add('on');b.style.outline='2px solid #ff2bd6';b.scrollIntoView({block:'center'});}
+},900);});}catch(e){}})();
+</script>
 </body>
 </html>
