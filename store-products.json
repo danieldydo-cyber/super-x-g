@@ -1,0 +1,178 @@
+{
+  "_README": "All apps are FREE / 0 PLN and open for everyone. Support banner is an optional voluntary donation (Wesprzyj dobrowolnie). stripeLink optional.",
+  "currencies": [
+    "PLN",
+    "EUR",
+    "USD"
+  ],
+  "payment": {
+    "blik": "730 377 357",
+    "name": "Daniel Dydo",
+    "bank": "Nest Bank",
+    "iban": "PL45 1870 1045 2083 1058 7576 0001",
+    "bic": "NESBPLPW",
+    "whatsapp": "48730377357"
+  },
+  "products": [
+    {
+      "id": "super-g-final",
+      "name": "Super G FINAL (APK)",
+      "desc": "Super G 🐲: czat AI po polsku ze wszystkimi botami, App Builder, Kali Radio i MilkDrop x777. Android.",
+      "img": "img/store/super-g-final.webp",
+      "demo": "superapp.html",
+      "file": "D7-SuperApp.apk",
+      "price": {
+        "PLN": 0,
+        "EUR": 0,
+        "USD": 0
+      },
+      "priceIsPlaceholder": false,
+      "stripeLink": "",
+      "free": true
+    },
+    {
+      "id": "d7-dj-one",
+      "name": "D7 DJ ONE (APK)",
+      "desc": "Aplikacja DJ online: decki, radio, efekty, MilkDrop. Android + web.",
+      "img": "img/store/d7-dj-one.webp",
+      "demo": "app.html",
+      "file": "downloads/D7-DJ-Studio.apk",
+      "price": {
+        "PLN": 0,
+        "EUR": 0,
+        "USD": 0
+      },
+      "priceIsPlaceholder": false,
+      "stripeLink": "",
+      "free": true
+    },
+    {
+      "id": "dd-dj-7777777",
+      "name": "DD DJ 7777777 · Kali Radio",
+      "desc": "Odtwarzacz radia trance / psy z wizualizacją — jeden plik HTML.",
+      "img": "img/store/dd-dj-7777777.webp",
+      "demo": "dloop.html",
+      "file": null,
+      "price": {
+        "PLN": 0,
+        "EUR": 0,
+        "USD": 0
+      },
+      "priceIsPlaceholder": false,
+      "stripeLink": "",
+      "free": true
+    },
+    {
+      "id": "mc707-companion",
+      "name": "MC707 Companion / D7 SUPER",
+      "desc": "Aplikacja towarzysząca do Roland MC-707 i pakietu D7 DJ.",
+      "img": "img/store/mc707-companion.webp",
+      "demo": "super.html",
+      "file": null,
+      "price": {
+        "PLN": 0,
+        "EUR": 0,
+        "USD": 0
+      },
+      "priceIsPlaceholder": false,
+      "stripeLink": "",
+      "free": true
+    },
+    {
+      "id": "ddj-pro-fly",
+      "name": "DDJ Pro Fly (web)",
+      "desc": "DJ Pro Fly w przeglądarce: 2 decki, MilkDrop, techno i trance.",
+      "img": "img/store/ddj-pro-fly.webp",
+      "demo": "index.html",
+      "file": "downloads/D7-DJ-Studio-web.zip",
+      "price": {
+        "PLN": 0,
+        "EUR": 0,
+        "USD": 0
+      },
+      "priceIsPlaceholder": false,
+      "stripeLink": "",
+      "free": true
+    },
+    {
+      "id": "kali-radio",
+      "name": "Kali Radio Live",
+      "desc": "Radio internetowe z wizualizacją na żywo (PRO8 Fluid).",
+      "img": "img/store/kali-radio.webp",
+      "demo": "kali-live.html",
+      "file": null,
+      "price": {
+        "PLN": 0,
+        "EUR": 0,
+        "USD": 0
+      },
+      "priceIsPlaceholder": false,
+      "stripeLink": "",
+      "free": true
+    },
+    {
+      "id": "super-x-dj",
+      "name": "Super X DJ FINAL (APK)",
+      "desc": "Super X DJ: aplikacja DJ na Androida + wersja na Maca (zip).",
+      "img": "img/store/super-x-dj.webp",
+      "demo": "dloop.html",
+      "file": "downloads/D7-DJ-Studio.apk",
+      "price": {
+        "PLN": 0,
+        "EUR": 0,
+        "USD": 0
+      },
+      "priceIsPlaceholder": false,
+      "stripeLink": "",
+      "free": true
+    },
+    {
+      "id": "hiphop-x",
+      "name": "Super G DJ HIPHOP X (APK)",
+      "desc": "Aplikacja DJ hip-hop z botem Super G.",
+      "img": "img/store/hiphop-x.webp",
+      "demo": "hiphopx.html",
+      "file": "downloads/Super-G-DJ-HIPHOP-X.apk",
+      "price": {
+        "PLN": 0,
+        "EUR": 0,
+        "USD": 0
+      },
+      "priceIsPlaceholder": false,
+      "stripeLink": "",
+      "free": true
+    },
+    {
+      "id": "universal-bots",
+      "name": "D7 Universal Bots (APK)",
+      "desc": "Wszystkie boty D7 w jednej aplikacji: czat, relay, pamięć.",
+      "img": "img/store/universal-bots.webp",
+      "demo": "bots.html",
+      "file": "downloads/D7-DJ-Studio.apk",
+      "price": {
+        "PLN": 0,
+        "EUR": 0,
+        "USD": 0
+      },
+      "priceIsPlaceholder": false,
+      "stripeLink": "",
+      "free": true
+    },
+    {
+      "id": "d77-studio",
+      "name": "D77 Studio (APK)",
+      "desc": "D77 Studio / Super Pro DJ — studio na Androida i Maca.",
+      "img": "img/store/d77-studio.webp",
+      "demo": "g-dj-super-pro.html",
+      "file": "downloads/D7-DJ-Studio.apk",
+      "price": {
+        "PLN": 0,
+        "EUR": 0,
+        "USD": 0
+      },
+      "priceIsPlaceholder": false,
+      "stripeLink": "",
+      "free": true
+    }
+  ]
+}
