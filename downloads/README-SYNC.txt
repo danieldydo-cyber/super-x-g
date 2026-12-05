@@ -1,10 +1,10 @@
-D7 DJ Studio — 77-Bot-Multitool / sync hub · 1.4.1
+D7 DJ Studio — 77-Bot-Multitool / sync hub · 1.4.2
 
 Ten folder na Google Drive to centralny hub pobierania i sprawdzania wersji.
 Drive NIE instaluje automatycznie aktualizacji na telefonie ani Windows —
 zawsze potrzebne jest Twoje kliknięcie (zainstaluj APK / złóż ZIP).
 
-Aplikacja: 1.4.1   Android versionCode: 9   PWA: d7dj-v1.4.4
+Aplikacja: 1.4.2   Android versionCode: 10   PWA: d7dj-v1.4.8
 Pakiet: com.danieldydo.d7djstudio
 
 ADRESY NA ŻYWO

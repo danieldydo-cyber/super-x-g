@@ -29,4 +29,5 @@ function sched(){var sp=60/$('bpm').value/4;while(next<ac.currentTime+.1){var i=
 $('gp').onclick=function(){init();ac.resume();if(timer)return;next=ac.currentTime+.05;timer=setInterval(sched,25)};
 $('gs').onclick=function(){clearInterval(timer);timer=null};$('gr').onclick=newPat;$('bpm').oninput=function(){$('bv').textContent=this.value};
 function draw(){var c=$('cv'),x=c.getContext('2d'),d=new Uint8Array(an.frequencyBinCount),w=c.width=c.clientWidth,h=c.height=180;(function f(){requestAnimationFrame(f);an.getByteFrequencyData(d);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(0,0,w,h);var n=128,bw=w/n;for(var i=0;i<n;i++){var v=d[i]/255;x.fillStyle='hsl('+(180+i*1.5+performance.now()/30)%360+',90%,'+(30+v*40)+'%)';x.fillRect(i*bw,h-v*h,bw-1,v*h)}})()}
-</script></html>
+</script><script defer src="js/d7-zaplac.js?v=1"></script>
+</html>

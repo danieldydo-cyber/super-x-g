@@ -1,4 +1,4 @@
-D7 DJ Studio / DLoop X D DJ — DJ DaX · Kraków · 1.4.1 (Full Pro)
+D7 DJ Studio / DLoop X D DJ — DJ DaX · Kraków · 1.4.2 (Full Pro + Zapłać / Wesprzyj)
 
 ADRESY NA ŻYWO
 Aplikacja:     https://danieldydo-cyber.github.io/super-x-g/dloop.html
@@ -9,7 +9,7 @@ Rozszerzenie:  https://danieldydo-cyber.github.io/super-x-g/downloads/d7-dj-stud
 Windows (exe, za duży na GitHub Pages): folder Drive „D7 DJ Studio / Windows”
 Sync hub:      folder Drive „D7 DJ Studio / 77-Bot-Multitool”
 
-NOWOŚĆ 1.4.1 — Hood Remix + Street Set
+NOWOŚĆ 1.4.2 — panel Zapłać / Wesprzyj (BLIK 730 377 357, QR, przelew Nest Bank). Poprzednio 1.4.1 — Hood Remix + Street Set
 - Pro DJ Hood Remix 7:00: karta w DLoop i Super DJ (MP3 320k; teledysk MP4 i teaser otwierają się z sieci — pliki wideo są za duże na paczki).
 - Street Set Loops: 24 oryginalne, syntetyzowane pętle (120/124/128/130 BPM) + 16 one-shotów w banku sampli, Style Core, Smart Ritmus (kit Street Set) i botach / Auto DJ.
 - Super DJ: pełna karta Street Set (odtwarzacz podglądu, 24 pady pętli, 16 padów one-shotów, przyciski Style Core / Smart Ritmus / Bank sampli).
@@ -27,7 +27,7 @@ POPRZEDNIO 1.4.0 — Super Studio 77
 - Play nadal startuje tylko 1 ścieżkę. Jedno okno · ✕ · ⛶ · Esc.
 
 INSTALACJA — ANDROID
-Pobierz D7-DJ-Studio.apk (1.4.1, versionCode 9). Kopia 1.4.0 zostaje jako D7-DJ-Studio-v1.4.0.apk (kopia 1.4.1 z numerem wersji: folder Drive Android).
+Pobierz D7-DJ-Studio.apk (1.4.2, versionCode 10) z Dysku (Android), jeśli jest już wrzucony. Kopie 1.4.1 i 1.4.0 zostają na Dysku. Na GitHub Pages nie dokładam kolejnego dużego APK (limit ~1 GB).
 Pakiet com.danieldydo.d7djstudio, podpis debug (ten sam klucz co 1.4.0, więc aktualizacja nakłada się na starą; nie Sklep Play). Aplikacja nie ma osobnej usługi pierwszoplanowej — dźwięk w tle zależy od Androida; ekran zostaje włączony. Aktualizacja wymaga Twojego kliknięcia.
 
 INSTALACJA — WINDOWS

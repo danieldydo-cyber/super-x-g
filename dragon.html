@@ -100,4 +100,5 @@ $('go').onclick=function(){ac.resume();this.remove();var d=document.documentElem
 // silent fallback beat so visuals move before a source is chosen
 var demo=ac.createOscillator(),dg=ac.createGain();dg.gain.value=0;demo.frequency.value=50;demo.connect(dg);dg.connect(an);demo.start();setInterval(function(){if(au.paused&&plain.paused&&!micS){var t=ac.currentTime;dg.gain.setValueAtTime(.8,t);dg.gain.exponentialRampToValueAtTime(.001,t+.2)}},500);
 refreshKeys();drawP();requestAnimationFrame(loop)})();
-</script><script src="js/dragon-extra.js"></script><script src="js/dragon-yt.js"></script><script src="js/dragon-rec.js"></script><script src="js/dragon-post.js"></script><script src="js/dragon-bl.js"></script><script src="js/dragon-guard.js"></script><script src="js/dragon-recq.js"></script></body></html>
+</script><script src="js/dragon-extra.js"></script><script src="js/dragon-yt.js"></script><script src="js/dragon-rec.js"></script><script src="js/dragon-post.js"></script><script src="js/dragon-bl.js"></script><script src="js/dragon-guard.js"></script><script src="js/dragon-recq.js"></script><script defer src="js/d7-zaplac.js?v=1"></script>
+</body></html>

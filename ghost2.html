@@ -69,4 +69,5 @@ fetch('stations.json').then(function(r){return r.json()}).then(function(j){ST=j.
 function cp(t,m){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('cM').textContent='✓ '+m},function(){$('cM').textContent=t})}$('cB').onclick=function(){cp('730377357','skopiowano numer')};$('cI').onclick=function(){cp('PL45187010452083105875760001','skopiowano IBAN')};
 try{if('serviceWorker' in navigator&&!navigator.serviceWorker.controller)navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
 })();
-</script></body></html>
+</script><script defer src="js/d7-zaplac.js?v=1"></script>
+</body></html>

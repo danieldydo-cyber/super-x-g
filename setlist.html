@@ -38,4 +38,5 @@ $('clr').onclick=function(){if(confirm('Usunąć wszystkie tracki?')){S.tracks=[
 $('exp').onclick=function(){var o=S.name+'\nDJ DaX 🐲\n'+'='.repeat(30)+'\n';S.tracks.forEach(function(t,i){o+=(i+1)+'. '+t.title+' | '+(t.bpm||'-')+' BPM | '+(t.key||'-')+' | '+fd(t.dur)+'\n'});o+='='.repeat(30)+'\nŁącznie: '+$('tot').textContent+' ('+S.tracks.length+' tracków)\n';
 var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o],{type:'text/plain;charset=utf-8'}));a.download=(S.name.replace(/[^\w\-]+/g,'_')||'setlist')+'.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)};
 render();
-</script></body></html>
+</script><script defer src="js/d7-zaplac.js?v=1"></script>
+</body></html>

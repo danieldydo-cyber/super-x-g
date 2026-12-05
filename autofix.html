@@ -5,4 +5,5 @@ function show(r){o.textContent='Stan: '+GXCore.state+'\nCzas: '+r.at+'\nWersja l
 run.onclick=function(){o.textContent='⏳';GXCore.run().then(show)};setTimeout(function(){GXCore.run().then(show)},300);
 clr.onclick=async function(){var n=0;for(var k of await caches.keys()){if(!/webllm|transformers/.test(k)){await caches.delete(k);n++}}o.textContent='🧹 Usunięto '+n+' cache. Model AI zachowany.'};
 upd.onclick=async function(){var r=await navigator.serviceWorker.getRegistrations();r.forEach(function(x){x.update()});o.textContent='🔄 Sprawdzono aktualizacje SW ('+r.length+').'};
-</script></body></html>
+</script><script defer src="js/d7-zaplac.js?v=1"></script>
+</body></html>

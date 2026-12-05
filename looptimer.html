@@ -40,4 +40,5 @@ $('go').onclick=function(){if(run){run=false;clearInterval(timer);$('go').textCo
 if(!P().ok){alert('Podaj BPM 20–300 i takty > 0');return}
 ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume();run=true;beat=0;q=[];nextT=ac.currentTime+.08;timer=setInterval(sched,25);sched();$('go').textContent='■ Stop';requestAnimationFrame(draw)};
 calc();
-</script></body></html>
+</script><script defer src="js/d7-zaplac.js?v=1"></script>
+</body></html>

@@ -35,4 +35,5 @@ document.querySelectorAll("a.tile[data-check]").forEach(function(el){
 var t=document.querySelector("a.tile[data-tunnel]");
 var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},6000);
 fetch(t.href,{mode:"no-cors",signal:ctl.signal}).then(function(){clearTimeout(to);set(t,"up","odpowiada (nieweryfikowalne)")}).catch(function(){set(t,"","może być offline, użyj stałego linku")});
-</script></body></html>
+</script><script defer src="js/d7-zaplac.js?v=1"></script>
+</body></html>

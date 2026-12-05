@@ -244,4 +244,5 @@ $('mbMic').onclick=()=>{if(!SR)return say('b','Rozpoznawanie mowy niedostępne (
 rec.onresult=e=>handle(e.results[e.results.length-1][0].transcript);rec.onend=()=>{rec=null;$('mbMic').classList.remove('on');};rec.onerror=e=>say('b','Mikrofon: '+e.error);rec.start();$('mbMic').classList.add('on');say('b','Słucham… 🎤');};
 window.gdj.chat=handle;
 say('b','Cześć! Tu Multibot G. Napisz "pomoc" żeby zobaczyć komendy.');
-</script></body></html>
+</script><script defer src="js/d7-zaplac.js?v=1"></script>
+</body></html>

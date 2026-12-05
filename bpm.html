@@ -31,4 +31,5 @@ $('pad').addEventListener('pointerdown',function(e){e.preventDefault();tap()});
 document.addEventListener('keydown',function(e){if((e.code==='Space'||e.code==='Enter')&&e.target.tagName!=='BUTTON'){e.preventDefault();tap()}});
 $('reset').onclick=function(){t=[];bpm=0;$('info').textContent='Zresetowano. Stuknij min. 2 razy';show()};
 $('half').onclick=function(){if(bpm){bpm/=2;show()}};$('dbl').onclick=function(){if(bpm){bpm*=2;show()}};show();
-</script></body></html>
+</script><script defer src="js/d7-zaplac.js?v=1"></script>
+</body></html>

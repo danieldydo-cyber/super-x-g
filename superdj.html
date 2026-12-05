@@ -704,5 +704,6 @@ window.SDJ={S,LOOPS,MAGIC,MAR,AGENTS,PADS,CH,M,FIX,ERR,get ctx(){return ctx},ini
 /* Street Set pads: preview only (no mixer layers, no autoplay) */
 ACT.ssPad=b=>{const a=document.getElementById('streetSetAudio');const src=b&&b.getAttribute('data-src');if(!a||!src)return;a.src=src;a.preload='auto';a.play().catch(()=>{});};
 </script>
+<script defer src="js/d7-zaplac.js?v=1"></script>
 </body>
 </html>

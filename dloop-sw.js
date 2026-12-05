@@ -1,5 +1,5 @@
 /* D7 DJ Studio service worker — shell + runtime cache for samples. */
-const VER = 'd7dj-v1.4.7';
+const VER = 'd7dj-v1.4.8';
 const SHELL = [
   './dloop.html',
   './superdj.html',
@@ -7,6 +7,7 @@ const SHELL = [
   './icon-192.png',
   './icon-512.png',
   './d7-dj-studio.webmanifest',
+  './js/d7-zaplac.js',
   './dloop/samples/manifest.json'
 ];
 self.addEventListener('install', ev => {
