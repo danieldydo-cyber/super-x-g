@@ -1,5 +1,5 @@
 /* D7 DJ Studio service worker — shell + runtime cache for samples. */
-const VER = 'd7dj-v1.4.8';
+const VER = 'd7dj-v1.4.9';
 const SHELL = [
   './dloop.html',
   './superdj.html',
