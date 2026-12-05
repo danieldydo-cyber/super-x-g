@@ -162,9 +162,11 @@ nav .nav-g>i, #g7Launch .g7-g>i, .g7-modes-groups .g7-g>i{font-style:normal;font
 .gdj-nm{font-size:10px;max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 4px}
 
 
-#hoodRemixFeat{margin:12px 16px 16px;padding:12px 14px;border:1px solid #2a2a4d;border-radius:12px;background:#10101c}
-#hoodRemixFeat audio,#hoodRemixFeat video{width:100%;max-width:100%;margin:8px 0;border-radius:8px;background:#000}
-#hoodRemixFeat .gdj-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+#hoodRemixFeat,#streetSetFeat{margin:12px 16px 16px;padding:12px 14px;border:1px solid #2a2a4d;border-radius:12px;background:#10101c}
+#hoodRemixFeat audio,#hoodRemixFeat video,#streetSetFeat audio{width:100%;max-width:100%;margin:8px 0;border-radius:8px;background:#000}
+#hoodRemixFeat .gdj-head,#streetSetFeat .gdj-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+#streetSetFeat .ss-pads{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin:8px 0}
+#streetSetFeat .ss-pads button{width:100%;white-space:normal;font-size:11px;line-height:1.25;padding:7px 6px}
 
 </style>
 </head>
@@ -209,6 +211,7 @@ nav .nav-g>i, #g7Launch .g7-g>i, .g7-modes-groups .g7-g>i{font-style:normal;font
     <button data-act="open" data-w="av">👁 7 AV Holo</button>
     <button data-act="open" data-w="clip">🎬 Video + Long Set</button>
     <a href="#hoodRemixFeat"><button type="button">🕶 Pro DJ Hood Remix</button></a>
+    <a href="#streetSetFeat"><button type="button">🚦 Street Set Loops</button></a>
   </div>
   <div class="nav-g" data-g="sprzet"><i>Sprzęt</i>
     <button data-act="open" data-w="hw">🎛️ Akai / Roland / Novation / Nova</button>
@@ -247,6 +250,31 @@ nav .nav-g>i, #g7Launch .g7-g>i, .g7-modes-groups .g7-g>i{font-style:normal;font
     <a id="hoodRemixWav" href="https://drive.google.com/drive/folders/1C9gZvN8Flzf9A6gqOwLaeLstcI-qCvdo" target="_blank" rel="noopener"><button type="button">⬇ WAV 24-bit / FLAC (Google Drive)</button></a>
   </div>
 </section>
+
+<section id="streetSetFeat" class="gdj-panel pro-panel">
+  <div class="gdj-head">
+    <b class="pro-brand">DJ DaX · Street Set Loops</b>
+    <span class="muted">24 pętle · 16 one-shotów · 120–130 BPM · synteza oryginalna</span>
+  </div>
+  <p class="muted">Oryginalny pakiet w klimacie street / live DJ set: hip-hop (energia Kali), Berlin techno i trance, hood drums, 808 sub, snare, hats, perkusja, bas, staby i FX. Czysta synteza na boxie (numpy + ffmpeg) — bez cudzych nagrań z LIVE i bez płatnego AI. Pętle są w banku sampli, Style Core, padach, Smart Ritmus (kit Street Set) oraz na liście botów / Auto DJ. Play na górze nadal startuje tylko 1 ścieżkę — to osobny odtwarzacz.</p>
+  <audio id="streetSetAudio" controls preload="none" src="street-set/DJ_DaX_Street_Set_Preview.mp3"></audio>
+  <div class="row">
+    <a href="street-set/DJ_DaX_Street_Set_Preview.mp3" download="DJ_DaX_Street_Set_Preview.mp3"><button type="button">⬇️ Preview MP3 320k (1:00 · 128 BPM)</button></a>
+    <a id="streetSetZip" href="https://drive.google.com/drive/folders/1A5h32pLHlEJaXgoYkwPZzs-Ua_zI3qr5" target="_blank" rel="noopener"><button type="button">⬇ Pakiet WAV 24-bit / MP3 / OGG (Google Drive)</button></a>
+    <button type="button" data-act="styleSet" data-s="street">🎨 Style Core · Street Set</button>
+    <button type="button" data-act="ritStreet">🥁 Smart Ritmus · Street Set 128</button>
+    <button type="button" data-act="open" data-w="samples">📦 Bank sampli</button>
+  </div>
+  <p class="muted" style="margin-top:10px"><b>Pady pętli (24)</b> — kliknięcie gra podgląd w odtwarzaczu powyżej, bez ruszania głównego Play.</p>
+  <div class="ss-pads" id="streetSetLoopPads">
+    <button type="button" data-act="ssPad" data-src="dloop/samples/loops/163_street_kali_kick_groove.mp3" data-name="DJ DaX Street Set Kali Kick Groove" title="DJ DaX Street Set Kali Kick Groove · 120 BPM · 4 takty">Kali Kick Groove<br><span class="muted">120 BPM · 4t</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/loops/164_street_kali_808_sub.mp3" data-name="DJ DaX Street Set Kali 808 Sub" title="DJ DaX Street Set Kali 808 Sub · 120 BPM · 4 takty">Kali 808 Sub<br><span class="muted">120 BPM · 4t</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/loops/165_street_kali_hats.mp3" data-name="DJ DaX Street Set Kali Hats" title="DJ DaX Street Set Kali Hats · 120 BPM · 4 takty">Kali Hats<br><span class="muted">120 BPM · 4t</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/loops/166_street_kali_snare_clap.mp3" data-name="DJ DaX Street Set Kali Snare Clap" title="DJ DaX Street Set Kali Snare Clap · 120 BPM · 4 takty">Kali Snare Clap<br><span class="muted">120 BPM · 4t</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/loops/167_street_kali_bassline.mp3" data-name="DJ DaX Street Set Kali Bassline" title="DJ DaX Street Set Kali Bassline · 120 BPM · 4 takty">Kali Bassline<br><span class="muted">120 BPM · 4t</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/loops/168_street_live_groove.mp3" data-name="DJ DaX Street Set Live Groove" title="DJ DaX Street Set Live Groove · 124 BPM · 4 takty">Live Groove<br><span class="muted">124 BPM · 4t</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/loops/169_street_percussion.mp3" data-name="DJ DaX Street Set Percussion" title="DJ DaX Street Set Percussion · 124 BPM · 4 takty">Percussion<br><span class="muted">124 BPM · 4t</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/loops/170_street_street_bass.mp3" data-name="DJ DaX Street Set Street Bass" title="DJ DaX Street Set Street Bass · 124 BPM · 4 takty">Street Bass<br><span class="muted">124 BPM · 4t</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/loops/171_street_shaker_ride.mp3" data-name="DJ DaX Street Set Shaker Ride" title="DJ DaX Street Set Shaker Ride · 124 BPM · 4 takty">Shaker Ride<br><span class="muted">124 BPM · 4t</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/loops/172_street_berlin_kick.mp3" data-name="DJ DaX Street Set Berlin Kick" title="DJ DaX Street Set Berlin Kick · 128 BPM · 4 takty">Berlin Kick<br><span class="muted">128 BPM · 4t</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/loops/173_street_berlin_hats.mp3" data-name="DJ DaX Street Set Berlin Hats" title="DJ DaX Street Set Berlin Hats · 128 BPM · 4 takty">Berlin Hats<br><span class="muted">128 BPM · 4t</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/loops/174_street_acid_bass.mp3" data-name="DJ DaX Street Set Acid Bass" title="DJ DaX Street Set Acid Bass · 128 BPM · 4 takty">Acid Bass<br><span class="muted">128 BPM · 4t</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/loops/175_street_techno_offbeat.mp3" data-name="DJ DaX Street Set Techno Offbeat" title="DJ DaX Street Set Techno Offbeat · 128 BPM · 4 takty">Techno Offbeat<br><span class="muted">128 BPM · 4t</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/loops/176_street_synth_stabs.mp3" data-name="DJ DaX Street Set Synth Stabs" title="DJ DaX Street Set Synth Stabs · 128 BPM · 4 takty">Synth Stabs<br><span class="muted">128 BPM · 4t</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/loops/177_street_sub_pulse.mp3" data-name="DJ DaX Street Set Sub Pulse" title="DJ DaX Street Set Sub Pulse · 128 BPM · 4 takty">Sub Pulse<br><span class="muted">128 BPM · 4t</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/loops/178_street_berlin_groove.mp3" data-name="DJ DaX Street Set Berlin Groove" title="DJ DaX Street Set Berlin Groove · 128 BPM · 8 takty">Berlin Groove<br><span class="muted">128 BPM · 8t</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/loops/179_street_clap_room.mp3" data-name="DJ DaX Street Set Clap Room" title="DJ DaX Street Set Clap Room · 128 BPM · 4 takty">Clap Room<br><span class="muted">128 BPM · 4t</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/loops/180_street_hood_drums.mp3" data-name="DJ DaX Street Set Hood Drums" title="DJ DaX Street Set Hood Drums · 130 BPM · 4 takty">Hood Drums<br><span class="muted">130 BPM · 4t</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/loops/181_street_hood_808.mp3" data-name="DJ DaX Street Set Hood 808" title="DJ DaX Street Set Hood 808 · 130 BPM · 4 takty">Hood 808<br><span class="muted">130 BPM · 4t</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/loops/182_street_trance_arp.mp3" data-name="DJ DaX Street Set Trance Arp" title="DJ DaX Street Set Trance Arp · 130 BPM · 4 takty">Trance Arp<br><span class="muted">130 BPM · 4t</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/loops/183_street_trance_pad.mp3" data-name="DJ DaX Street Set Trance Pad" title="DJ DaX Street Set Trance Pad · 130 BPM · 8 takty">Trance Pad<br><span class="muted">130 BPM · 8t</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/loops/184_street_trance_stab.mp3" data-name="DJ DaX Street Set Trance Stab" title="DJ DaX Street Set Trance Stab · 130 BPM · 4 takty">Trance Stab<br><span class="muted">130 BPM · 4t</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/loops/185_street_riser_fx.mp3" data-name="DJ DaX Street Set Riser FX" title="DJ DaX Street Set Riser FX · 128 BPM · 4 takty">Riser FX<br><span class="muted">128 BPM · 4t</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/loops/186_street_sweep_fx.mp3" data-name="DJ DaX Street Set Sweep FX" title="DJ DaX Street Set Sweep FX · 128 BPM · 4 takty">Sweep FX<br><span class="muted">128 BPM · 4t</span></button>
+  </div>
+  <p class="muted"><b>Pady rytmu / one-shoty (16)</b> — plastry do Smart Ritmus (kit Street Set).</p>
+  <div class="ss-pads" id="streetSetShotPads">
+    <button type="button" data-act="ssPad" data-src="dloop/samples/oneshots/street_os01_kick.mp3" data-name="DJ DaX Street Set Kick" title="DJ DaX Street Set Kick · kick">Kick<br><span class="muted">kick</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/oneshots/street_os02_kick_hard.mp3" data-name="DJ DaX Street Set Kick Hard" title="DJ DaX Street Set Kick Hard · kick">Kick Hard<br><span class="muted">kick</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/oneshots/street_os03_snare.mp3" data-name="DJ DaX Street Set Snare" title="DJ DaX Street Set Snare · snare">Snare<br><span class="muted">snare</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/oneshots/street_os04_clap.mp3" data-name="DJ DaX Street Set Clap" title="DJ DaX Street Set Clap · clap">Clap<br><span class="muted">clap</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/oneshots/street_os05_hat_closed.mp3" data-name="DJ DaX Street Set Hat Closed" title="DJ DaX Street Set Hat Closed · hat">Hat Closed<br><span class="muted">hat</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/oneshots/street_os06_hat_open.mp3" data-name="DJ DaX Street Set Hat Open" title="DJ DaX Street Set Hat Open · hat">Hat Open<br><span class="muted">hat</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/oneshots/street_os07_perc_rim.mp3" data-name="DJ DaX Street Set Perc Rim" title="DJ DaX Street Set Perc Rim · perc">Perc Rim<br><span class="muted">perc</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/oneshots/street_os08_tom.mp3" data-name="DJ DaX Street Set Tom" title="DJ DaX Street Set Tom · perc">Tom<br><span class="muted">perc</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/oneshots/street_os09_shaker.mp3" data-name="DJ DaX Street Set Shaker" title="DJ DaX Street Set Shaker · perc">Shaker<br><span class="muted">perc</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/oneshots/street_os10_808.mp3" data-name="DJ DaX Street Set 808 Hit" title="DJ DaX Street Set 808 Hit · 808">808 Hit<br><span class="muted">808</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/oneshots/street_os11_subhit.mp3" data-name="DJ DaX Street Set Sub Hit" title="DJ DaX Street Set Sub Hit · kick">Sub Hit<br><span class="muted">kick</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/oneshots/street_os12_stab.mp3" data-name="DJ DaX Street Set Stab" title="DJ DaX Street Set Stab · stab">Stab<br><span class="muted">stab</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/oneshots/street_os13_impact.mp3" data-name="DJ DaX Street Set Impact" title="DJ DaX Street Set Impact · fx">Impact<br><span class="muted">fx</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/oneshots/street_os14_riser_short.mp3" data-name="DJ DaX Street Set Riser Short" title="DJ DaX Street Set Riser Short · fx">Riser Short<br><span class="muted">fx</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/oneshots/street_os15_cowbell.mp3" data-name="DJ DaX Street Set Perc Bell" title="DJ DaX Street Set Perc Bell · perc">Perc Bell<br><span class="muted">perc</span></button><button type="button" data-act="ssPad" data-src="dloop/samples/oneshots/street_os16_crash.mp3" data-name="DJ DaX Street Set Crash" title="DJ DaX Street Set Crash · fx">Crash<br><span class="muted">fx</span></button>
+  </div>
+</section>
+
 
 <main>
   <div class="row"><b>Mixer 28 · sample / loop / FX</b><span class="muted" id="loadInfo">— wczytywanie sampli z TikTok @daxdj27…</span>
@@ -293,7 +321,8 @@ const STYLES=[
   {id:'hiphop',n:'Hip-Hop / Rap',bpm:96,q:'hip ?hop|rap'},
   {id:'dark',n:'Dark / Hood',bpm:130,q:'dark|devil|diabel|hood|wolf'},
   {id:'krakow',n:'Kraków / KRK',bpm:128,q:'krak|cracovia|wis|krk'},
-  {id:'birthday',n:'Maria 19 Birthday',bpm:128,q:'birth|maria|marysia|marja'}
+  {id:'birthday',n:'Maria 19 Birthday',bpm:128,q:'birth|maria|marysia|marja'},
+  {id:'street',n:'Street Set / Live DJ',bpm:128,q:'street set|street|kali|berlin'}
 ];
 const CORE=[
   {id:'style',e:'🎨',n:'Style Core',d:'Gatunki i presety stylu z Twoich pętli + BPM'},
@@ -575,11 +604,11 @@ function maxWin(el){
 }
 
 defWin('mixer','🎚 Mixer 28 · sample / loop / FX','<p class="muted">28 kanałów jest na stronie głównej — tu ten sam mikser w oknie (pełny ekran ⛶). Na kanał: filtr, delay, reverb, bitcrush, mute/solo, pan, fader.</p><div class="mixer" id="mix2"></div>',()=>{const a=$('#mix'),b=$('#mix2'); if(a&&b) b.innerHTML=a.innerHTML});
-defWin('core','🧬 7 Core · generatory DLoop X D DJ', `<p class="muted">Siedem rdzeni D7 DJ Studio. Działają z Twoimi samplami i syntezą Web Audio (bez płatnego AI).</p><div class="cards">${CORE.map(c=>`<div class="card"><b>${c.e} ${c.n}</b><div class="muted">${c.d}</div><div class="row"><button data-act="open" data-w="${c.id}">▶ Otwórz</button></div></div>`).join('')}</div><div class="card"><b>✨ Super Power Magic</b><div class="muted">Jeden przycisk: wszystkie 7 Core naraz, nieskończony ewoluujący set z Twoich 162 pętli, auto-styl, FX dropy, holo na pełny ekran, losowe voice hity, zapis WAV.</div><div class="row"><button class="big spm" data-act="spmToggle">▶ Odpal Super Power Magic</button></div></div>`);
+defWin('core','🧬 7 Core · generatory DLoop X D DJ', `<p class="muted">Siedem rdzeni D7 DJ Studio. Działają z Twoimi samplami i syntezą Web Audio (bez płatnego AI).</p><div class="cards">${CORE.map(c=>`<div class="card"><b>${c.e} ${c.n}</b><div class="muted">${c.d}</div><div class="row"><button data-act="open" data-w="${c.id}">▶ Otwórz</button></div></div>`).join('')}</div><div class="card"><b>✨ Super Power Magic</b><div class="muted">Jeden przycisk: wszystkie 7 Core naraz, nieskończony ewoluujący set z Twoich 162 pętli + Street Set, auto-styl, FX dropy, holo na pełny ekran, losowe voice hity, zapis WAV.</div><div class="row"><button class="big spm" data-act="spmToggle">▶ Odpal Super Power Magic</button></div></div>`);
 defWin('style','🎨 Style Core', `<p class="muted">Ustawia BPM, ładuje pętle w danym stylu na 8 pierwszych kanałów i odpala je od następnego taktu.</p><div class="cards">${STYLES.map(s=>`<div class="card"><b>${s.n}</b><div class="muted">${s.bpm} BPM</div><div class="row"><button data-act="styleSet" data-s="${s.id}">⚡ Generuj zestaw</button></div></div>`).join('')}</div>`);
 defWin('rhythm','🥁 Rhythmic Magic Beat', `
   <p class="muted">16 kroków zsynchronizowanych z BPM. Kit: synteza w stylu sprzętowym albo Twoje one-shoty.</p>
-  <div class="row">Kit <select id="kit"><option value="roland">Roland-style</option><option value="akai">Akai-style</option><option value="novation">Novation-style</option><option value="nova">Nova-style</option><option value="samples">One-shoty DaX</option></select>
+  <div class="row">Kit <select id="kit"><option value="roland">Roland-style</option><option value="akai">Akai-style</option><option value="novation">Novation-style</option><option value="nova">Nova-style</option><option value="samples">One-shoty DaX</option><option value="street">Street Set</option></select>
   Swing <input id="swing" type="range" min="0" max="0.4" step="0.01" value="0.08">
   <button data-act="seqToggle" id="seqBtn">▶ Graj rytm</button>
   <button data-act="seqMagic">✨ Magic Beat</button>
@@ -654,7 +683,7 @@ defWin('load','📁 Load MP3 + YouTube Music', `
   </div>`);
 defWin('samples','📦 Bank sampli DJ DaX', `<p class="muted" id="smpHead">—</p><div class="row">Filtr <select id="smpStyle"><option value="">wszystkie style</option></select> <input id="smpQ" placeholder="szukaj"></div><div class="cards" id="smpList"></div>`, uiSamples);
 defWin('spm','✨ Super Power Magic · 7 Core naraz', `
-  <p class="muted">Jeden przycisk odpala wszystkie 7 Core razem: Style, Rhythmic Magic Beat, Instrumenty, Magic Loops, Mega Mix, FX + Hood Remix i losowe hity Voice 7. Set ewoluuje w nieskończoność z Twoich 162 pętli (auto zmiana stylu, FX sweep/drop, holograficzne wizuale na pełny ekran, zsynchronizowane z bitem). Stop i zapis mastera do WAV.</p>
+  <p class="muted">Jeden przycisk odpala wszystkie 7 Core razem: Style, Rhythmic Magic Beat, Instrumenty, Magic Loops, Mega Mix, FX + Hood Remix i losowe hity Voice 7. Set ewoluuje w nieskończoność z Twoich 162 pętli + Street Set (auto zmiana stylu, FX sweep/drop, holograficzne wizuale na pełny ekran, zsynchronizowane z bitem). Stop i zapis mastera do WAV.</p>
   <div class="row"><button class="big spm" data-act="spmToggle" id="spmWinBtn">▶ Odpal Super Power Magic</button>
   <button data-act="spmStop">■ Stop</button>
   <button data-act="rec">⏺ Nagraj WAV</button></div>
@@ -688,6 +717,7 @@ defWin('info','ℹ Info i uczciwe granice', `
     <li>Engine G DJ Sound: na Play tylko 1 ścieżka (kanał 1), reszta uzbrojona; Ambient G 120 BPM; pętle przycięte do dokładnej długości taktów, start na granicy taktu, ping-pong delay, HP 30 Hz, miękki limiter −1 dBTP. G DJ Sound Multitool na pierwszej stronie (fadery, FX, generatory, crossfader, BPM/sync).</li>
     <li>Studio Rec 7–77 min + wizualizacje: wybór czasu, Auto DJ / Mega Mix z intro i outro, nagranie audio (WebM/Opus lub WAV) w kawałkach do IndexedDB, studio WebM (VP9/VP8+Opus) 720p/1080p 30/60 fps, opcja offline szybciej (tylko audio, max 21 min). Płynność: scheduler w Web Workerze, latencyHint playback, cache sampli, auto-jakość shaderów, pauza ukrytych okien. Super bass (sub + saturacja + mono &lt;120 Hz), super snare (body + szum + transient + krótki room), Mega Mix DJ Remix.</li>
     <li>Pro DJ Hood Remix 7:00 (featured): mega remix + teledysk 1080p z własnego TikToka @daxdj27, MP3 320k, teaser 9:16, WAV 24-bit na Drive.</li>
+    <li>DJ DaX Street Set Loops (featured): 24 oryginalne pętle (120/124/128/130 BPM, 4 lub 8 taktów, WAV 24-bit + MP3/OGG) i 16 one-shotów rytmu. Synteza (hip-hop / Kali, Berlin techno, trance, hood drums, 808, staby, FX) — bez cudzych LIVE i bez płatnego AI. W banku sampli, Style Core, padach, Smart Ritmus (kit Street Set) oraz botach / Auto DJ.</li>
     <li>Full Pro 1.4.0: Super Studio 77 Loop Pro Remix Station / Super Mega Looper (77 slotów, Auto Loop Generator na Web Workerze, Nova Synth v7 lokalnie, bez płatnego API). Psychedelic Music Video (7 trybów WebGL + 7-point reaction, Studio Rec WebM + WAV 24-bit). All Apps & All Bots Hub. Sprzedaż & Promo (kopiuj tekst, bez auto-posta) + Google/Wikipedia. Max Sound G Unit 👽.</li>
     <li>Full Pro 1.3.3: Mega Dynamic Studio 24-bit (mix 32-bit float, eksport WAV pcm_s24le 48 kHz, dither TPDF; live DAC zależy od urządzenia). Genius Cosmos 3D GPU Engine — 7 scen raymarch, 3FX (Bloom, Prism, Warp), 7-punktowy silnik reakcji (Sub…Air). Smart Ritmus Control, 77 Bot Multitool, pewniejsze nagrania 7–77 min (IndexedDB + HUD + odzysk). Jedno okno naraz, ✕ ⛶ Esc.</li>
     <li>Jedno okno naraz · ✕ · ⛶ · Esc. Wsparcie: tylko BLIK 730 377 357.</li>
@@ -862,7 +892,7 @@ function envGain(t, a, d, v){
   g.gain.setValueAtTime(0.0001,tt); g.gain.exponentialRampToValueAtTime(vv, tt+aa); g.gain.exponentialRampToValueAtTime(0.0001, tt+aa+dd); return g;
 }
 function drum(kind,t,vel=1){
-  if(seq.kit==='samples'){ playShot(kind,t,vel); return; }
+  if(seq.kit==='samples'||seq.kit==='street'){ playShot(kind,t,vel); return; }
   if(kind==='k'){
     const o=ctx.createOscillator(); o.type='sine';
     const g=envGain(t,0.001, seq.kit==='akai'?0.28:0.45, 0.95*vel);
@@ -895,7 +925,20 @@ function drum(kind,t,vel=1){
 async function playShot(kind,t,vel){
   const list=manifest.oneshots||[];
   if(!list.length){ seq.kit='roland'; drum(kind,t,vel); return; }
-  const pick=list[(kind==='k'?0:kind==='s'?1:kind==='h'?2:3) % list.length];
+  let pool=list;
+  if(seq.kit==='street'){
+    const street=list.filter(x=>x.style==='street');
+    if(street.length) pool=street;
+  }
+  let pick;
+  if(seq.kit==='street'){
+    const want=(kind==='k'?'kick':kind==='s'?'snare':kind==='h'?'hat':'perc');
+    const hits=pool.filter(x=>x.kind===want);
+    const src=hits.length?hits:pool;
+    pick=src[(kind==='k'?0:kind==='s'?1:kind==='h'?2:3) % src.length];
+  } else {
+    pick=list[(kind==='k'?0:kind==='s'?1:kind==='h'?2:3) % list.length];
+  }
   try{
     const b=await decodePath(pick.file);
     const s=ctx.createBufferSource(); s.buffer=b;
@@ -1344,7 +1387,7 @@ async function spmStart(){
 async function spmBoot(){
   const s=STYLES[spmStyleI % STYLES.length];
   try{ styleSet._n=4; await styleSet(s.id); styleSet._n=null; }catch(e){ report(e); }
-  seq.on=true; seqMagic(); seq.kit=['roland','akai','novation','nova','samples'][spmStyleI%5];
+  seq.on=true; seqMagic(); seq.kit=['roland','akai','novation','nova','samples','street'][spmStyleI%6];
   instOn.bass=1; instOn.pad=1; instOn.arp=1; instOn.pluck=1; instOn.stab=0; instOn.lead=0; instOn.keys=0;
   magOn=magOn.map(()=>true);
   fxOn=[0,0,0,0,1,0,0];
@@ -1373,7 +1416,7 @@ function spmEvolve(){
     const s=STYLES[spmStyleI%STYLES.length];
     styleSet(s.id).catch(report);
     seqMagic();
-    seq.kit=['roland','akai','novation','nova','samples'][spmStyleI%5];
+    seq.kit=['roland','akai','novation','nova','samples','street'][spmStyleI%6];
     toast('SPM styl: '+s.n);
   } else if(phase===1){
     fxOn[0]=1; fxOn[2]=1; fxOn[6]=1; hoodOn=false;
@@ -3259,7 +3302,8 @@ const VS_GROK_STYLES=[
   {id:'jungle',n:'Alien Jungle',bpm:174,q:'jungle|drum',viz:12},
   {id:'dark',n:'Galaxy Hood',bpm:130,q:'dark|hood',viz:8},
   {id:'krakow',n:'Kraków Cosmos',bpm:128,q:'krak|krk|wis',viz:24},
-  {id:'hiphop',n:'Boom-bap',bpm:96,q:'hip|rap',viz:20}
+  {id:'hiphop',n:'Boom-bap',bpm:96,q:'hip|rap',viz:20},
+  {id:'street',n:'Street Set',bpm:128,q:'street set|street|kali|berlin',viz:8}
 ];
 const VS_SS_STYLES=[
   {id:'rave',n:'Super Rave',bpm:148,q:'trance|wolf|rave',viz:5},
@@ -3268,7 +3312,8 @@ const VS_SS_STYLES=[
   {id:'krakow',n:'Super Kraków',bpm:128,q:'krak|cracovia|wis|krk',viz:24},
   {id:'bass',n:'Super Bass',bpm:140,q:'trap|break',viz:18},
   {id:'techno',n:'Super Techno',bpm:132,q:'techno|minimal',viz:2},
-  {id:'house',n:'Super House',bpm:124,q:'house',viz:16}
+  {id:'house',n:'Super House',bpm:124,q:'house',viz:16},
+  {id:'street',n:'Street Set',bpm:128,q:'street set|street|kali|berlin',viz:8}
 ];
 
 function vsPickStyle(who, avoid){
@@ -3410,8 +3455,8 @@ async function vsLoadSide(who, fade, style){
   let cand=loops.filter(l=>re.test((l.name||'')+' '+(l.style||'')));
   if(cand.length<4) cand=loops.slice();
   cand=[...cand].sort((a,b)=>{
-    const sa=1/(1+Math.abs((a.bpm||style.bpm)-style.bpm))+Math.random()*0.3+(who==='ss' && /dark|hood|trap|jungle|krak|rave|wolf/i.test((a.name||'')+' '+(a.style||''))?0.35:0)+(typeof keyScore==='function'?keyScore(a):0);
-    const sb=1/(1+Math.abs((b.bpm||style.bpm)-style.bpm))+Math.random()*0.3+(who==='ss' && /dark|hood|trap|jungle|krak|rave|wolf/i.test((b.name||'')+' '+(b.style||''))?0.35:0)+(typeof keyScore==='function'?keyScore(b):0);
+    const sa=1/(1+Math.abs((a.bpm||style.bpm)-style.bpm))+Math.random()*0.3+(who==='ss' && /dark|hood|trap|jungle|krak|rave|wolf|street|kali|berlin/i.test((a.name||'')+' '+(a.style||''))?0.35:0)+(typeof keyScore==='function'?keyScore(a):0);
+    const sb=1/(1+Math.abs((b.bpm||style.bpm)-style.bpm))+Math.random()*0.3+(who==='ss' && /dark|hood|trap|jungle|krak|rave|wolf|street|kali|berlin/i.test((b.name||'')+' '+(b.style||''))?0.35:0)+(typeof keyScore==='function'?keyScore(b):0);
     return sb-sa;
   }).slice(0,2);
   const start=who==='grok'?0:8;
@@ -4911,7 +4956,7 @@ if(typeof applyChFX==='function' && !applyChFX._gdj){
   if(typeof drum==='function' && !drum._sq){
     const _drum=drum;
     drum=function(kind,t,vel=1){
-      if(typeof seq!=='undefined' && seq.kit==='samples' && typeof playShot==='function'){ playShot(kind,t,vel); return; }
+      if(typeof seq!=='undefined' && (seq.kit==='samples'||seq.kit==='street') && typeof playShot==='function'){ playShot(kind,t,vel); return; }
       if(!ctx){ try{ _drum(kind,t,vel); }catch(e){} return; }
       if(!sqChain.kBuf) sqBuildDrumBufs();
       const tt=Number.isFinite(t)?t:(typeof now==='function'?now():0);
@@ -6480,6 +6525,7 @@ void main(){
     add('Rytm','Tap BPM',()=>ACT.tap&&ACT.tap());
     add('Rytm','Half-time',()=>ritHalf());
     add('Rytm','Double-time',()=>ritDouble());
+    add('Rytm','Street Set 128',()=>ACT.ritStreet&&ACT.ritStreet());
     add('Rytm','Fill (takt)',()=>ritFill());
     add('Rytm','Drop (takt)',()=>ritDrop());
     add('Rytm','Break (takt)',()=>ritBreak());
@@ -6625,6 +6671,7 @@ void main(){
           <button data-act="ritDrop">Drop</button>
           <button data-act="ritBreak">Break</button>
           <button class="on" data-act="ritLock" id="ritLockBtn">Groove lock</button>
+          <button data-act="ritStreet" id="ritStreetBtn">🚦 Street Set 128</button>
         </div>`;
       const after=document.getElementById('mdsPanel');
       if(after&&after.parentNode) after.parentNode.insertBefore(sec, after.nextSibling);
@@ -6681,6 +6728,32 @@ void main(){
     ACT.ritDrop=()=>ritDrop();
     ACT.ritBreak=()=>ritBreak();
     ACT.ritLock=()=>{ grooveLock=!grooveLock; const b=document.getElementById('ritLockBtn'); if(b) b.classList.toggle('on',grooveLock); proToast(grooveLock?'Groove lock ON':'Groove lock OFF'); };
+    ACT.ritStreet=()=>{
+      if(typeof setBpm==='function') setBpm(128);
+      const rb=document.getElementById('ritBpm'); if(rb) rb.value=128;
+      if(typeof seq!=='undefined'){
+        seq.kit='street';
+        seq.k=[1,0,0,0,1,0,0,1,1,0,0,0,1,0,1,0];
+        seq.s=[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1];
+        seq.h=[0,1,0,1,0,1,0,1,0,1,0,1,0,1,1,0];
+        seq.p=[0,0,1,0,0,0,0,1,0,0,1,0,0,1,0,0];
+        seq.swing=0.1;
+        seq.on=true;
+      }
+      const kit=document.getElementById('kit'); if(kit) kit.value='street';
+      if(typeof uiSeq==='function') uiSeq();
+      if(typeof startSched==='function') initAudio().then(()=>startSched());
+      proToast('Smart Ritmus · Street Set 128 BPM · kit + wzór 16 kroków');
+    };
+    ACT.ssPad=e=>{
+      const btn=e.target.closest('[data-act=ssPad]');
+      const src=btn&&btn.getAttribute('data-src');
+      const a=document.getElementById('streetSetAudio');
+      if(!src||!a) return;
+      a.src=src;
+      a.preload='auto';
+      a.play().catch(()=>{});
+    };
     ACT.g3dGo=()=>g3dStart(g3d.mode,true);
     ACT.g3dMode=e=>{ const i=+((e.target.closest('[data-g3d]')||e.target).dataset.g3d||0); g3dStart(i,true); };
     ACT.g3dFs=()=>g3dFullscreen();

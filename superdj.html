@@ -104,6 +104,7 @@ nav .nav-g>i{font-style:normal;font-size:10px;color:#8a8ab0;margin-right:4px;tex
  </div>
  <div class="nav-g" data-g="wiz"><i>Wizual</i>
   <button data-act="open" data-w="video">🎬 Wideo 4K</button>
+  <a href="#streetSetFeat"><button type="button">🚦 Street Set Loops</button></a>
  </div>
  <div class="nav-g" data-g="apps"><i>Aplikacje</i>
   <button data-act="open" data-w="dloop">🌀 DLoop X D DJ</button>
@@ -125,6 +126,17 @@ nav .nav-g>i{font-style:normal;font-size:10px;color:#8a8ab0;margin-right:4px;tex
 </div>
 
 <main>
+<div class="card" id="streetSetFeat"><b>🚦 DJ DaX · Street Set Loops</b> <span class="tag">24 pętle · 16 one-shotów · 120–130 BPM · featured</span>
+  <p class="muted">Oryginalny pakiet w klimacie street / live DJ set (hip-hop Kali, Berlin techno, trance). Synteza — bez cudzych nagrań z LIVE i bez płatnego AI. Pętle są też w banku sampli, generatorach, Smart Ritmus i botach.</p>
+  <div class="row">
+    <audio id="streetSetAudio" controls preload="none" src="street-set/DJ_DaX_Street_Set_Preview.mp3" style="flex:1;min-width:200px"></audio>
+  </div>
+  <div class="row">
+    <a href="street-set/DJ_DaX_Street_Set_Preview.mp3" download="DJ_DaX_Street_Set_Preview.mp3"><button type="button">⬇️ Preview MP3 320k (1:00)</button></a>
+    <a id="streetSetZip" href="https://drive.google.com/drive/folders/1A5h32pLHlEJaXgoYkwPZzs-Ua_zI3qr5" target="_blank" rel="noopener"><button type="button">⬇ Pakiet WAV 24-bit (Drive)</button></a>
+    <a href="dloop.html#streetSetFeat"><button type="button">🎛 Otwórz pady w DLoop</button></a>
+  </div>
+</div>
  <div class="row"><b>13 pętli FX</b><span class="muted">— długości 2/4/8/13/16/18/20 beatów, start zawsze na następnym takcie. 7 generatorów na pętlę (beat, synth, werbel, melodia, perkusja, bas, FX) — algorytmiczne.</span>
  <button data-act="allGen">🎲 Losuj wszystkie</button><button data-act="allStop">■ Stop pętli</button></div>
  <div class="grid" id="loops"></div>
@@ -530,8 +542,8 @@ defWin('video','🎬 Wideo do 4K · korektor · napisy · prywatna szafka',`<vid
     <a id="hoodRemixWav" href="https://drive.google.com/drive/folders/1C9gZvN8Flzf9A6gqOwLaeLstcI-qCvdo" target="_blank" rel="noopener"><button type="button">⬇ WAV 24-bit / FLAC (Drive)</button></a>
   </div>
 </div>
-<div class="card"><b>🎂 Maria 19 Teledysk</b> <span class="tag">slot zarezerwowany</span><div class="row"><button data-act="maria19">▶ Załaduj teledysk (/maria19)</button><span id="m19" class="muted">Teledysk się renderuje — pojawi się tutaj (folder maria19/, status w maria19/status.json).</span></div><div class="row" id="m19dl"><b>Maria Happy 19 Birthday 🐲 KRK – DJ DaX</b> <a href="maria19/Maria_Happy_19_Birthday_KRK_DJ_DaX.mp3" download="Maria_Happy_19_Birthday_KRK_DJ_DaX.mp3"><button type="button">⬇️ Pobierz MP3</button></a> <a href="maria19/maria19.mp4" download="Maria_Happy_19_Birthday_KRK_DJ_DaX.mp4"><button type="button">⬇️ Pobierz teledysk MP4</button></a> <a href="https://drive.google.com/drive/folders/1MNuHWYclAxs92I4_e5zavQZpRyZVDajQ" target="_blank" rel="noopener"><button type="button">📦 Klipy 7s (ZIP, Google Drive)</button></a></div></div>
-<div class="card"><b>🔒 Szafka wideo (prywatna, tylko w tej przeglądarce — IndexedDB)</b><div class="row"><button data-act="lockAdd">+ Dodaj bieżący plik do szafki</button></div><div id="locker"></div></div>
+
+v><div id="locker"></div></div>
 <p class="muted">4K: odtwarza do 3840×2160, jeśli urządzenie i kodek (H.264/VP9/AV1) na to pozwalają. Wideo z cudzych serwerów może nie mieć dźwięku przez EQ, jeśli serwer blokuje CORS — wtedy pobierz plik i otwórz lokalnie.</p>`,()=>{initAudio();initVideo();uiLocker()});
 function initVideo(){const v=$('#vid');if(VID)return;VID={v};try{const src=ctx.createMediaElementSource(v);let n=src;VID.eq=VEQF.map((f,i)=>{const b=ctx.createBiquadFilter();b.type=i==0?'lowshelf':i==4?'highshelf':'peaking';b.frequency.value=f;b.Q.value=1;n.connect(b);n=b;return b});n.connect(CH.video.input)}catch(e){reportErr(e)}
  v.addEventListener('loadedmetadata',()=>{$('#vInfo').textContent=`Rozdzielczość: ${v.videoWidth}×${v.videoHeight}${v.videoHeight>=2160?' (4K)':''} · ${v.duration.toFixed(1)} s`});
