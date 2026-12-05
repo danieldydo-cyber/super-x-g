@@ -161,6 +161,11 @@ nav .nav-g>i, #g7Launch .g7-g>i, .g7-modes-groups .g7-g>i{font-style:normal;font
 .gdj-strip .fader{writing-mode:vertical-lr;direction:rtl;height:90px;width:22px}
 .gdj-nm{font-size:10px;max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 4px}
 
+
+#hoodRemixFeat{margin:12px 16px 16px;padding:12px 14px;border:1px solid #2a2a4d;border-radius:12px;background:#10101c}
+#hoodRemixFeat audio,#hoodRemixFeat video{width:100%;max-width:100%;margin:8px 0;border-radius:8px;background:#000}
+#hoodRemixFeat .gdj-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+
 </style>
 </head>
 <body>
@@ -203,6 +208,7 @@ nav .nav-g>i, #g7Launch .g7-g>i, .g7-modes-groups .g7-g>i{font-style:normal;font
     <button data-act="open" data-w="gcosmos">🌌 G Studio Cosmos</button>
     <button data-act="open" data-w="av">👁 7 AV Holo</button>
     <button data-act="open" data-w="clip">🎬 Video + Long Set</button>
+    <a href="#hoodRemixFeat"><button type="button">🕶 Pro DJ Hood Remix</button></a>
   </div>
   <div class="nav-g" data-g="sprzet"><i>Sprzęt</i>
     <button data-act="open" data-w="hw">🎛️ Akai / Roland / Novation / Nova</button>
@@ -224,6 +230,23 @@ nav .nav-g>i, #g7Launch .g7-g>i, .g7-modes-groups .g7-g>i{font-style:normal;font
   <button type="button" id="pwaInstall">＋ Zainstaluj aplikację (PWA)</button>
   <span class="muted">APK · exe Windows · strona offline · nowe rozszerzenie MV3 · PWA w przeglądarce</span>
 </div>
+
+
+<section id="hoodRemixFeat" class="gdj-panel pro-panel">
+  <div class="gdj-head">
+    <b class="pro-brand">DJ DaX · Pro DJ Hood Remix</b>
+    <span class="muted">7:00 · 130 BPM · Mega remix · teledysk 1080p · D DJ</span>
+  </div>
+  <p class="muted">Z jego własnego TikToka <a href="https://www.tiktok.com/@daxdj27" target="_blank" rel="noopener">@daxdj27</a> (Suno Pro, <a href="https://vm.tiktok.com/ZN8Hsba2Q/" target="_blank" rel="noopener">vm.tiktok.com/ZN8Hsba2Q</a>). Układ: intro / build / drop / break / drop 2 / outro. Hood drums + sub, hooki z utworu, czysty master (bez clipów). Play na górze nadal startuje tylko 1 ścieżkę — to osobny odtwarzacz.</p>
+  <audio id="hoodRemixAudio" controls preload="none" src="hood-remix/DJ_DaX_Pro_DJ_Hood_Remix.mp3"></audio>
+  <video id="hoodRemixVideo" controls preload="none" playsinline poster="hood-remix/preview.png" src="hood-remix/DJ_DaX_Pro_DJ_Hood_Remix.mp4"></video>
+  <div class="row">
+    <a href="hood-remix/DJ_DaX_Pro_DJ_Hood_Remix.mp3" download="DJ_DaX_Pro_DJ_Hood_Remix.mp3"><button type="button">⬇️ MP3 320k (7:00)</button></a>
+    <a href="hood-remix/DJ_DaX_Pro_DJ_Hood_Remix.mp4" download="DJ_DaX_Pro_DJ_Hood_Remix.mp4"><button type="button">⬇️ Teledysk MP4 1080p</button></a>
+    <a href="hood-remix/DJ_DaX_Pro_DJ_Hood_Remix_teaser_9x16.mp4" download="DJ_DaX_Pro_DJ_Hood_Remix_teaser_9x16.mp4"><button type="button">⬇️ Teaser TikTok 9:16 (45 s)</button></a>
+    <a id="hoodRemixWav" href="https://drive.google.com/drive/folders/1C9gZvN8Flzf9A6gqOwLaeLstcI-qCvdo" target="_blank" rel="noopener"><button type="button">⬇ WAV 24-bit / FLAC (Google Drive)</button></a>
+  </div>
+</section>
 
 <main>
   <div class="row"><b>Mixer 28 · sample / loop / FX</b><span class="muted" id="loadInfo">— wczytywanie sampli z TikTok @daxdj27…</span>
@@ -664,6 +687,7 @@ defWin('info','ℹ Info i uczciwe granice', `
     <li>Mózg rytmu: swing, humanize, akcenty, sidechain na kick, sub, automatyczne fille i dobór pętli po tonacji.</li>
     <li>Engine G DJ Sound: na Play tylko 1 ścieżka (kanał 1), reszta uzbrojona; Ambient G 120 BPM; pętle przycięte do dokładnej długości taktów, start na granicy taktu, ping-pong delay, HP 30 Hz, miękki limiter −1 dBTP. G DJ Sound Multitool na pierwszej stronie (fadery, FX, generatory, crossfader, BPM/sync).</li>
     <li>Studio Rec 7–77 min + wizualizacje: wybór czasu, Auto DJ / Mega Mix z intro i outro, nagranie audio (WebM/Opus lub WAV) w kawałkach do IndexedDB, studio WebM (VP9/VP8+Opus) 720p/1080p 30/60 fps, opcja offline szybciej (tylko audio, max 21 min). Płynność: scheduler w Web Workerze, latencyHint playback, cache sampli, auto-jakość shaderów, pauza ukrytych okien. Super bass (sub + saturacja + mono &lt;120 Hz), super snare (body + szum + transient + krótki room), Mega Mix DJ Remix.</li>
+    <li>Pro DJ Hood Remix 7:00 (featured): mega remix + teledysk 1080p z własnego TikToka @daxdj27, MP3 320k, teaser 9:16, WAV 24-bit na Drive.</li>
     <li>Full Pro 1.4.0: Super Studio 77 Loop Pro Remix Station / Super Mega Looper (77 slotów, Auto Loop Generator na Web Workerze, Nova Synth v7 lokalnie, bez płatnego API). Psychedelic Music Video (7 trybów WebGL + 7-point reaction, Studio Rec WebM + WAV 24-bit). All Apps & All Bots Hub. Sprzedaż & Promo (kopiuj tekst, bez auto-posta) + Google/Wikipedia. Max Sound G Unit 👽.</li>
     <li>Full Pro 1.3.3: Mega Dynamic Studio 24-bit (mix 32-bit float, eksport WAV pcm_s24le 48 kHz, dither TPDF; live DAC zależy od urządzenia). Genius Cosmos 3D GPU Engine — 7 scen raymarch, 3FX (Bloom, Prism, Warp), 7-punktowy silnik reakcji (Sub…Air). Smart Ritmus Control, 77 Bot Multitool, pewniejsze nagrania 7–77 min (IndexedDB + HUD + odzysk). Jedno okno naraz, ✕ ⛶ Esc.</li>
     <li>Jedno okno naraz · ✕ · ⛶ · Esc. Wsparcie: tylko BLIK 730 377 357.</li>
