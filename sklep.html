@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sklep D7 · DJ DaX · Kraków</title>
+<meta name="description" content="Sklep D7 DJ DaX: darmowa aplikacja, Generator Set DJ, Loop FX, Nagrywaj LIVE, 5 paczek, wizualizacja Słońce Księżyc Jeleń, DJ na eventy w Krakowie. Wsparcie BLIK / przelew.">
+<link rel="canonical" href="https://danieldydo-cyber.github.io/super-x-g/sklep.html">
+<link rel="icon" href="icons/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sklep D7 · DJ DaX · Kraków">
+<meta property="og:description" content="Darmowy D7 DJ Studio i Super App. Paczki, Set DJ, Loop FX, wizualizacja, DJ na eventy w Krakowie. Wsparcie: BLIK 730 377 357.">
+<meta property="og:url" content="https://danieldydo-cyber.github.io/super-x-g/sklep.html">
+<meta property="og:image" content="https://danieldydo-cyber.github.io/super-x-g/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Sklep D7","url":"https://danieldydo-cyber.github.io/super-x-g/sklep.html","currenciesAccepted":"PLN","paymentAccepted":"BLIK, Bank transfer","address":{"@type":"PostalAddress","addressLocality":"Kraków","addressCountry":"PL"},"author":{"@type":"Person","name":"Daniel Dydo (DJ DaX)"}}</script>
+<style>
+:root{--bg:#07040c;--card:#140a16ee;--line:#3a1a4a;--gold:#ffc857;--cyan:#00e5ff;--mag:#ff2bd6;--txt:#f4eef8;--mut:#b9a8c4}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(ellipse at 50% -10%,#2a0a3a,#07040c 55%);color:var(--txt);font:16px/1.45 system-ui,sans-serif}
+a{color:var(--cyan);text-decoration:none}
+a:hover{color:var(--gold)}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);background:#0c0614cc;position:sticky;top:0;z-index:30}
+h1{margin:0;font-size:22px;color:var(--gold);letter-spacing:.04em}
+.brand{display:flex;flex-direction:column;gap:2px}
+.brand small{color:var(--mut);font-size:12px}
+.nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.btn,.g{border:0;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer;font:700 14px system-ui;display:inline-block}
+.btn{background:linear-gradient(90deg,#ff4d00,#ff1744);color:#111}
+.g{background:#241028;color:var(--txt);border:1px solid #4a2460}
+.g:hover,.btn:hover{border-color:var(--gold);color:var(--gold)}
+main{max-width:1100px;margin:auto;padding:18px 14px 80px}
+.intro{max-width:720px;margin:0 auto 18px;text-align:center;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;min-height:180px;display:flex;flex-direction:column;gap:8px}
+.card h2{margin:0;font-size:18px;color:var(--gold)}
+.card p{margin:0;color:var(--mut);font-size:14px;flex:1}
+.price{color:#39ff88;font-weight:800}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.k{color:var(--mut);font-size:13px}
+#pay-block{margin:28px auto;max-width:640px;background:#1a0a14;border:1px solid #f4a;border-radius:16px;padding:16px}
+#pay-block h2{margin:0 0 8px;color:#f8c}
+#pay-title{font:700 15px ui-monospace,monospace;color:var(--gold);background:#11060c;border-radius:8px;padding:8px;word-break:break-word}
+#pay-block button{margin-left:6px}
+.reseller{margin:28px auto;max-width:640px;background:var(--card);border:1px dashed var(--gold);border-radius:16px;padding:16px}
+.reseller input{width:100%;max-width:280px;padding:8px;border-radius:8px;border:1px solid #4a2460;background:#0c0620;color:#fff}
+.lang{display:flex;gap:4px}
+.lang button.on{border-color:var(--cyan);color:var(--cyan)}
+/* windows: one at a time, ✕ ⛶ Esc */
+.d7w{display:none;position:fixed;inset:6vh 4vw auto;max-width:820px;max-height:88vh;margin:auto;background:#120816;border:1px solid var(--cyan);border-radius:16px;z-index:80;flex-direction:column;overflow:hidden;box-shadow:0 20px 80px #000a}
+.d7w.open{display:flex;left:0;right:0}
+.d7w .bar{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#1a0c22;border-bottom:1px solid var(--line);flex-shrink:0}
+.d7w .bar h2{flex:1;margin:0;font-size:16px;color:var(--gold)}
+.d7w .bar button{width:40px;height:36px;border-radius:8px;background:#241028;color:#fff;border:1px solid #4a2460;cursor:pointer;font-size:18px}
+.d7w .body{padding:14px;overflow:auto}
+.d7mask{display:none;position:fixed;inset:0;background:#0008;z-index:70}
+.d7mask.on{display:block}
+.d7w:fullscreen,.d7w.sg-fs{inset:0;max-width:none;max-height:none;border-radius:0}
+footer{text-align:center;padding:20px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>🛒 Sklep D7</h1>
+    <small>DJ DaX · Kraków · @daxdj27</small>
+  </div>
+  <nav class="nav">
+    <div class="lang" id="lang"></div>
+    <a class="btn" href="download.html" data-i="getApp">📲 Pobierz aplikację</a>
+    <a class="g" href="superapp.html">Super App</a>
+    <a class="g" href="superdj.html">Super DJ</a>
+    <a class="g" href="dloop.html">DLoop</a>
+    <a class="g" href="store.html">Store</a>
+  </nav>
+</header>
+<main>
+  <p class="intro" id="intro" data-i="intro"></p>
+  <div class="grid">
+    <article class="card" id="card-app">
+      <h2 data-i="appT">D7 DJ Studio + Super App</h2>
+      <p data-i="appD">Darmowa aplikacja DJ: miksy, pętle, rytmika i wizualizacje. Web, Android, Windows, Chrome.</p>
+      <div class="price" data-i="free">FREE / 0 PLN</div>
+      <div class="row">
+        <button type="button" class="btn" data-open="win-app" data-i="more">Szczegóły</button>
+        <a class="g" href="download.html" data-i="getApp">📲 Pobierz aplikację</a>
+      </div>
+    </article>
+    <article class="card" id="card-feat">
+      <h2 data-i="featT">Set DJ · Loop FX · LIVE</h2>
+      <p data-i="featD">Generator Set DJ (10–60 min), stacja Loop FX i Nagrywaj LIVE (WAV / WebM).</p>
+      <div class="price" data-i="inApp">W aplikacji, za darmo</div>
+      <div class="row">
+        <button type="button" class="btn" data-open="win-feat" data-i="more">Szczegóły</button>
+        <a class="g" href="superapp.html#setdj">Super App</a>
+      </div>
+    </article>
+    <article class="card" id="card-packs">
+      <h2 data-i="packsT">5 nowych paczek + wizualizacja</h2>
+      <p data-i="packsD">Queen Vibe, Neon Wave, Genius Special, DaX Moje Sample, Polski Rap Legenda oraz Słońce Księżyc Jeleń.</p>
+      <div class="price" data-i="inApp">W aplikacji, za darmo</div>
+      <div class="row"><button type="button" class="btn" data-open="win-packs" data-i="more">Szczegóły</button></div>
+    </article>
+    <article class="card" id="card-book">
+      <h2 data-i="bookT">DJ na eventy w Krakowie</h2>
+      <p data-i="bookD">Imprezy, kluby, prywatne wydarzenia. Wycena indywidualna — napisz z datą i typem imprezy.</p>
+      <div class="price" data-i="quote">Wycena indywidualna</div>
+      <div class="row"><button type="button" class="btn" data-open="win-book" data-prod="DJ event Kraków" data-i="bookBtn">Rezerwacja</button></div>
+    </article>
+  </div>
+
+  <section id="pay-block" aria-label="Płatność">
+    <h2 data-i="payT">Płatność (web / APK)</h2>
+    <p class="k" data-i="payHint">Aplikacja i paczki są darmowe. Jeśli chcesz wesprzeć rozwój albo opłacić set w Krakowie, przelew jest ręczny. W tytule wklej ten tekst (produkt + kod polecający, jeśli jest):</p>
+    <p id="pay-title">D7 Sklep · wsparcie</p>
+    <p>BLIK na telefon: <b>730 377 357</b> <button type="button" class="g" data-copy="730377357">📋 BLIK</button></p>
+    <p>Przelew Nest Bank IBAN: <b>PL45 1870 1045 2083 1058 7576 0001</b><br>Odbiorca: <b>Daniel Dydo</b> · BIC <b>NESBPLPW</b>
+      <button type="button" class="g" data-copy="PL45187010452083105875760001">📋 IBAN</button></p>
+    <p><a class="btn" href="https://wa.me/48730377357" target="_blank" rel="noopener">WhatsApp</a>
+       <a class="g" href="https://www.facebook.com/share/19odcEUtXX/" target="_blank" rel="noopener">Facebook</a></p>
+    <p class="k" data-i="payNote">Po przelewie napisz na WhatsApp. Płatności potwierdzam ręcznie. Te dane są do wersji web i APK — nie do listingów sklepowych Google Play / App Store.</p>
+  </section>
+
+  <section class="reseller" id="reseller">
+    <h2 data-i="resT">Sieć sprzedawców · kod polecający</h2>
+    <p class="k" data-i="resD">To program dla ludzi (DJ-e, sklepy, znajomi), którym Daniel wyśle zaproszenie. Nie ma automatycznych botów ani masowych wiadomości. Klient płaci bezpośrednio na BLIK / IBAN z kodem w tytule. Prowizja jest wypłacana ręcznie, według zasad w dokumencie (szkic: 20% od potwierdzonego wsparcia z Twoim kodem, wypłata BLIK po uzgodnieniu, min. 50 PLN).</p>
+    <p class="row">
+      <input id="ref-in" maxlength="16" placeholder="np. D7-KRAK" aria-label="Kod polecający">
+      <button type="button" class="btn" id="ref-gen" data-i="resGen">Wygeneruj kod</button>
+      <button type="button" class="g" id="ref-copy">📋 Link</button>
+    </p>
+    <p id="ref-link" class="k"></p>
+    <button type="button" class="g" data-open="win-res" data-i="resMore">Jak to działa</button>
+  </section>
+</main>
+
+<div class="d7mask" id="d7mask" hidden></div>
+
+<section class="d7w" id="win-app" role="dialog" aria-label="Aplikacja">
+  <div class="bar"><h2 data-i="appT">D7 DJ Studio + Super App</h2><button type="button" data-fs title="Pełny ekran (⛶)">⛶</button><button type="button" data-close title="Zamknij (✕ / Esc)">✕</button></div>
+  <div class="body" data-i="appLong"></div>
+</section>
+<section class="d7w" id="win-feat" role="dialog" aria-label="Funkcje">
+  <div class="bar"><h2 data-i="featT">Set DJ · Loop FX · LIVE</h2><button type="button" data-fs title="Pełny ekran (⛶)">⛶</button><button type="button" data-close title="Zamknij (✕ / Esc)">✕</button></div>
+  <div class="body" data-i="featLong"></div>
+</section>
+<section class="d7w" id="win-packs" role="dialog" aria-label="Paczki">
+  <div class="bar"><h2 data-i="packsT">5 paczek + wizualizacja</h2><button type="button" data-fs title="Pełny ekran (⛶)">⛶</button><button type="button" data-close title="Zamknij (✕ / Esc)">✕</button></div>
+  <div class="body" data-i="packsLong"></div>
+</section>
+<section class="d7w" id="win-book" role="dialog" aria-label="Rezerwacja DJ">
+  <div class="bar"><h2 data-i="bookT">DJ na eventy w Krakowie</h2><button type="button" data-fs title="Pełny ekran (⛶)">⛶</button><button type="button" data-close title="Zamknij (✕ / Esc)">✕</button></div>
+  <div class="body" data-i="bookLong"></div>
+</section>
+<section class="d7w" id="win-res" role="dialog" aria-label="Sprzedawcy">
+  <div class="bar"><h2 data-i="resT">Sieć sprzedawców</h2><button type="button" data-fs title="Pełny ekran (⛶)">⛶</button><button type="button" data-close title="Zamknij (✕ / Esc)">✕</button></div>
+  <div class="body" data-i="resLong"></div>
+</section>
+
+<footer>
+  DJ DaX (Daniel Dydo) · Kraków · TikTok @daxdj27<br>
+  <a href="download.html">Pobierz aplikację</a> ·
+  <a href="superapp.html">Super App</a> ·
+  <a href="privacy.html">Prywatność</a>
+</footer>
+<script>
+(function(){
+  var I18N={
+    pl:{
+      getApp:'📲 Pobierz aplikację', more:'Szczegóły', bookBtn:'Rezerwacja', resGen:'Wygeneruj kod', resMore:'Jak to działa',
+      intro:'Darmowy zestaw DJ DaX: aplikacja, nowe narzędzia i paczki. Możesz wesprzeć rozwój BLIK-iem albo przelewem. Szukasz DJ-a w Krakowie — napisz.',
+      appT:'D7 DJ Studio + Super App', appD:'Darmowa aplikacja DJ: miksy, pętle, rytmika i wizualizacje. Web, Android, Windows, Chrome.',
+      free:'FREE / 0 PLN', inApp:'W aplikacji, za darmo', quote:'Wycena indywidualna',
+      featT:'Set DJ · Loop FX · LIVE', featD:'Generator Set DJ (10–60 min), stacja Loop FX i Nagrywaj LIVE (WAV / WebM).',
+      packsT:'5 nowych paczek + wizualizacja', packsD:'Queen Vibe, Neon Wave, Genius Special, DaX Moje Sample, Polski Rap Legenda oraz Słońce Księżyc Jeleń.',
+      bookT:'DJ na eventy w Krakowie', bookD:'Imprezy, kluby, prywatne wydarzenia. Wycena indywidualna — napisz z datą i typem imprezy.',
+      payT:'Płatność (web / APK)', payHint:'Aplikacja i paczki są darmowe. Jeśli chcesz wesprzeć rozwój albo opłacić set w Krakowie, przelew jest ręczny. W tytule wklej ten tekst (produkt + kod polecający, jeśli jest):',
+      payNote:'Po przelewie napisz na WhatsApp. Płatności potwierdzam ręcznie. Te dane są do wersji web i APK — nie do listingów sklepowych Google Play / App Store.',
+      resT:'Sieć sprzedawców · kod polecający',
+      resD:'To program dla ludzi (DJ-e, sklepy, znajomi), którym Daniel wyśle zaproszenie. Nie ma automatycznych botów ani masowych wiadomości. Klient płaci bezpośrednio na BLIK / IBAN z kodem w tytule. Prowizja jest wypłacana ręcznie, według zasad w dokumencie (szkic: 20% od potwierdzonego wsparcia z Twoim kodem, wypłata BLIK po uzgodnieniu, min. 50 PLN).',
+      appLong:'<p>D7 DJ Studio i Super App są darmowe. Działają w przeglądarce, na Androidzie (APK), Windowsie i jako rozszerzenie Chrome.</p><p><a class="btn" href="download.html">📲 Pobierz aplikację</a></p><ul><li>Super DJ: <a href="superdj.html">superdj.html</a></li><li>DLoop: <a href="dloop.html">dloop.html</a></li><li>Super App: <a href="superapp.html">superapp.html</a></li><li>APK D7 DJ Studio 1.4.1: <a href="downloads/D7-DJ-Studio.apk" download>D7-DJ-Studio.apk</a></li><li>APK Super App: <a href="D7-SuperApp.apk" download>D7-SuperApp.apk</a></li><li>Windows: <a href="downloads/windows.html">windows.html</a></li><li>Rozszerzenie Chrome: <a href="downloads/d7-dj-studio-extension.zip">zip</a></li></ul><p class="k">APK otwórz w Chrome i wybierz „Pobierz mimo to”, jeśli pojawi się ostrzeżenie. W Facebooku i Messengerze pobieranie często się wywala.</p>',
+      featLong:'<ul><li><b>Generator Set DJ</b> — układa set 10 / 20 / 30 / 60 min (intro, build, drop, break, outro), tracklista, eksport WAV albo nagranie na żywo. Otwórz w Super App: <a href="superapp.html#setdj">#setdj</a>.</li><li><b>Loop FX</b> — filtr LP/HP, delay, reverb, distortion, bitcrusher, flanger, phaser, stutter, tape stop. <a href="superapp.html#loopfx">#loopfx</a>.</li><li><b>Nagrywaj LIVE</b> — nagrywa wyjście aplikacji do WAV / WebM, opcjonalnie z mikrofonem. Radio z internetu przeglądarka blokuje (obce serwery) i nie nagra się.</li></ul><p>Nic nie startuje samo z siebie.</p>',
+      packsLong:'<ul><li><b>Queen Vibe</b> — 16 pętli + 8 one-shotów, 124–130 BPM, hip-hop / trap + Berlin techno (synteza).</li><li><b>Neon Wave</b> — 12+6, 122–126 BPM, dance-pop / house.</li><li><b>Genius Special Best Sound</b> — 16+8, 120–130 BPM, hip-hop (Kali) + Berlin techno + trance, mastering −9 LUFS / −1 dBTP; domyślny styl Set DJ.</li><li><b>DaX Moje Sample</b> — Twoje MP3: 4 pętle, klip 8 taktów i 2 one-shoty, BPM i tonacja z audio.</li><li><b>Polski Rap Legenda</b> — 12+8, boom-bap 88–96 BPM, syntetyczne scratche, bez cudzych nagrań.</li><li><b>Słońce Księżyc Jeleń</b> — oryginalna wizualizacja (płótno), reaguje na dźwięk aplikacji.</li></ul><p>Paczki są w DLoop (Style Core, Smart Ritmus, Mózg rytmu) i w Super App. To własna synteza, nie cudze sample.</p>',
+      bookLong:'<p>Gram na eventach w Krakowie. Napisz datę, miejsce, typ imprezy i mniej więcej długość setu.</p><p><a class="btn" href="https://wa.me/48730377357" target="_blank" rel="noopener">WhatsApp</a> <a class="g" href="https://www.facebook.com/share/19odcEUtXX/" target="_blank" rel="noopener">Facebook</a> · TikTok @daxdj27</p><p class="k">Wycena jest indywidualna. Przy przelewie w tytule zostaw „DJ event Kraków” i swój kod ref, jeśli jest.</p>',
+      resLong:'<ol><li>Wygeneruj albo wpisz swój kod (litery, cyfry, 3–16 znaków, np. D7-KRAK).</li><li>Udostępniaj link z <code>?ref=TWÓJ_KOD</code>. Strona zapamięta kod w przeglądarce klienta i wstawi go w tytuł przelewu.</li><li>Klient płaci na BLIK / IBAN Daniela, nie Tobie.</li><li>Daniel ręcznie potwierdza wpłaty z Twoim kodem i wypłaca prowizję BLIK-iem (szkic zasad: 20%, min. 50 PLN, po uzgodnieniu).</li></ol><p>To nie są automaty ani 777 botów do spamu. Ty wysyłasz zaproszenia znajomym i lokalnym sklepom.</p>'
+    },
+    en:{
+      getApp:'📲 Download the app', more:'Details', bookBtn:'Booking', resGen:'Generate code', resMore:'How it works',
+      intro:'DJ DaX’s free kit: the app, new tools and packs. You can support development by BLIK or bank transfer. Need a DJ in Kraków — get in touch.',
+      appT:'D7 DJ Studio + Super App', appD:'Free DJ app: mixes, loops, rhythm and visuals. Web, Android, Windows, Chrome.',
+      free:'FREE / 0 PLN', inApp:'In the app, free', quote:'Price on request',
+      featT:'Set DJ · Loop FX · LIVE', featD:'Set DJ generator (10–60 min), Loop FX station and Record LIVE (WAV / WebM).',
+      packsT:'5 new packs + visualizer', packsD:'Queen Vibe, Neon Wave, Genius Special, DaX Moje Sample, Polski Rap Legenda and the Sun Moon Deer visualizer.',
+      bookT:'DJ for events in Kraków', bookD:'Parties, clubs, private events. Price on request — send the date and type of event.',
+      payT:'Payment (web / APK)', payHint:'The app and packs are free. To support development or pay for a Kraków set, transfer is manual. Paste this text as the payment title (product + referral code, if any):',
+      payNote:'After paying, message on WhatsApp. Payments are confirmed by hand. These details are for the web and APK — not for Google Play / App Store listings.',
+      resT:'Reseller network · referral code',
+      resD:'This program is for people (DJs, shops, friends) Daniel invites. No automated bots or mass messages. The customer pays Daniel directly by BLIK / IBAN with the code in the title. Commission is paid by hand (draft: 20% of confirmed support with your code, via BLIK, 50 PLN minimum, after you agree terms).',
+      appLong:'<p>D7 DJ Studio and Super App are free. They run in the browser, on Android (APK), on Windows and as a Chrome extension.</p><p><a class="btn" href="download.html">📲 Download the app</a></p><ul><li>Super DJ: <a href="superdj.html">superdj.html</a></li><li>DLoop: <a href="dloop.html">dloop.html</a></li><li>Super App: <a href="superapp.html">superapp.html</a></li><li>APK D7 DJ Studio 1.4.1: <a href="downloads/D7-DJ-Studio.apk" download>D7-DJ-Studio.apk</a></li><li>APK Super App: <a href="D7-SuperApp.apk" download>D7-SuperApp.apk</a></li><li>Windows: <a href="downloads/windows.html">windows.html</a></li><li>Chrome extension: <a href="downloads/d7-dj-studio-extension.zip">zip</a></li></ul><p class="k">Open the APK in Chrome and choose “Download anyway” if warned. Downloads often fail in the Facebook or Messenger in-app browser.</p>',
+      featLong:'<ul><li><b>Set DJ generator</b> — builds a 10 / 20 / 30 / 60 min set (intro, build, drop, break, outro), tracklist, WAV export or live recording. Open in Super App: <a href="superapp.html#setdj">#setdj</a>.</li><li><b>Loop FX</b> — LP/HP filter, delay, reverb, distortion, bitcrusher, flanger, phaser, stutter, tape stop. <a href="superapp.html#loopfx">#loopfx</a>.</li><li><b>Record LIVE</b> — records the app output to WAV / WebM, optional microphone. Internet radio is blocked by the browser (other servers) and will not be captured.</li></ul><p>Nothing autoplays.</p>',
+      packsLong:'<ul><li><b>Queen Vibe</b> — 16 loops + 8 one-shots, 124–130 BPM, hip-hop / trap + Berlin techno (synthesis).</li><li><b>Neon Wave</b> — 12+6, 122–126 BPM, dance-pop / house.</li><li><b>Genius Special Best Sound</b> — 16+8, 120–130 BPM, hip-hop (Kali) + Berlin techno + trance, mastered at −9 LUFS / −1 dBTP; default Set DJ style.</li><li><b>DaX Moje Sample</b> — your MP3s: 4 loops, an 8-bar clip and 2 one-shots, BPM and key detected from audio.</li><li><b>Polski Rap Legenda</b> — 12+8, boom-bap 88–96 BPM, synthetic scratches, no third-party recordings.</li><li><b>Sun Moon Deer (Słońce Księżyc Jeleń)</b> — original canvas visualizer, reacts to the app’s audio.</li></ul><p>Packs live in DLoop (Style Core, Smart Ritmus, rhythm brain) and Super App. Original synthesis, not other people’s samples.</p>',
+      bookLong:'<p>I DJ events in Kraków. Send the date, place, type of event and rough set length.</p><p><a class="btn" href="https://wa.me/48730377357" target="_blank" rel="noopener">WhatsApp</a> <a class="g" href="https://www.facebook.com/share/19odcEUtXX/" target="_blank" rel="noopener">Facebook</a> · TikTok @daxdj27</p><p class="k">Price is agreed individually. For a transfer, use the title “DJ event Kraków” plus your ref code if you have one.</p>',
+      resLong:'<ol><li>Generate or type your code (letters and numbers, 3–16 characters, e.g. D7-KRAK).</li><li>Share the link with <code>?ref=YOUR_CODE</code>. The page stores it in the visitor’s browser and puts it in the payment title.</li><li>The customer pays Daniel’s BLIK / IBAN, not you.</li><li>Daniel confirms transfers with your code by hand and pays commission by BLIK (draft: 20%, 50 PLN minimum, after you agree terms).</li></ol><p>This is not an army of 777 spam bots. You send invitations to people and local shops yourself.</p>'
+    },
+    de:{
+      getApp:'📲 App herunterladen', more:'Details', bookBtn:'Anfrage', resGen:'Code erzeugen', resMore:'So funktioniert es',
+      intro:'Das kostenlose DJ-DaX-Set: App, neue Werkzeuge und Packs. Unterstützung per BLIK oder Überweisung. DJ in Kraków gesucht — einfach schreiben.',
+      appT:'D7 DJ Studio + Super App', appD:'Kostenlose DJ-App: Mixes, Loops, Rhythmus und Visuals. Web, Android, Windows, Chrome.',
+      free:'FREE / 0 PLN', inApp:'In der App, kostenlos', quote:'Preis auf Anfrage',
+      featT:'Set DJ · Loop FX · LIVE', featD:'Set-DJ-Generator (10–60 Min.), Loop-FX-Station und LIVE aufnehmen (WAV / WebM).',
+      packsT:'5 neue Packs + Visualizer', packsD:'Queen Vibe, Neon Wave, Genius Special, DaX Moje Sample, Polski Rap Legenda und Visualizer Słońce Księżyc Jeleń.',
+      bookT:'DJ für Events in Kraków', bookD:'Partys, Clubs, private Feiern. Preis auf Anfrage — Datum und Art der Feier schicken.',
+      payT:'Zahlung (Web / APK)', payHint:'App und Packs sind kostenlos. Zur Unterstützung oder für ein Set in Kraków ist die Zahlung manuell. Diesen Text als Verwendungszweck einfügen (Produkt + Empfehlungscode, falls vorhanden):',
+      payNote:'Nach der Zahlung per WhatsApp schreiben. Zahlungen werden von Hand bestätigt. Diese Daten gelten für Web und APK — nicht für Google-Play- / App-Store-Listings.',
+      resT:'Verkäufernetz · Empfehlungscode',
+      resD:'Das Programm ist für Menschen (DJs, Läden, Freunde), die Daniel einlädt. Keine Automaten-Bots und keine Massenmails. Kundinnen zahlen direkt per BLIK / IBAN an Daniel, mit Code im Verwendungszweck. Provision wird von Hand ausgezahlt (Entwurf: 20 % der bestätigten Unterstützung mit deinem Code, per BLIK, mindestens 50 PLN, nach Absprache).',
+      appLong:'<p>D7 DJ Studio und Super App sind kostenlos. Sie laufen im Browser, auf Android (APK), unter Windows und als Chrome-Erweiterung.</p><p><a class="btn" href="download.html">📲 App herunterladen</a></p><ul><li>Super DJ: <a href="superdj.html">superdj.html</a></li><li>DLoop: <a href="dloop.html">dloop.html</a></li><li>Super App: <a href="superapp.html">superapp.html</a></li><li>APK D7 DJ Studio 1.4.1: <a href="downloads/D7-DJ-Studio.apk" download>D7-DJ-Studio.apk</a></li><li>APK Super App: <a href="D7-SuperApp.apk" download>D7-SuperApp.apk</a></li><li>Windows: <a href="downloads/windows.html">windows.html</a></li><li>Chrome-Erweiterung: <a href="downloads/d7-dj-studio-extension.zip">zip</a></li></ul><p class="k">APK in Chrome öffnen und bei einer Warnung „Trotzdem herunterladen“ wählen. Im Facebook- oder Messenger-Browser schlägt der Download oft fehl.</p>',
+      featLong:'<ul><li><b>Set-DJ-Generator</b> — baut ein 10- / 20- / 30- / 60-Min-Set (Intro, Build, Drop, Break, Outro), Trackliste, WAV-Export oder Live-Aufnahme. In der Super App: <a href="superapp.html#setdj">#setdj</a>.</li><li><b>Loop FX</b> — LP/HP-Filter, Delay, Reverb, Distortion, Bitcrusher, Flanger, Phaser, Stutter, Tape-Stop. <a href="superapp.html#loopfx">#loopfx</a>.</li><li><b>LIVE aufnehmen</b> — nimmt den App-Ausgang als WAV / WebM auf, optional mit Mikrofon. Internetradio blockiert der Browser (fremde Server) — es wird nicht aufgenommen.</li></ul><p>Nichts startet von allein.</p>',
+      packsLong:'<ul><li><b>Queen Vibe</b> — 16 Loops + 8 One-Shots, 124–130 BPM, Hip-Hop / Trap + Berlin Techno (Synthese).</li><li><b>Neon Wave</b> — 12+6, 122–126 BPM, Dance-Pop / House.</li><li><b>Genius Special Best Sound</b> — 16+8, 120–130 BPM, Hip-Hop (Kali) + Berlin Techno + Trance, Mastering −9 LUFS / −1 dBTP; Standardstil für Set DJ.</li><li><b>DaX Moje Sample</b> — deine MP3s: 4 Loops, 8-Takt-Clip und 2 One-Shots, BPM und Tonart aus dem Audio.</li><li><b>Polski Rap Legenda</b> — 12+8, Boom-Bap 88–96 BPM, synthetische Scratches, keine fremden Aufnahmen.</li><li><b>Słońce Księżyc Jeleń</b> — eigener Canvas-Visualizer, reagiert auf den App-Sound.</li></ul><p>Die Packs liegen in DLoop (Style Core, Smart Ritmus, Rhythmus-Hirn) und in der Super App. Eigene Synthese, keine fremden Samples.</p>',
+      bookLong:'<p>Ich lege auf Events in Kraków auf. Schick Datum, Ort, Art der Feier und ungefähre Setlänge.</p><p><a class="btn" href="https://wa.me/48730377357" target="_blank" rel="noopener">WhatsApp</a> <a class="g" href="https://www.facebook.com/share/19odcEUtXX/" target="_blank" rel="noopener">Facebook</a> · TikTok @daxdj27</p><p class="k">Der Preis wird individuell vereinbart. Bei der Überweisung als Verwendungszweck „DJ event Kraków“ und ggf. deinen Ref-Code angeben.</p>',
+      resLong:'<ol><li>Erzeuge oder tippe deinen Code (Buchstaben und Zahlen, 3–16 Zeichen, z. B. D7-KRAK).</li><li>Teile den Link mit <code>?ref=DEIN_CODE</code>. Die Seite speichert ihn im Browser der Besucherin und setzt ihn in den Verwendungszweck.</li><li>Gezahlt wird auf Daniels BLIK / IBAN, nicht an dich.</li><li>Daniel bestätigt Überweisungen mit deinem Code von Hand und zahlt die Provision per BLIK (Entwurf: 20 %, mindestens 50 PLN, nach Absprache).</li></ol><p>Das ist keine Armee aus 777 Spam-Bots. Einladungen an Leute und lokale Läden schickst du selbst.</p>'
+    }
+  };
+  var lang=localStorage.getItem('d7_sklep_lang')||'pl';
+  var product='wsparcie';
+  function cleanRef(s){return String(s||'').toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,16)}
+  function getRef(){
+    var q=new URLSearchParams(location.search).get('ref');
+    if(q){var c=cleanRef(q); if(c.length>=3){ try{localStorage.setItem('d7_ref',c)}catch(e){} return c; }}
+    try{return cleanRef(localStorage.getItem('d7_ref')||'')}catch(e){return ''}
+  }
+  function payTitle(){
+    var r=getRef();
+    var t='D7 Sklep · '+product+(r?' · ref:'+r:'');
+    var el=document.getElementById('pay-title');
+    if(el) el.textContent=t;
+    return t;
+  }
+  function applyLang(){
+    var pack=I18N[lang]||I18N.pl;
+    document.documentElement.lang=lang;
+    document.querySelectorAll('[data-i]').forEach(function(el){
+      var k=el.getAttribute('data-i'); if(!pack[k]) return;
+      if(/Long$/.test(k)) el.innerHTML=pack[k]; else el.textContent=pack[k];
+    });
+    document.querySelectorAll('#lang button').forEach(function(b){b.classList.toggle('on',b.dataset.l===lang)});
+  }
+  function closeAll(){
+    document.querySelectorAll('.d7w.open').forEach(function(w){
+      if(document.fullscreenElement===w){try{document.exitFullscreen()}catch(e){}}
+      w.classList.remove('open');
+    });
+    var m=document.getElementById('d7mask'); m.classList.remove('on'); m.hidden=true;
+    document.body.style.overflow='';
+  }
+  function openWin(id, prod){
+    if(prod) product=prod;
+    closeAll();
+    var w=document.getElementById(id); if(!w) return;
+    w.classList.add('open');
+    var m=document.getElementById('d7mask'); m.hidden=false; m.classList.add('on');
+    document.body.style.overflow='hidden';
+    payTitle();
+  }
+  function toggleFs(w){
+    if(document.fullscreenElement===w){try{document.exitFullscreen()}catch(e){} return}
+    var f=w.requestFullscreen||w.webkitRequestFullscreen;
+    if(f){ try{var p=f.call(w); p&&p.catch&&p.catch(function(){})}catch(e){} }
+  }
+  /* lang buttons */
+  var lg=document.getElementById('lang');
+  [['pl','PL'],['en','EN'],['de','DE']].forEach(function(a){
+    var b=document.createElement('button'); b.type='button'; b.className='g'; b.dataset.l=a[0]; b.textContent=a[1];
+    b.onclick=function(){lang=a[0]; try{localStorage.setItem('d7_sklep_lang',lang)}catch(e){} applyLang();};
+    lg.appendChild(b);
+  });
+  document.querySelectorAll('[data-open]').forEach(function(b){
+    b.addEventListener('click',function(){ openWin(b.getAttribute('data-open'), b.getAttribute('data-prod')||product); });
+  });
+  document.querySelectorAll('.d7w').forEach(function(w){
+    var cl=w.querySelector('[data-close]'), fs=w.querySelector('[data-fs]');
+    if(cl) cl.addEventListener('click',closeAll);
+    if(fs) fs.addEventListener('click',function(){toggleFs(w)});
+  });
+  document.getElementById('d7mask').addEventListener('click',closeAll);
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape'&&e.key!=='Esc') return;
+    if(document.fullscreenElement){try{document.exitFullscreen()}catch(err){} return;}
+    if(document.querySelector('.d7w.open')) closeAll();
+  }, true);
+  document.addEventListener('fullscreenchange',function(){
+    document.querySelectorAll('.d7w').forEach(function(w){ w.classList.toggle('sg-fs', document.fullscreenElement===w); });
+  });
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.getAttribute('data-copy');
+      var ok=function(){var o=b.textContent;b.textContent='✓';setTimeout(function(){b.textContent=o},1200)};
+      if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(ok,function(){ok()});
+      else {var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove();ok();}
+    });
+  });
+  var refIn=document.getElementById('ref-in');
+  function showLink(){
+    var c=cleanRef(refIn.value); if(c&&c.length<3) c='';
+    var u=location.origin+location.pathname.replace(/\/$/,'')+(location.pathname.indexOf('.html')>=0?'':'/sklep.html');
+    if(!/\.html$/.test(u)) u=u.replace(/\/?$/,'/sklep.html');
+    /* pages path */
+    if(u.indexOf('sklep.html')<0) u += (u.slice(-1)==='/'?'':'/')+'sklep.html';
+    var link=c? (u.split('?')[0]+'?ref='+encodeURIComponent(c)) : u.split('?')[0];
+    document.getElementById('ref-link').textContent=link;
+    return {c:c,link:link};
+  }
+  refIn.value=getRef();
+  refIn.addEventListener('input',function(){
+    var c=cleanRef(refIn.value); refIn.value=c;
+    if(c.length>=3){ try{localStorage.setItem('d7_ref',c)}catch(e){} }
+    showLink(); payTitle();
+  });
+  document.getElementById('ref-gen').addEventListener('click',function(){
+    var abc='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s='D7-';
+    for(var i=0;i<4;i++) s+=abc[Math.floor(Math.random()*abc.length)];
+    refIn.value=s; try{localStorage.setItem('d7_ref',s)}catch(e){}
+    showLink(); payTitle();
+  });
+  document.getElementById('ref-copy').addEventListener('click',function(){
+    var L=showLink(); var b=this;
+    if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(L.link);
+    else {var x=document.createElement('textarea');x.value=L.link;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove();}
+    var o=b.textContent;b.textContent='✓';setTimeout(function(){b.textContent=o},1200);
+  });
+  applyLang(); showLink(); payTitle();
+  window.__d7sklep={getRef:getRef,payTitle:payTitle,openWin:openWin,closeAll:closeAll,cleanRef:cleanRef};
+  // Cooperate with js/d7-zaplac.js if it is added later (one window at a time). Not included here to avoid a second payment UI.
+  window.closeWin=closeAll;
+})();
+</script>
+</body>
+</html>
