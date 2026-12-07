@@ -1,6 +1,6 @@
-// D7 Super G SW (cache d7-superapp-v14, Pages 2026-12-05): relative scope, shell precache, network-only for /api and APK
+// D7 Super G SW (cache d7-superapp-v15, Pages 2026-12-07): relative scope, shell precache, network-only for /api and APK
 const BASE = self.location.pathname.replace(/[^/]+$/, '');
-const C = 'd7-superapp-v14';
+const C = 'd7-superapp-v15';
 const A = [
   BASE+'superapp.html',
   BASE+'js/superapp-api-shim.js',
@@ -17,6 +17,7 @@ const A = [
   BASE+'js/d7-store-sg.js',
   BASE+'js/d7-zaplac.js',
   BASE+'js/sg-genius.js',
+  BASE+'js/sg-trancegate.js',
   BASE+'store.html',
   BASE+'store-products.json',
   BASE+'superapp.webmanifest',
