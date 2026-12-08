@@ -420,7 +420,7 @@ var __async = (__this, __arguments, generator) => {
 })();
 (function() {
   "use strict";
-  const VERSION = "1.0.0";
+  const VERSION = "1.0.1";
   const N = window.DNative || null;
   const $ = (s) => document.querySelector(s), $$ = (s) => Array.from(document.querySelectorAll(s));
   const LOC = { pl: "pl-PL", en: "en-US", ru: "ru-RU", uk: "uk-UA", de: "de-DE", es: "es-ES" };
@@ -1582,7 +1582,7 @@ Stay in this persona, but keep following the LANGUAGE, THINKING and SAFETY rules
     msgsEl.innerHTML = "";
     const bot = S.bots.find((b) => b.id === c.botId);
     if (!c.msgs.length) {
-      const title = bot ? bot.emoji + " " + bot.name : t("welcome");
+      const title = bot ? bot.emoji + " " + bot.name : FL === "g" ? t("welcome").replace(/ D 🐉/, " G BOT \u26A1") : t("welcome").replace(/ D 🐉/, " D BOT \u{1F409}");
       const sub = bot ? bot.greeting || "" : t("welcomeSub");
       msgsEl.innerHTML = `<div class="welcome"><img src="icon-g-192.png" alt=""><h1>${esc(title)}</h1><div>${esc(sub)}</div><div class="note" style="margin-top:6px">${CFG.name} \u2013 Daniel's AI, opcjonalnie silnik Grok (xAI) z Twoim kluczem</div><div class="sugg">${(FL === "g" ? ["\u{1F9EC} Genius G Builder", ...t("sugg").slice(0, 3)] : t("sugg")).map((s) => `<button>${esc(s)}</button>`).join("")}</div></div>`;
       $$(".sugg button").forEach((b) => b.onclick = () => {
@@ -2536,6 +2536,25 @@ ${r.text.slice(0, 6e3)}`;
     if (j >= 0) s = s.slice(0, j + 7);
     return s.trim();
   }
+  function gMissingIds(files) {
+    const h = files["index.html"] || "", js = files["app.js"] || "";
+    if (!js) return [];
+    const have = new Set((h.match(/id=["']([\w-]+)["']/g) || []).map((x) => x.slice(4, -1)));
+    (js.match(/id\s*=\s*["']([\w-]+)["']|\.id\s*=\s*["']([\w-]+)/g) || []).forEach((x) => {
+      const m2 = x.match(/["']([\w-]+)/);
+      if (m2) have.add(m2[1]);
+    });
+    const want = /* @__PURE__ */ new Set();
+    let m;
+    const re = /getElementById\(\s*["']([\w-]+)["']\s*\)|\(\s*["']#([\w-]+)["']\s*\)/g;
+    while (m = re.exec(js)) want.add(m[1] || m[2]);
+    return [...want].filter((i) => !have.has(i)).slice(0, 40);
+  }
+  function gInsHtml(h, chunk) {
+    const re = [/<script[^>]+src=["']db\.js["']/i, /<script[^>]+src=["']app\.js["']/i, /<\/body>/i];
+    for (const r of re) if (r.test(h)) return h.replace(r, (m) => chunk + "\n" + m);
+    return h + chunk;
+  }
   function jsErr(c) {
     try {
       new Function(c);
@@ -2579,6 +2598,14 @@ UI text language: ${LNAME[lang] || "Polish"}. Output ONLY the file markers and c
     const css = files["style.css"] || "", js = files["app.js"] || "";
     h = h.replace(/<link[^>]+href=["']style\.css["'][^>]*>/i, () => "<style>\n" + css + "\n</style>");
     if (!/<style>/i.test(h) && css) h = h.replace(/<\/head>/i, () => "<style>\n" + css + "\n</style></head>");
+    {
+      const tag = /<script[^>]+src=["']app\.js["'][^>]*>\s*<\/script>/i;
+      const m = h.match(tag), b = h.search(/<body/i);
+      if (m && b > 0 && h.indexOf(m[0]) < b && !/type=["']module/i.test(m[0]) && /<\/body>/i.test(h)) {
+        h = h.replace(m[0], "");
+        h = h.replace(/<\/body>(?![\s\S]*<\/body>)/i, () => m[0] + "</body>");
+      }
+    }
     const hasDb = /src=["']db\.js["']/i.test(h);
     h = h.replace(/<script[^>]+src=["']db\.js["'][^>]*>\s*<\/script>/i, () => "<script>\n" + DBJS + "\n<\/script>");
     if (/src=["']app\.js["']/i.test(h)) h = h.replace(/<script[^>]+src=["']app\.js["'][^>]*>\s*<\/script>/i, () => (hasDb ? "" : "<script>\n" + DBJS + "\n<\/script>") + "<script>\n" + js + "\n<\/script>");
@@ -2667,6 +2694,27 @@ USER REQUEST: ${desc}`;
         const r = yield gLLM([{ role: "system", content: GM_SYS(lang) }, { role: "user", content: spec + "\n\nindex.html:\n" + cutMid(files["index.html"] || "", 6e3) + "\n\nWrite ONLY a complete, syntactically valid app.js for this index.html (max 250 lines, all logic, use DB). No marker, no fences." }], progEl, "js");
         const c2 = r.text.replace(/^[\s\S]*?=== FILE:\s*app\.js[^\n]*\n/, "").replace(/^\s*```\w*\n?/, "").replace(/\n?```\s*$/, "").trim();
         if (!jsErr(c2) || c2.length > files["app.js"].length * 0.5 && jsErr(c2).length <= err.length) files["app.js"] = c2;
+      }
+      const miss = gMissingIds(files);
+      if (miss.length) {
+        progEl.textContent = "\u{1F527} HTML: #" + miss.slice(0, 6).join(" #");
+        try {
+          const r = yield runLLM([{ role: "system", content: "You are Genius G. app.js references element ids that are missing from index.html. Write ONLY an HTML snippet (no fences, no explanations) containing well-placed, styled-by-existing-classes elements with EXACTLY these ids so app.js works: " + miss.join(", ") + ". UI language: " + (LNAME[lang] || "Polish") + "." }, { role: "user", content: "index.html:\n" + cutMid(files["index.html"], 5e3) + "\n\napp.js:\n" + cutMid(files["app.js"], 6e3) }], null, gAbort.signal, { onWait: (s) => progEl.textContent = s, rounds: 7 });
+          let snip = r.text.replace(/^\s*```\w*\n?/, "").replace(/\n?```\s*$/, "").trim();
+          if (/<(html|head|body)\b/i.test(snip)) {
+            const m = snip.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+            snip = m ? m[1].replace(/<script[\s\S]*?<\/script>/gi, "") : "";
+          }
+          if (snip) files["index.html"] = gInsHtml(files["index.html"], '<div class="gg-added">' + snip + "</div>");
+        } catch (e) {
+          if (e.name === "AbortError") throw e;
+        }
+        const still = gMissingIds(files);
+        if (still.length) files["index.html"] = gInsHtml(files["index.html"], '<div class="gg-added" hidden>' + still.map((i) => '<div id="' + i + '"></div>').join("") + "</div>");
+      }
+      {
+        const h = files["index.html"], b = h.search(/<body/i), a = h.search(/<script[^>]+src=["']app\.js/i);
+        if (b > 0 && a >= 0 && a < b) files["index.html"] = h.replace(/<script(?![^>]*defer)([^>]+src=["'](?:db|app)\.js["'])/gi, "<script defer$1");
       }
       files["db.js"] = DBJS;
       return { files, plan, engine };
