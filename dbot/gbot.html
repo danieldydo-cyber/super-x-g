@@ -1,0 +1,3614 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#07070f">
+<title>DBOT · D Bot</title>
+<link rel="icon" href="icon-g-192.png">
+<link rel="stylesheet" href="vendor/katex.min.css">
+<script src="vendor/katex.min.js" defer></script>
+<style>
+:root{--bg:#07070f;--bg2:#0f0d1e;--card:#151229;--line:#2a2350;--txt:#ece9ff;--mut:#9a93c4;--pink:#ff2d78;--cyan:#00e5ff;--vio:#9b4dff;--ok:#2bd97c;--warn:#ffb020}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(1200px 600px at 80% -10%,#2a0f45 0,transparent 60%),radial-gradient(900px 500px at -10% 110%,#3a0820 0,transparent 55%),var(--bg)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+header{display:flex;align-items:center;gap:4px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid var(--line);background:rgba(10,8,22,.85);backdrop-filter:blur(8px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.5px;margin-right:auto;min-width:0}
+.logo img{width:34px;height:34px;border-radius:10px;box-shadow:0 0 14px #ff2d7888}
+.logo b{background:linear-gradient(90deg,var(--pink),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:18px}
+.logo small{display:block;font-weight:500;color:var(--mut);font-size:11px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:30vw}
+.hb{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 5px;min-width:34px;height:36px}
+.hb:hover,.hb:focus-visible{border-color:var(--cyan)}
+#langSel{flex:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:3px 6px;font-size:12px;color:var(--txt)}
+#msgs{flex:1;overflow-y:auto;padding:14px 10px 8px;scroll-behavior:smooth}
+.m{max-width:min(860px,94%);margin:0 0 12px;display:flex;flex-direction:column}
+.m.u{margin-left:auto;align-items:flex-end}
+.m .b{padding:10px 13px;border-radius:16px;background:var(--card);border:1px solid var(--line);word-wrap:break-word;overflow-wrap:anywhere;max-width:100%}
+.m.u .b{background:linear-gradient(135deg,#3b0f5c,#5c0f3a);border-color:#7a2a8a}
+.m.a .b{border-left:3px solid var(--cyan)}
+.m.sys .b{background:#1d1a10;border-color:#5a4a10;color:#ffe2a0;font-size:13px}
+.m .b p{margin:.3em 0}.m .b pre{background:#05040c;border:1px solid var(--line);border-radius:10px;padding:10px;overflow-x:auto;font-size:13px}
+.m .b code{background:#05040c;border-radius:5px;padding:1px 5px;font-size:13px}.m .b pre code{padding:0;background:none}
+.m .b a{color:var(--cyan)}.m .b h1,.m .b h2,.m .b h3{margin:.4em 0;font-size:1.08em;color:#ffb3d0}
+.m .b ul,.m .b ol{margin:.3em 0;padding-left:1.3em}
+.m .b img.gen{display:block;max-width:100%;border-radius:12px;margin-top:6px;border:1px solid var(--line)}
+.m .meta{font-size:11px;color:var(--mut);margin:3px 4px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.m .meta button{background:none;border:1px solid transparent;border-radius:8px;padding:1px 6px;color:var(--mut);font-size:13px}
+.m .meta button:hover{border-color:var(--line);color:var(--txt)}
+.src{font-size:12px;color:var(--mut);margin-top:6px;border-top:1px dashed var(--line);padding-top:5px}
+.src a{color:var(--cyan);margin-right:8px}
+.typing::after{content:"▍";animation:bl 1s infinite;color:var(--pink)}@keyframes bl{50%{opacity:0}}
+.status{font-size:12px;color:var(--mut);padding:0 12px;min-height:18px}
+#bar{display:flex;gap:6px;padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(10,8,22,.92);align-items:flex-end}
+#inp{flex:1;resize:none;max-height:140px;min-height:44px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;outline:none}
+#inp:focus{border-color:var(--vio)}
+.ib{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:19px;flex:none}
+#send{background:linear-gradient(135deg,var(--pink),var(--vio));border:none}
+#mic.on{background:var(--pink);animation:pu 1s infinite}@keyframes pu{50%{box-shadow:0 0 0 6px #ff2d7844}}
+.chips{display:flex;gap:6px;padding:4px 10px 0;overflow-x:auto;scrollbar-width:none}
+.chip{flex:none;font-size:12px;padding:4px 10px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--mut)}
+.chip.on{border-color:var(--cyan);color:var(--cyan)}
+/* panels: one at a time */
+#ov{position:fixed;inset:0;background:#0009;display:none;z-index:40}
+.panel{position:fixed;z-index:50;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,94vw);max-height:86vh;display:none;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 60px #000c,0 0 30px #9b4dff33}
+.panel.open{display:flex}
+.panel.fs{width:100vw;height:100vh;max-height:100vh;border-radius:0;left:0;top:0;transform:none}
+.ph{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.ph h2{margin:0;font-size:16px;margin-right:auto}
+.ph button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.pb{padding:12px 14px;overflow-y:auto}
+.pb label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+.pb input,.pb select,.pb textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+.pb .row{display:flex;gap:6px;align-items:center}.pb .row>*{flex:1}
+.btn{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:4px 4px 4px 0;text-decoration:none;color:var(--txt)}
+.btn.p{background:linear-gradient(135deg,var(--pink),var(--vio));border:none}
+.btn.d{border-color:#7a1f3a;color:#ff8fae}
+.li{display:flex;align-items:center;gap:6px;padding:8px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--card)}
+.li .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.li.cur{border-color:var(--cyan)}
+.note{font-size:12px;color:var(--mut)}
+.pay{font-family:ui-monospace,monospace;font-size:15px;background:var(--bg);padding:8px;border-radius:10px;border:1px solid var(--line);word-break:break-all}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#000d;border:1px solid var(--cyan);padding:8px 14px;border-radius:12px;display:none;z-index:99;font-size:13px;max-width:90vw}
+.welcome{text-align:center;color:var(--mut);padding:24px 10px}
+.welcome img{width:92px;border-radius:24px;box-shadow:0 0 30px #ff2d7866}
+.welcome h1{color:var(--txt);font-size:22px;margin:10px 0 4px}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.sugg button{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--txt)}
+.gtabs{display:flex;gap:6px;margin-bottom:8px}.gtabs button{flex:1;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card)}.gtabs button.on{border-color:var(--pink);color:#ffb3d0}
+#gFrame{width:100%;height:52vh;border:1px solid var(--line);border-radius:12px;background:#fff}
+.panel.fs #gFrame{height:62vh}
+#gCode{font-family:ui-monospace,monospace;font-size:12px;height:40vh}
+.tpls{display:flex;flex-wrap:wrap;gap:6px}.tpls button{font-size:12px;padding:6px 9px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.gprog{font-size:12px;color:var(--cyan);min-height:16px;margin:4px 0}
+body.g{--pink:#ffb020;--vio:#00c853;--cyan:#38f9d7}
+body.g{background:radial-gradient(1200px 600px at 80% -10%,#0f3a2a 0,transparent 60%),radial-gradient(900px 500px at -10% 110%,#3a2a08 0,transparent 55%),var(--bg)}
+.cb{border:1px solid var(--line);border-radius:10px;margin:.4em 0;overflow:hidden;background:#05040c}
+.cbh{display:flex;align-items:center;gap:4px;padding:3px 6px;background:#120f24;font-size:11px;color:var(--mut)}
+.cbh span{margin-right:auto}.cbh button{background:none;border:1px solid var(--line);border-radius:7px;color:var(--txt);font-size:12px;padding:1px 7px}
+.cb pre{margin:0;border:0!important;border-radius:0!important}
+.hl-k{color:#ff79c6}.hl-s{color:#f1fa8c}.hl-c{color:#6c7a9c;font-style:italic}.hl-n{color:#bd93f9}.hl-t{color:#8be9fd}
+#atts{display:flex;gap:6px;padding:0 10px;flex-wrap:wrap}
+.att{font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px 8px;display:flex;align-items:center;gap:5px}
+.att img{height:34px;border-radius:6px}.att button{background:none;border:none;color:var(--mut)}
+.m .b img.up{max-width:220px;max-height:220px;border-radius:10px;display:block;margin-top:6px}
+.m .b .fchip{display:inline-block;font-size:12px;background:#0006;border-radius:8px;padding:2px 8px;margin:4px 4px 0 0}
+#artFrame{width:100%;height:55vh;border:1px solid var(--line);border-radius:12px;background:#fff}.panel.fs #artFrame{height:65vh}
+#artCode{font-family:ui-monospace,monospace;font-size:12px;height:30vh}
+.katex-display{overflow-x:auto;overflow-y:hidden}
+details.brain{border:1px solid var(--line);border-radius:10px;margin:4px 0;background:#0b0918}details.brain summary{cursor:pointer;padding:5px 9px;font-size:13px;color:var(--cyan)}details.brain div{padding:0 10px 6px;font-size:13.5px}
+.brrow{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px;margin:6px 0;background:var(--card)}.brrow.on{border-color:var(--cyan)}
+.brrow .cfg{grid-column:1/3;display:flex;gap:4px}.brrow .cfg>*{flex:1;font-size:12px;padding:5px}
+.slot{border:1px solid var(--line);border-radius:12px;padding:8px;margin:8px 0;background:var(--card)}.slot.run{border-color:var(--ok)}.slot.pause{border-color:var(--warn)}
+.slot .log{max-height:220px;overflow:auto;font-size:12px;background:#05040c;border-radius:8px;padding:6px;margin-top:6px;white-space:pre-wrap}
+.slot .log .st{border-bottom:1px dashed var(--line);padding:3px 0}
+.agc{font-size:11px;color:var(--mut)}
+</style>
+</head>
+<body><script>window.DBOT_FLAVOR='g'</script>
+<header>
+  <div class="logo"><img src="icon-g-192.png" alt=""><div><b id="appName">D BOT</b><small id="engBadge">D Bot</small></div></div>
+  <button class="hb" id="bNew" title="+">＋</button>
+  <button class="hb" data-p="pGen" title="Genius G Builder">🧬</button>
+  <button class="hb" data-p="pChats" title="Chats">💬</button>
+  <button class="hb" data-p="pBrains" title="7 Mózgów">🧠</button>
+  <button class="hb" data-p="pSet" title="Settings">⚙️</button>
+  <button class="hb" data-p="pMore" title="Menu">☰</button>
+</header>
+<div id="msgs"></div>
+<div class="status" id="status"></div>
+<div class="chips">
+  <button class="chip" id="cBot">🤖 D</button>
+  <button class="chip" id="cBrain">🧠 7</button>
+  <button class="chip" id="cAgents">👥 777</button>
+  <button class="chip" data-p="pAuto">🤖 Auto ×7</button>
+  <button class="chip" id="cWeb">🌐</button>
+  <button class="chip" id="cTts">🔊</button>
+  <button class="chip" id="cHands">🎙️</button>
+  <button class="chip" id="cImg">🎨</button>
+  <button class="chip" id="cCalc">🧮</button>
+  <select id="langSel" class="chip" aria-label="Language"><option value="pl">PL</option><option value="en">EN</option><option value="ru">RU</option><option value="uk">UA</option><option value="de">DE</option><option value="es">ES</option></select>
+</div>
+<div id="atts"></div>
+<div id="bar">
+  <button class="ib" id="att" title="Attach">📎</button><input type="file" id="attIn" multiple accept="image/*,.pdf,.txt,.md,.csv,.json,.js,.ts,.html,.css,.py,.java,.xml,.srt,.log" style="display:none">
+  <button class="ib" id="mic" title="Mic">🎤</button>
+  <textarea id="inp" rows="1"></textarea>
+  <button class="ib" id="send" title="Send">➤</button>
+</div>
+<div id="ov"></div>
+
+<div class="panel" id="pChats"><div class="ph"><h2 data-i="chats"></h2><button class="fsb">⛶</button><button class="xb">✕</button></div><div class="pb">
+  <button class="btn p" id="bNew2" data-i="newChat"></button><button class="btn" id="bExpChat" data-i="expChat"></button>
+  <input id="chatSearch" data-ph="search" style="margin:6px 0">
+  <label data-i="projects"></label>
+  <div class="row"><select id="projSel"></select><button class="btn" style="flex:none" id="bProjNew">＋</button><button class="btn" style="flex:none" id="bProjEdit">✏️</button><button class="btn d" style="flex:none" id="bProjDel">🗑</button></div>
+  <div id="projEdit" style="display:none"><input id="projName" data-ph="projName"><label data-i="projInstr"></label><textarea id="projInstr" rows="3"></textarea><button class="btn p" id="bProjSave" data-i="save"></button></div>
+  <div id="chatList"></div></div></div>
+
+<div class="panel" id="pMem"><div class="ph"><h2 data-i="memory"></h2><button class="fsb">⛶</button><button class="xb">✕</button></div><div class="pb">
+  <p class="note" data-i="memNote"></p>
+  <div class="row"><input id="factIn"><button class="btn p" id="bAddFact" style="flex:none" data-i="add"></button></div>
+  <div id="factList"></div>
+  <hr style="border-color:var(--line)">
+  <button class="btn" id="bExport" data-i="export"></button>
+  <button class="btn" id="bImport" data-i="import"></button>
+  <input type="file" id="fileIn" accept="application/json,.json" style="display:none">
+  <button class="btn d" id="bClear" data-i="clearAll"></button></div></div>
+
+<div class="panel" id="pSet"><div class="ph"><h2 data-i="settings"></h2><button class="fsb">⛶</button><button class="xb">✕</button></div><div class="pb">
+  <label data-i="engine"></label>
+  <select id="sEngine"><option value="auto">Auto</option><option value="free">Free · Pollinations (+LLM7)</option><option value="xai">Grok · xAI</option><option value="claude">Claude · Anthropic</option><option value="gemini">Gemini · Google</option><option value="openai">OpenAI</option><option value="custom">Custom OpenAI-compatible</option></select>
+  <p class="note" data-i="engNote"></p>
+  <p class="note">🔒 <span data-i="keyLocal"></span></p>
+  <details open><summary>Grok · xAI</summary>
+  <div class="row"><input id="sXaiKey" type="password" autocomplete="off" placeholder="xai-..."><button class="btn" style="flex:none" data-show="sXaiKey">👁</button></div>
+  <div class="row"><select data-msel="sXaiModel"><option>grok-4.7</option><option>grok-4.6</option><option>grok-4.20-0309-reasoning</option><option>grok-4.20-0309-non-reasoning</option><option>grok-4</option></select><input id="sXaiModel" placeholder="grok-4.7"></div>
+  <button class="btn" data-models="xai" data-i="fetchModels"></button></details>
+  <details><summary>Claude · Anthropic</summary>
+  <div class="row"><input id="sClaKey" type="password" autocomplete="off" placeholder="sk-ant-..."><button class="btn" style="flex:none" data-show="sClaKey">👁</button></div>
+  <div class="row"><select data-msel="sClaModel"><option>claude-sonnet-5-5</option><option>claude-opus-5-5</option><option>claude-fable-5-2</option><option>claude-haiku-5-5</option></select><input id="sClaModel" placeholder="claude-sonnet-5-5"></div>
+  <button class="btn" data-models="claude" data-i="fetchModels"></button></details>
+  <details><summary>Gemini · Google (AI Studio free key)</summary>
+  <div class="row"><input id="sGemKey" type="password" autocomplete="off" placeholder="AIza..."><button class="btn" style="flex:none" data-show="sGemKey">👁</button></div>
+  <div class="row"><select data-msel="sGemModel"><option>gemini-3.6-flash</option><option>gemini-4-neon</option><option>gemini-4-carbon</option><option>gemini-4-hydrogen</option><option>gemini-flash-latest</option></select><input id="sGemModel" placeholder="gemini-3.6-flash"></div>
+  <button class="btn" data-models="gemini" data-i="fetchModels"></button></details>
+  <details><summary>OpenAI</summary>
+  <div class="row"><input id="sOaiKey" type="password" autocomplete="off" placeholder="sk-..."><button class="btn" style="flex:none" data-show="sOaiKey">👁</button></div>
+  <div class="row"><select data-msel="sOaiModel"><option>gpt-6.2-sol</option><option>gpt-6.2-astra</option><option>gpt-6.1-terra</option><option>gpt-6-luna</option></select><input id="sOaiModel" placeholder="gpt-6.2-sol"></div>
+  <button class="btn" data-models="openai" data-i="fetchModels"></button></details>
+  <details><summary>Custom OpenAI-compatible</summary>
+  <input id="sCUrl" placeholder="https://.../v1/chat/completions">
+  <div class="row"><input id="sCKey" type="password" placeholder="API key"><input id="sCModel" placeholder="model"></div></details>
+  <details><summary>Pollinations (<span data-i="optional"></span>)</summary><input id="sPKey" type="password" placeholder="enter.pollinations.ai key"></details>
+  <select id="sModelsOut" style="display:none"></select>
+  <label data-i="uiLang"></label>
+  <select id="sLang"><option value="pl">Polski</option><option value="en">English</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="de">Deutsch</option><option value="es">Español</option></select>
+  <label data-i="voiceLang"></label>
+  <select id="sVoice"><option value="auto">Auto</option><option value="pl">Polski</option><option value="en">English</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="de">Deutsch</option><option value="es">Español</option></select>
+  <label data-i="webMode"></label>
+  <select id="sWeb"><option value="auto" data-i="webAuto"></option><option value="always" data-i="webAlways"></option><option value="off" data-i="webOff"></option></select>
+  <label data-i="extraPrompt"></label><textarea id="sExtra" rows="3"></textarea>
+  <button class="btn p" id="bSave" data-i="save"></button>
+  <button class="btn" id="bTest" data-i="test"></button>
+  <p class="note" id="testOut"></p></div></div>
+
+<div class="panel" id="pMore"><div class="ph"><h2>DBOT</h2><button class="fsb">⛶</button><button class="xb">✕</button></div><div class="pb">
+  <button class="btn" data-p="pMem">📌 <span data-i="memory"></span></button>
+  <button class="btn" data-p="pLinks">🔗 <span data-i="links"></span></button>
+  <button class="btn" data-p="pDl">⬇️ <span data-i="download"></span></button>
+  <button class="btn" data-p="pPay">💸 <span data-i="support"></span></button>
+  <button class="btn" data-p="pGen">🧬 Genius G Builder</button>
+  <button class="btn" data-p="pAgents">👥 777 Agentów</button>
+  <button class="btn" data-p="pAuto">🤖 7 Agentów Autonomicznych</button>
+  <button class="btn" data-p="pBrains">🧠 7 Mózgów</button>
+  <button class="btn" id="bExpChat2">⤓ <span data-i="expChat"></span></button>
+  <button class="btn" data-p="pAbout">ℹ️ <span data-i="about"></span></button></div></div>
+
+<div class="panel" id="pLinks"><div class="ph"><h2 data-i="links"></h2><button class="fsb">⛶</button><button class="xb">✕</button></div><div class="pb">
+  <a class="btn p ext" href="https://danieldydo-cyber.github.io/super-x-g/">🎛️ D7 DJ Studio</a>
+  <a class="btn ext" href="https://danieldydo-cyber.github.io/super-x-g/dloop.html">🔁 DLoop</a>
+  <a class="btn ext" href="https://danieldydo-cyber.github.io/super-x-g/superdj.html">🎧 Super DJ</a>
+  <a class="btn ext" href="https://danieldydo-cyber.github.io/super-x-g/superapp.html">🚀 Super App</a>
+  <a class="btn ext" href="https://danieldydo-cyber.github.io/super-x-g/sklep.html">🛒 Sklep D7</a>
+  <a class="btn ext" href="https://vm.tiktok.com/ZN8uqSuvJ/">🎵 TikTok DJ DaX</a></div></div>
+
+<div class="panel" id="pDl"><div class="ph"><h2>⬇️ <span data-i="download"></span></h2><button class="fsb">⛶</button><button class="xb">✕</button></div><div class="pb">
+  <a class="btn p ext" href="https://danieldydo-cyber.github.io/super-x-g/downloads/DBOT.apk">🐉 Android · DBOT.APK</a>
+  <a class="btn p ext" href="https://danieldydo-cyber.github.io/super-x-g/downloads/GBOT.apk">🧬 Android · GBOT.APK</a>
+  <a class="btn ext" href="https://danieldydo-cyber.github.io/super-x-g/dbot.html">🌐 Web / iPhone / iPad · D BOT &amp; G BOT</a>
+  <p class="note" data-i="dlNote"></p></div></div>
+
+<div class="panel" id="pPay"><div class="ph"><h2>💸 <span data-i="support"></span></h2><button class="fsb">⛶</button><button class="xb">✕</button></div><div class="pb">
+  <p data-i="payNote"></p>
+  <label>BLIK (telefon)</label><div class="row"><div class="pay">730 377 357</div><button class="btn" style="flex:none" data-copy="730377357">📋</button></div>
+  <label>Nest Bank · IBAN · Daniel Dydo</label><div class="row"><div class="pay">PL45 1870 1045 2083 1058 7576 0001</div><button class="btn" style="flex:none" data-copy="PL45187010452083105875760001">📋</button></div>
+  <label data-i="title"></label><div class="pay">DBOT wsparcie</div></div></div>
+
+<div class="panel" id="pAbout"><div class="ph"><h2>ℹ️ <span data-i="about"></span></h2><button class="fsb">⛶</button><button class="xb">✕</button></div><div class="pb">
+  <p><b>DBOT – Daniel's AI, opcjonalnie silnik Grok (xAI) z Twoim kluczem.</b></p>
+  <p class="note" data-i="aboutNote"></p>
+  <p class="note">v1.0.0 · DJ DaX · Kraków</p></div></div>
+
+
+<div class="panel" id="pGen"><div class="ph"><h2>🧬 Genius G Builder</h2><button class="fsb">⛶</button><button class="xb">✕</button></div><div class="pb">
+  <div class="gtabs"><button id="gtApp" class="on">🧩 App</button><button id="gtBot">🤖 Bot</button><button id="gtLib">📚 <span data-i="gLib"></span></button></div>
+  <div id="gApp">
+    <p class="note" data-i="gAppNote"></p>
+    <div class="tpls" id="gTpls"></div>
+    <label data-i="gDescribe"></label><textarea id="gDesc" rows="3"></textarea>
+    <button class="btn p" id="gMake" data-i="gMake"></button><button class="btn" id="gStop">■</button>
+    <div class="gprog" id="gProg"></div>
+    <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="gMulti" checked style="width:auto"> <span data-i="gMulti"></span></label>
+    <div id="gPlan" class="note" style="white-space:pre-wrap"></div>
+    <div id="gOut" style="display:none">
+      <div class="row"><input id="gName" placeholder="Nazwa"><button class="btn" style="flex:none" id="gSaveApp">💾</button><button class="btn" style="flex:none" id="gExport">⤓ .html</button><button class="btn" style="flex:none" id="gZip">⤓ .zip</button><button class="btn" style="flex:none" id="gShare">↗️</button></div>
+      <div class="row"><select id="gVer"></select><button class="btn" style="flex:none" id="gUndo">↶ Undo</button><select id="gFileSel"></select><button class="btn" style="flex:none" id="gCodeT">&lt;/&gt;</button></div>
+      <iframe id="gFrame" sandbox="allow-scripts allow-forms allow-modals allow-pointer-lock allow-popups" referrerpolicy="no-referrer"></iframe>
+      <textarea id="gCode" style="display:none" spellcheck="false"></textarea>
+      <label data-i="gFix"></label><div class="row"><input id="gFixIn"><button class="btn p" style="flex:none" id="gFixB" data-i="gFixB"></button></div>
+    </div>
+    <button class="btn" id="gImport" data-i="gImport"></button><input type="file" id="gFile" accept=".html,.htm,text/html" style="display:none">
+  </div>
+  <div id="gBot" style="display:none">
+    <p class="note" data-i="gBotNote"></p>
+    <div class="tpls" id="gBotTpls"></div>
+    <label data-i="gDescribe"></label><textarea id="gBotDesc" rows="3"></textarea>
+    <button class="btn p" id="gMakeBot" data-i="gMakeBot"></button>
+    <div class="gprog" id="gBotProg"></div>
+    <div id="gBotOut" style="display:none">
+      <div class="row"><input id="gBotEmoji" style="flex:0 0 60px" maxlength="4"><input id="gBotName"></div>
+      <label>System prompt</label><textarea id="gBotPrompt" rows="6"></textarea>
+      <label data-i="gGreeting"></label><input id="gBotGreet">
+      <button class="btn p" id="gSaveBot" data-i="gSaveBot"></button>
+    </div>
+  </div>
+  <div id="gLib" style="display:none"><h3 style="margin:6px 0">🧩 Apps</h3><div id="gAppList"></div><h3 style="margin:10px 0 6px">🤖 Bots</h3><div id="gBotList"></div></div>
+</div></div>
+
+
+<div class="panel" id="pArt"><div class="ph"><h2>🖼️ Canvas / Artifact</h2><button class="fsb">⛶</button><button class="xb">✕</button></div><div class="pb">
+  <div class="row"><button class="btn" id="artRun">▶</button><button class="btn" id="artCopy">📋</button><button class="btn" id="artDl">⤓</button><button class="btn" id="artToG">🧬</button><button class="btn" id="artToggle">&lt;/&gt;</button></div>
+  <iframe id="artFrame" sandbox="allow-scripts allow-forms allow-modals allow-pointer-lock" referrerpolicy="no-referrer"></iframe>
+  <textarea id="artCode" style="display:none" spellcheck="false"></textarea>
+</div></div>
+
+<div class="panel" id="pBrains"><div class="ph"><h2>🧠 7 Mózgów</h2><button class="fsb">⛶</button><button class="xb">✕</button></div><div class="pb">
+  <p class="note" data-i="brNote"></p>
+  <button class="btn p" id="brAll">🧠 <span data-i="brAll"></span></button><button class="btn" id="brOff">🐉 <span data-i="defBot"></span></button>
+  <div id="brList"></div>
+  <label><input type="checkbox" id="brSeq" style="width:auto"> <span data-i="brSeq"></span></label>
+</div></div>
+
+<div class="panel" id="pAgents"><div class="ph"><h2>👥 777 Agentów</h2><button class="fsb">⛶</button><button class="xb">✕</button></div><div class="pb">
+  <div class="row"><input id="agSearch" placeholder="🔎 DJ, kod, marketing, mentor…"><select id="agCat"></select></div>
+  <p class="note" id="agCount"></p><div id="agList"></div><button class="btn" id="agMore">…</button>
+</div></div>
+<div class="panel" id="pAuto"><div class="ph"><h2>🤖 7 Agentów Autonomicznych</h2><button class="fsb">⛶</button><button class="xb">✕</button></div><div class="pb">
+  <p class="note" data-i="auNote"></p>
+  <div id="auSlots"></div>
+</div></div>
+<div id="toast"></div>
+<script>
+var __defProp = Object.defineProperty;
+var __defProps = Object.defineProperties;
+var __getOwnPropDescs = Object.getOwnPropertyDescriptors;
+var __getOwnPropSymbols = Object.getOwnPropertySymbols;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __propIsEnum = Object.prototype.propertyIsEnumerable;
+var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __spreadValues = (a, b) => {
+  for (var prop in b || (b = {}))
+    if (__hasOwnProp.call(b, prop))
+      __defNormalProp(a, prop, b[prop]);
+  if (__getOwnPropSymbols)
+    for (var prop of __getOwnPropSymbols(b)) {
+      if (__propIsEnum.call(b, prop))
+        __defNormalProp(a, prop, b[prop]);
+    }
+  return a;
+};
+var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
+var __async = (__this, __arguments, generator) => {
+  return new Promise((resolve, reject) => {
+    var fulfilled = (value) => {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    };
+    var rejected = (value) => {
+      try {
+        step(generator.throw(value));
+      } catch (e) {
+        reject(e);
+      }
+    };
+    var step = (x) => x.done ? resolve(x.value) : Promise.resolve(x.value).then(fulfilled, rejected);
+    step((generator = generator.apply(__this, __arguments)).next());
+  });
+};
+(function() {
+  if (!Object.entries) Object.entries = function(o) {
+    return Object.keys(o).map(function(k) {
+      return [k, o[k]];
+    });
+  };
+  if (!Object.values) Object.values = function(o) {
+    return Object.keys(o).map(function(k) {
+      return o[k];
+    });
+  };
+  if (!Promise.allSettled) Promise.allSettled = function(a) {
+    return Promise.all(a.map(function(p) {
+      return Promise.resolve(p).then(function(v) {
+        return { status: "fulfilled", value: v };
+      }, function(e) {
+        return { status: "rejected", reason: e };
+      });
+    }));
+  };
+  if (!String.prototype.padStart) String.prototype.padStart = function(n, s) {
+    var r = String(this);
+    s = s || " ";
+    while (r.length < n) r = s + r;
+    return r.slice(-n);
+  };
+  if (typeof window.AbortController === "undefined") {
+    var Sig = function() {
+      this.aborted = false;
+      this._l = [];
+    };
+    Sig.prototype.addEventListener = function(t, f) {
+      if (t === "abort") this._l.push(f);
+    };
+    Sig.prototype.removeEventListener = function() {
+    };
+    window.AbortController = function() {
+      this.signal = new Sig();
+    };
+    window.AbortController.prototype.abort = function() {
+      var s = this.signal;
+      if (s.aborted) return;
+      s.aborted = true;
+      s._l.forEach(function(f) {
+        try {
+          f();
+        } catch (e) {
+        }
+      });
+    };
+    var of = window.fetch;
+    window.fetch = function(u, o) {
+      if (o && o.signal && o.signal instanceof Sig) {
+        var s = o.signal;
+        o = Object.assign({}, o);
+        delete o.signal;
+        return new Promise(function(res, rej) {
+          if (s.aborted) {
+            var e = new Error("aborted");
+            e.name = "AbortError";
+            return rej(e);
+          }
+          s.addEventListener("abort", function() {
+            var e2 = new Error("aborted");
+            e2.name = "AbortError";
+            rej(e2);
+          });
+          of(u, o).then(res, rej);
+        });
+      }
+      return of(u, o);
+    };
+  }
+  if (!Element.prototype.replaceWith) Element.prototype.replaceWith = function(n) {
+    if (this.parentNode) this.parentNode.replaceChild(n, this);
+  };
+  if (!Element.prototype.prepend) Element.prototype.prepend = function(n) {
+    this.insertBefore(n, this.firstChild);
+  };
+  if (typeof window.DOMException !== "function") {
+    window.DOMException = function(m, n) {
+      var e = new Error(m);
+      e.name = n;
+      return e;
+    };
+  }
+})();
+(function() {
+  "use strict";
+  const VERSION = "1.0.0";
+  const N = window.DNative || null;
+  const $ = (s) => document.querySelector(s), $$ = (s) => Array.from(document.querySelectorAll(s));
+  const LOC = { pl: "pl-PL", en: "en-US", ru: "ru-RU", uk: "uk-UA", de: "de-DE", es: "es-ES" };
+  const LNAME = { pl: "Polish", en: "English", ru: "Russian", uk: "Ukrainian", de: "German", es: "Spanish" };
+  const T = {
+    pl: {
+      chats: "Rozmowy",
+      newChat: "\uFF0B Nowa rozmowa",
+      memory: "Pami\u0119\u0107",
+      settings: "Ustawienia",
+      links: "Linki D7",
+      download: "Pobierz aplikacj\u0119",
+      support: "Wsparcie",
+      about: "O DBOT",
+      memNote: "Fakty, kt\xF3re D pami\u0119ta zawsze (zapisane tylko w tym urz\u0105dzeniu). W czacie napisz: \u201Ezapami\u0119taj: \u2026\u201D.",
+      add: "Dodaj",
+      export: "\u2913 Eksport JSON",
+      import: "\u2912 Import JSON",
+      clearAll: "\u{1F5D1} Wyczy\u015B\u0107 wszystko",
+      engine: "Silnik AI",
+      engNote: "Auto = Grok (xAI), je\u015Bli wpiszesz klucz; inaczej darmowy model online bez klucza.",
+      keyLocal: "zapisany tylko w telefonie",
+      model: "Model Grok",
+      fetchModels: "Pobierz list\u0119 modeli xAI",
+      optional: "opcjonalnie",
+      uiLang: "J\u0119zyk aplikacji",
+      voiceLang: "J\u0119zyk g\u0142osu (mikrofon i mowa)",
+      webMode: "Wyszukiwanie w sieci",
+      webAuto: "Auto (pytania)",
+      webAlways: "Zawsze",
+      webOff: "Wy\u0142\u0105czone",
+      extraPrompt: "Dodatkowe instrukcje dla D",
+      save: "\u{1F4BE} Zapisz",
+      test: "\u{1F9EA} Test silnika",
+      dlNote: "Android: otw\xF3rz link w Chrome (nie w Messengerze/Facebooku) i wybierz \u201EPobierz mimo to\u201D, potem zezw\xF3l na instalacj\u0119. iPhone/iPad: otw\xF3rz wersj\u0119 web w Safari \u2192 Udost\u0119pnij \u2192 \u201EDo ekranu pocz\u0105tkowego\u201D.",
+      payNote: "Podoba Ci si\u0119 DBOT? Wesprzyj DJ DaX:",
+      title: "Tytu\u0142 przelewu",
+      aboutNote: "Domy\u015Blnie dzia\u0142a za darmo online (Pollinations, zapasowo LLM7) z wyszukiwaniem w Wikipedii i DuckDuckGo. Z w\u0142asnym kluczem xAI rozmawiasz z Grokiem. Klucze i pami\u0119\u0107 s\u0105 tylko w Twoim urz\u0105dzeniu. DBOT nie jest produktem xAI ani SpaceX.",
+      ph: "Napisz do D\u2026 (\u{1F3A8} obraz, \u{1F9EE} liczby, \u201Ezapami\u0119taj: \u2026\u201D)",
+      thinking: "D my\u015Bli\u2026",
+      searching: "\u{1F310} Szukam w sieci\u2026",
+      imgGen: "\u{1F3A8} Generuj\u0119 obraz\u2026",
+      listening: "\u{1F3A4} S\u0142ucham\u2026",
+      copied: "Skopiowano",
+      saved: "Zapisano",
+      remembered: "\u{1F9E0} Zapami\u0119tane:",
+      rateWait: "Darmowy limit serwera \u2014 ponawiam za {s} s\u2026",
+      allFail: "Nie uda\u0142o si\u0119 po\u0142\u0105czy\u0107 z \u017Cadnym silnikiem. Sprawd\u017A internet albo dodaj klucz w Ustawieniach.",
+      welcome: "Cze\u015B\u0107, jestem D \u{1F409}",
+      welcomeSub: "Tw\xF3j prywatny AI od DJ DaX. Pytaj o wszystko, w ka\u017Cdym j\u0119zyku.",
+      confirmClear: "Usun\u0105\u0107 wszystkie rozmowy i pami\u0119\u0107?",
+      delete: "Usu\u0144",
+      newTitle: "Nowa rozmowa",
+      sugg: ["Co nowego w muzyce techno?", "Narysuj smoka DJ-a w neonach", "Zaplanuj mi set 120 BPM hip-hop \u2192 trance", "Wyja\u015Bnij krok po kroku, jak dzia\u0142a sidechain"],
+      sources: "\u0179r\xF3d\u0142a",
+      noStt: "Rozpoznawanie mowy niedost\u0119pne na tym urz\u0105dzeniu.",
+      imgFail: "Nie uda\u0142o si\u0119 wygenerowa\u0107 obrazu (serwer zaj\u0119ty). Spr\xF3buj za chwil\u0119.",
+      calcErr: "Nie umiem tego policzy\u0107.",
+      keyNeeded: "Wpisz najpierw klucz xAI.",
+      imported: "Zaimportowano"
+    },
+    en: {
+      chats: "Chats",
+      newChat: "\uFF0B New chat",
+      memory: "Memory",
+      settings: "Settings",
+      links: "D7 links",
+      download: "Download app",
+      support: "Support",
+      about: "About DBOT",
+      memNote: 'Facts D always remembers (stored only on this device). In chat type: "remember: \u2026".',
+      add: "Add",
+      export: "\u2913 Export JSON",
+      import: "\u2912 Import JSON",
+      clearAll: "\u{1F5D1} Clear everything",
+      engine: "AI engine",
+      engNote: "Auto = Grok (xAI) if you enter a key; otherwise a free online model, no key needed.",
+      keyLocal: "stored only on your phone",
+      model: "Grok model",
+      fetchModels: "Fetch xAI model list",
+      optional: "optional",
+      uiLang: "App language",
+      voiceLang: "Voice language (mic & speech)",
+      webMode: "Web search",
+      webAuto: "Auto (questions)",
+      webAlways: "Always",
+      webOff: "Off",
+      extraPrompt: "Extra instructions for D",
+      save: "\u{1F4BE} Save",
+      test: "\u{1F9EA} Test engine",
+      dlNote: 'Android: open the link in Chrome (not Messenger/Facebook), choose "Download anyway", then allow install. iPhone/iPad: open the web version in Safari \u2192 Share \u2192 "Add to Home Screen".',
+      payNote: "Like DBOT? Support DJ DaX:",
+      title: "Transfer title",
+      aboutNote: "Works free online by default (Pollinations, LLM7 fallback) with Wikipedia and DuckDuckGo search. With your own xAI key you talk to Grok. Keys and memory stay on your device. DBOT is not a product of xAI or SpaceX.",
+      ph: 'Message D\u2026 (\u{1F3A8} image, \u{1F9EE} math, "remember: \u2026")',
+      thinking: "D is thinking\u2026",
+      searching: "\u{1F310} Searching the web\u2026",
+      imgGen: "\u{1F3A8} Generating image\u2026",
+      listening: "\u{1F3A4} Listening\u2026",
+      copied: "Copied",
+      saved: "Saved",
+      remembered: "\u{1F9E0} Remembered:",
+      rateWait: "Free server limit \u2014 retrying in {s}s\u2026",
+      allFail: "Could not reach any engine. Check internet or add a key in Settings.",
+      welcome: "Hi, I am D \u{1F409}",
+      welcomeSub: "Your private AI by DJ DaX. Ask anything, in any language.",
+      confirmClear: "Delete all chats and memory?",
+      delete: "Delete",
+      newTitle: "New chat",
+      sugg: ["What is new in techno?", "Draw a neon dragon DJ", "Plan a 120 BPM set hip-hop \u2192 trance", "Explain sidechain step by step"],
+      sources: "Sources",
+      noStt: "Speech recognition not available on this device.",
+      imgFail: "Image generation failed (server busy). Try again soon.",
+      calcErr: "I cannot compute that.",
+      keyNeeded: "Enter the xAI key first.",
+      imported: "Imported"
+    },
+    ru: {
+      chats: "\u0427\u0430\u0442\u044B",
+      newChat: "\uFF0B \u041D\u043E\u0432\u044B\u0439 \u0447\u0430\u0442",
+      memory: "\u041F\u0430\u043C\u044F\u0442\u044C",
+      settings: "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438",
+      links: "\u0421\u0441\u044B\u043B\u043A\u0438 D7",
+      download: "\u0421\u043A\u0430\u0447\u0430\u0442\u044C \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435",
+      support: "\u041F\u043E\u0434\u0434\u0435\u0440\u0436\u043A\u0430",
+      about: "\u041E DBOT",
+      memNote: "\u0424\u0430\u043A\u0442\u044B, \u043A\u043E\u0442\u043E\u0440\u044B\u0435 D \u043F\u043E\u043C\u043D\u0438\u0442 \u0432\u0441\u0435\u0433\u0434\u0430 (\u0442\u043E\u043B\u044C\u043A\u043E \u043D\u0430 \u044D\u0442\u043E\u043C \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0435). \u0412 \u0447\u0430\u0442\u0435: \xAB\u0437\u0430\u043F\u043E\u043C\u043D\u0438: \u2026\xBB.",
+      add: "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C",
+      export: "\u2913 \u042D\u043A\u0441\u043F\u043E\u0440\u0442 JSON",
+      import: "\u2912 \u0418\u043C\u043F\u043E\u0440\u0442 JSON",
+      clearAll: "\u{1F5D1} \u041E\u0447\u0438\u0441\u0442\u0438\u0442\u044C \u0432\u0441\u0451",
+      engine: "\u0418\u0418-\u0434\u0432\u0438\u0436\u043E\u043A",
+      engNote: "\u0410\u0432\u0442\u043E = Grok (xAI), \u0435\u0441\u043B\u0438 \u0432\u0432\u0435\u0434\u0451\u043D \u043A\u043B\u044E\u0447; \u0438\u043D\u0430\u0447\u0435 \u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u0430\u044F \u043E\u043D\u043B\u0430\u0439\u043D-\u043C\u043E\u0434\u0435\u043B\u044C \u0431\u0435\u0437 \u043A\u043B\u044E\u0447\u0430.",
+      keyLocal: "\u0445\u0440\u0430\u043D\u0438\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u0432 \u0442\u0435\u043B\u0435\u0444\u043E\u043D\u0435",
+      model: "\u041C\u043E\u0434\u0435\u043B\u044C Grok",
+      fetchModels: "\u0421\u043F\u0438\u0441\u043E\u043A \u043C\u043E\u0434\u0435\u043B\u0435\u0439 xAI",
+      optional: "\u043D\u0435\u043E\u0431\u044F\u0437\u0430\u0442\u0435\u043B\u044C\u043D\u043E",
+      uiLang: "\u042F\u0437\u044B\u043A \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F",
+      voiceLang: "\u042F\u0437\u044B\u043A \u0433\u043E\u043B\u043E\u0441\u0430",
+      webMode: "\u041F\u043E\u0438\u0441\u043A \u0432 \u0441\u0435\u0442\u0438",
+      webAuto: "\u0410\u0432\u0442\u043E (\u0432\u043E\u043F\u0440\u043E\u0441\u044B)",
+      webAlways: "\u0412\u0441\u0435\u0433\u0434\u0430",
+      webOff: "\u0412\u044B\u043A\u043B.",
+      extraPrompt: "\u0414\u043E\u043F. \u0438\u043D\u0441\u0442\u0440\u0443\u043A\u0446\u0438\u0438 \u0434\u043B\u044F D",
+      save: "\u{1F4BE} \u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C",
+      test: "\u{1F9EA} \u0422\u0435\u0441\u0442 \u0434\u0432\u0438\u0436\u043A\u0430",
+      dlNote: "Android: \u043E\u0442\u043A\u0440\u043E\u0439\u0442\u0435 \u0441\u0441\u044B\u043B\u043A\u0443 \u0432 Chrome (\u043D\u0435 \u0432 Messenger), \xAB\u0412\u0441\u0451 \u0440\u0430\u0432\u043D\u043E \u0441\u043A\u0430\u0447\u0430\u0442\u044C\xBB, \u0440\u0430\u0437\u0440\u0435\u0448\u0438\u0442\u0435 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0443. iPhone/iPad: \u0432\u0435\u0431-\u0432\u0435\u0440\u0441\u0438\u044F \u0432 Safari \u2192 \u041F\u043E\u0434\u0435\u043B\u0438\u0442\u044C\u0441\u044F \u2192 \xAB\u041D\u0430 \u044D\u043A\u0440\u0430\u043D \u0414\u043E\u043C\u043E\u0439\xBB.",
+      payNote: "\u041D\u0440\u0430\u0432\u0438\u0442\u0441\u044F DBOT? \u041F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0442\u0435 DJ DaX:",
+      title: "\u041D\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u043F\u043B\u0430\u0442\u0435\u0436\u0430",
+      aboutNote: "\u041F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E \u043E\u043D\u043B\u0430\u0439\u043D (Pollinations, \u0440\u0435\u0437\u0435\u0440\u0432 LLM7) \u0441 \u043F\u043E\u0438\u0441\u043A\u043E\u043C \u0432 \u0412\u0438\u043A\u0438\u043F\u0435\u0434\u0438\u0438 \u0438 DuckDuckGo. \u0421\u043E \u0441\u0432\u043E\u0438\u043C \u043A\u043B\u044E\u0447\u043E\u043C xAI \u2014 \u043E\u0431\u0449\u0435\u043D\u0438\u0435 \u0441 Grok. \u041A\u043B\u044E\u0447\u0438 \u0438 \u043F\u0430\u043C\u044F\u0442\u044C \u0442\u043E\u043B\u044C\u043A\u043E \u043D\u0430 \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0435. DBOT \u043D\u0435 \u043F\u0440\u043E\u0434\u0443\u043A\u0442 xAI \u0438\u043B\u0438 SpaceX.",
+      ph: "\u041D\u0430\u043F\u0438\u0448\u0438\u0442\u0435 D\u2026 (\u{1F3A8} \u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0430, \u{1F9EE} \u0440\u0430\u0441\u0447\u0451\u0442, \xAB\u0437\u0430\u043F\u043E\u043C\u043D\u0438: \u2026\xBB)",
+      thinking: "D \u0434\u0443\u043C\u0430\u0435\u0442\u2026",
+      searching: "\u{1F310} \u0418\u0449\u0443 \u0432 \u0441\u0435\u0442\u0438\u2026",
+      imgGen: "\u{1F3A8} \u0420\u0438\u0441\u0443\u044E\u2026",
+      listening: "\u{1F3A4} \u0421\u043B\u0443\u0448\u0430\u044E\u2026",
+      copied: "\u0421\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u043E",
+      saved: "\u0421\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u043E",
+      remembered: "\u{1F9E0} \u0417\u0430\u043F\u043E\u043C\u043D\u0438\u043B:",
+      rateWait: "\u041B\u0438\u043C\u0438\u0442 \u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E\u0433\u043E \u0441\u0435\u0440\u0432\u0435\u0440\u0430 \u2014 \u043F\u043E\u0432\u0442\u043E\u0440 \u0447\u0435\u0440\u0435\u0437 {s} \u0441\u2026",
+      allFail: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u044C\u0441\u044F. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442 \u0438\u043B\u0438 \u0434\u043E\u0431\u0430\u0432\u044C\u0442\u0435 \u043A\u043B\u044E\u0447.",
+      welcome: "\u041F\u0440\u0438\u0432\u0435\u0442, \u044F D \u{1F409}",
+      welcomeSub: "\u0422\u0432\u043E\u0439 \u043B\u0438\u0447\u043D\u044B\u0439 \u0418\u0418 \u043E\u0442 DJ DaX. \u0421\u043F\u0440\u0430\u0448\u0438\u0432\u0430\u0439 \u0447\u0442\u043E \u0443\u0433\u043E\u0434\u043D\u043E \u043D\u0430 \u043B\u044E\u0431\u043E\u043C \u044F\u0437\u044B\u043A\u0435.",
+      confirmClear: "\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u0432\u0441\u0435 \u0447\u0430\u0442\u044B \u0438 \u043F\u0430\u043C\u044F\u0442\u044C?",
+      delete: "\u0423\u0434\u0430\u043B\u0438\u0442\u044C",
+      newTitle: "\u041D\u043E\u0432\u044B\u0439 \u0447\u0430\u0442",
+      sugg: ["\u0427\u0442\u043E \u043D\u043E\u0432\u043E\u0433\u043E \u0432 \u0442\u0435\u0445\u043D\u043E?", "\u041D\u0430\u0440\u0438\u0441\u0443\u0439 \u043D\u0435\u043E\u043D\u043E\u0432\u043E\u0433\u043E \u0434\u0440\u0430\u043A\u043E\u043D\u0430-\u0434\u0438\u0434\u0436\u0435\u044F", "\u0421\u0435\u0442 120 BPM \u0445\u0438\u043F-\u0445\u043E\u043F \u2192 \u0442\u0440\u0430\u043D\u0441", "\u041E\u0431\u044A\u044F\u0441\u043D\u0438 \u0441\u0430\u0439\u0434\u0447\u0435\u0439\u043D \u043F\u043E \u0448\u0430\u0433\u0430\u043C"],
+      sources: "\u0418\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0438",
+      noStt: "\u0420\u0430\u0441\u043F\u043E\u0437\u043D\u0430\u0432\u0430\u043D\u0438\u0435 \u0440\u0435\u0447\u0438 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u043E.",
+      imgFail: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0441\u043E\u0437\u0434\u0430\u0442\u044C \u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0443. \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439\u0442\u0435 \u043F\u043E\u0437\u0436\u0435.",
+      calcErr: "\u041D\u0435 \u043C\u043E\u0433\u0443 \u043F\u043E\u0441\u0447\u0438\u0442\u0430\u0442\u044C.",
+      keyNeeded: "\u0421\u043D\u0430\u0447\u0430\u043B\u0430 \u0432\u0432\u0435\u0434\u0438\u0442\u0435 \u043A\u043B\u044E\u0447 xAI.",
+      imported: "\u0418\u043C\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u043E"
+    },
+    uk: {
+      chats: "\u0427\u0430\u0442\u0438",
+      newChat: "\uFF0B \u041D\u043E\u0432\u0438\u0439 \u0447\u0430\u0442",
+      memory: "\u041F\u0430\u043C\u2019\u044F\u0442\u044C",
+      settings: "\u041D\u0430\u043B\u0430\u0448\u0442\u0443\u0432\u0430\u043D\u043D\u044F",
+      links: "\u041F\u043E\u0441\u0438\u043B\u0430\u043D\u043D\u044F D7",
+      download: "\u0417\u0430\u0432\u0430\u043D\u0442\u0430\u0436\u0438\u0442\u0438 \u0437\u0430\u0441\u0442\u043E\u0441\u0443\u043D\u043E\u043A",
+      support: "\u041F\u0456\u0434\u0442\u0440\u0438\u043C\u043A\u0430",
+      about: "\u041F\u0440\u043E DBOT",
+      memNote: "\u0424\u0430\u043A\u0442\u0438, \u044F\u043A\u0456 D \u043F\u0430\u043C\u2019\u044F\u0442\u0430\u0454 \u0437\u0430\u0432\u0436\u0434\u0438 (\u043B\u0438\u0448\u0435 \u043D\u0430 \u0446\u044C\u043E\u043C\u0443 \u043F\u0440\u0438\u0441\u0442\u0440\u043E\u0457). \u0423 \u0447\u0430\u0442\u0456: \xAB\u0437\u0430\u043F\u0430\u043C\u2019\u044F\u0442\u0430\u0439: \u2026\xBB.",
+      add: "\u0414\u043E\u0434\u0430\u0442\u0438",
+      export: "\u2913 \u0415\u043A\u0441\u043F\u043E\u0440\u0442 JSON",
+      import: "\u2912 \u0406\u043C\u043F\u043E\u0440\u0442 JSON",
+      clearAll: "\u{1F5D1} \u041E\u0447\u0438\u0441\u0442\u0438\u0442\u0438 \u0432\u0441\u0435",
+      engine: "\u0428\u0406-\u0440\u0443\u0448\u0456\u0439",
+      engNote: "\u0410\u0432\u0442\u043E = Grok (xAI), \u044F\u043A\u0449\u043E \u0432\u0432\u0435\u0434\u0435\u043D\u043E \u043A\u043B\u044E\u0447; \u0456\u043D\u0430\u043A\u0448\u0435 \u0431\u0435\u0437\u043A\u043E\u0448\u0442\u043E\u0432\u043D\u0430 \u043E\u043D\u043B\u0430\u0439\u043D-\u043C\u043E\u0434\u0435\u043B\u044C.",
+      keyLocal: "\u0437\u0431\u0435\u0440\u0456\u0433\u0430\u0454\u0442\u044C\u0441\u044F \u043B\u0438\u0448\u0435 \u0432 \u0442\u0435\u043B\u0435\u0444\u043E\u043D\u0456",
+      model: "\u041C\u043E\u0434\u0435\u043B\u044C Grok",
+      fetchModels: "\u0421\u043F\u0438\u0441\u043E\u043A \u043C\u043E\u0434\u0435\u043B\u0435\u0439 xAI",
+      optional: "\u043D\u0435\u043E\u0431\u043E\u0432\u2019\u044F\u0437\u043A\u043E\u0432\u043E",
+      uiLang: "\u041C\u043E\u0432\u0430 \u0437\u0430\u0441\u0442\u043E\u0441\u0443\u043D\u043A\u0443",
+      voiceLang: "\u041C\u043E\u0432\u0430 \u0433\u043E\u043B\u043E\u0441\u0443",
+      webMode: "\u041F\u043E\u0448\u0443\u043A \u0432 \u043C\u0435\u0440\u0435\u0436\u0456",
+      webAuto: "\u0410\u0432\u0442\u043E (\u043F\u0438\u0442\u0430\u043D\u043D\u044F)",
+      webAlways: "\u0417\u0430\u0432\u0436\u0434\u0438",
+      webOff: "\u0412\u0438\u043C\u043A.",
+      extraPrompt: "\u0414\u043E\u0434\u0430\u0442\u043A\u043E\u0432\u0456 \u0456\u043D\u0441\u0442\u0440\u0443\u043A\u0446\u0456\u0457 \u0434\u043B\u044F D",
+      save: "\u{1F4BE} \u0417\u0431\u0435\u0440\u0435\u0433\u0442\u0438",
+      test: "\u{1F9EA} \u0422\u0435\u0441\u0442 \u0440\u0443\u0448\u0456\u044F",
+      dlNote: "Android: \u0432\u0456\u0434\u043A\u0440\u0438\u0439\u0442\u0435 \u043F\u043E\u0441\u0438\u043B\u0430\u043D\u043D\u044F \u0432 Chrome, \xAB\u0412\u0441\u0435 \u043E\u0434\u043D\u043E \u0437\u0430\u0432\u0430\u043D\u0442\u0430\u0436\u0438\u0442\u0438\xBB, \u0434\u043E\u0437\u0432\u043E\u043B\u044C\u0442\u0435 \u0432\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u043D\u044F. iPhone/iPad: \u0432\u0435\u0431-\u0432\u0435\u0440\u0441\u0456\u044F \u0432 Safari \u2192 \u041F\u043E\u0434\u0456\u043B\u0438\u0442\u0438\u0441\u044F \u2192 \xAB\u041D\u0430 \u043F\u043E\u0447\u0430\u0442\u043A\u043E\u0432\u0438\u0439 \u0435\u043A\u0440\u0430\u043D\xBB.",
+      payNote: "\u041F\u043E\u0434\u043E\u0431\u0430\u0454\u0442\u044C\u0441\u044F DBOT? \u041F\u0456\u0434\u0442\u0440\u0438\u043C\u0430\u0439\u0442\u0435 DJ DaX:",
+      title: "\u041F\u0440\u0438\u0437\u043D\u0430\u0447\u0435\u043D\u043D\u044F \u043F\u043B\u0430\u0442\u0435\u0436\u0443",
+      aboutNote: "\u0417\u0430 \u0437\u0430\u043C\u043E\u0432\u0447\u0443\u0432\u0430\u043D\u043D\u044F\u043C \u043F\u0440\u0430\u0446\u044E\u0454 \u0431\u0435\u0437\u043A\u043E\u0448\u0442\u043E\u0432\u043D\u043E \u043E\u043D\u043B\u0430\u0439\u043D (Pollinations, \u0440\u0435\u0437\u0435\u0440\u0432 LLM7) \u0437 \u043F\u043E\u0448\u0443\u043A\u043E\u043C \u0443 \u0412\u0456\u043A\u0456\u043F\u0435\u0434\u0456\u0457 \u0442\u0430 DuckDuckGo. \u0417 \u0432\u043B\u0430\u0441\u043D\u0438\u043C \u043A\u043B\u044E\u0447\u0435\u043C xAI \u2014 Grok. \u041A\u043B\u044E\u0447\u0456 \u0439 \u043F\u0430\u043C\u2019\u044F\u0442\u044C \u043B\u0438\u0448\u0435 \u043D\u0430 \u043F\u0440\u0438\u0441\u0442\u0440\u043E\u0457. DBOT \u043D\u0435 \u0454 \u043F\u0440\u043E\u0434\u0443\u043A\u0442\u043E\u043C xAI \u0447\u0438 SpaceX.",
+      ph: "\u041D\u0430\u043F\u0438\u0448\u0456\u0442\u044C D\u2026 (\u{1F3A8} \u043C\u0430\u043B\u044E\u043D\u043E\u043A, \u{1F9EE} \u0440\u043E\u0437\u0440\u0430\u0445\u0443\u043D\u043E\u043A, \xAB\u0437\u0430\u043F\u0430\u043C\u2019\u044F\u0442\u0430\u0439: \u2026\xBB)",
+      thinking: "D \u0434\u0443\u043C\u0430\u0454\u2026",
+      searching: "\u{1F310} \u0428\u0443\u043A\u0430\u044E\u2026",
+      imgGen: "\u{1F3A8} \u041C\u0430\u043B\u044E\u044E\u2026",
+      listening: "\u{1F3A4} \u0421\u043B\u0443\u0445\u0430\u044E\u2026",
+      copied: "\u0421\u043A\u043E\u043F\u0456\u0439\u043E\u0432\u0430\u043D\u043E",
+      saved: "\u0417\u0431\u0435\u0440\u0435\u0436\u0435\u043D\u043E",
+      remembered: "\u{1F9E0} \u0417\u0430\u043F\u0430\u043C\u2019\u044F\u0442\u0430\u0432:",
+      rateWait: "\u041B\u0456\u043C\u0456\u0442 \u0431\u0435\u0437\u043A\u043E\u0448\u0442\u043E\u0432\u043D\u043E\u0433\u043E \u0441\u0435\u0440\u0432\u0435\u0440\u0430 \u2014 \u043F\u043E\u0432\u0442\u043E\u0440 \u0437\u0430 {s} \u0441\u2026",
+      allFail: "\u041D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u043F\u0456\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u0438\u0441\u044F. \u041F\u0435\u0440\u0435\u0432\u0456\u0440\u0442\u0435 \u0456\u043D\u0442\u0435\u0440\u043D\u0435\u0442 \u0430\u0431\u043E \u0434\u043E\u0434\u0430\u0439\u0442\u0435 \u043A\u043B\u044E\u0447.",
+      welcome: "\u041F\u0440\u0438\u0432\u0456\u0442, \u044F D \u{1F409}",
+      welcomeSub: "\u0422\u0432\u0456\u0439 \u043E\u0441\u043E\u0431\u0438\u0441\u0442\u0438\u0439 \u0428\u0406 \u0432\u0456\u0434 DJ DaX. \u041F\u0438\u0442\u0430\u0439 \u0449\u043E \u0437\u0430\u0432\u0433\u043E\u0434\u043D\u043E \u0431\u0443\u0434\u044C-\u044F\u043A\u043E\u044E \u043C\u043E\u0432\u043E\u044E.",
+      confirmClear: "\u0412\u0438\u0434\u0430\u043B\u0438\u0442\u0438 \u0432\u0441\u0456 \u0447\u0430\u0442\u0438 \u0439 \u043F\u0430\u043C\u2019\u044F\u0442\u044C?",
+      delete: "\u0412\u0438\u0434\u0430\u043B\u0438\u0442\u0438",
+      newTitle: "\u041D\u043E\u0432\u0438\u0439 \u0447\u0430\u0442",
+      sugg: ["\u0429\u043E \u043D\u043E\u0432\u043E\u0433\u043E \u0432 \u0442\u0435\u0445\u043D\u043E?", "\u041D\u0430\u043C\u0430\u043B\u044E\u0439 \u043D\u0435\u043E\u043D\u043E\u0432\u043E\u0433\u043E \u0434\u0440\u0430\u043A\u043E\u043D\u0430-\u0434\u0456\u0434\u0436\u0435\u044F", "\u0421\u0435\u0442 120 BPM \u0445\u0456\u043F-\u0445\u043E\u043F \u2192 \u0442\u0440\u0430\u043D\u0441", "\u041F\u043E\u044F\u0441\u043D\u0438 \u0441\u0430\u0439\u0434\u0447\u0435\u0439\u043D \u043A\u0440\u043E\u043A \u0437\u0430 \u043A\u0440\u043E\u043A\u043E\u043C"],
+      sources: "\u0414\u0436\u0435\u0440\u0435\u043B\u0430",
+      noStt: "\u0420\u043E\u0437\u043F\u0456\u0437\u043D\u0430\u0432\u0430\u043D\u043D\u044F \u043C\u043E\u0432\u0438 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0435.",
+      imgFail: "\u041D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u0441\u0442\u0432\u043E\u0440\u0438\u0442\u0438 \u043C\u0430\u043B\u044E\u043D\u043E\u043A.",
+      calcErr: "\u041D\u0435 \u043C\u043E\u0436\u0443 \u043F\u043E\u0440\u0430\u0445\u0443\u0432\u0430\u0442\u0438.",
+      keyNeeded: "\u0421\u043F\u043E\u0447\u0430\u0442\u043A\u0443 \u0432\u0432\u0435\u0434\u0456\u0442\u044C \u043A\u043B\u044E\u0447 xAI.",
+      imported: "\u0406\u043C\u043F\u043E\u0440\u0442\u043E\u0432\u0430\u043D\u043E"
+    },
+    de: {
+      chats: "Chats",
+      newChat: "\uFF0B Neuer Chat",
+      memory: "Ged\xE4chtnis",
+      settings: "Einstellungen",
+      links: "D7-Links",
+      download: "App herunterladen",
+      support: "Unterst\xFCtzen",
+      about: "\xDCber DBOT",
+      memNote: "Fakten, die D immer beh\xE4lt (nur auf diesem Ger\xE4t). Im Chat: \u201Emerke dir: \u2026\u201C.",
+      add: "Hinzuf\xFCgen",
+      export: "\u2913 JSON exportieren",
+      import: "\u2912 JSON importieren",
+      clearAll: "\u{1F5D1} Alles l\xF6schen",
+      engine: "KI-Engine",
+      engNote: "Auto = Grok (xAI) mit Schl\xFCssel; sonst kostenloses Online-Modell ohne Schl\xFCssel.",
+      keyLocal: "nur auf dem Handy gespeichert",
+      model: "Grok-Modell",
+      fetchModels: "xAI-Modelle laden",
+      optional: "optional",
+      uiLang: "App-Sprache",
+      voiceLang: "Sprachsprache (Mikro & Stimme)",
+      webMode: "Websuche",
+      webAuto: "Auto (Fragen)",
+      webAlways: "Immer",
+      webOff: "Aus",
+      extraPrompt: "Zus\xE4tzliche Anweisungen f\xFCr D",
+      save: "\u{1F4BE} Speichern",
+      test: "\u{1F9EA} Engine testen",
+      dlNote: "Android: Link in Chrome \xF6ffnen, \u201ETrotzdem herunterladen\u201C, Installation erlauben. iPhone/iPad: Web-Version in Safari \u2192 Teilen \u2192 \u201EZum Home-Bildschirm\u201C.",
+      payNote: "Gef\xE4llt dir DBOT? Unterst\xFCtze DJ DaX:",
+      title: "Verwendungszweck",
+      aboutNote: "Standardm\xE4\xDFig kostenlos online (Pollinations, Fallback LLM7) mit Wikipedia- und DuckDuckGo-Suche. Mit eigenem xAI-Schl\xFCssel sprichst du mit Grok. Schl\xFCssel und Ged\xE4chtnis bleiben auf dem Ger\xE4t. DBOT ist kein Produkt von xAI oder SpaceX.",
+      ph: "Schreib D\u2026 (\u{1F3A8} Bild, \u{1F9EE} Rechnen, \u201Emerke dir: \u2026\u201C)",
+      thinking: "D denkt nach\u2026",
+      searching: "\u{1F310} Suche im Web\u2026",
+      imgGen: "\u{1F3A8} Erzeuge Bild\u2026",
+      listening: "\u{1F3A4} H\xF6re zu\u2026",
+      copied: "Kopiert",
+      saved: "Gespeichert",
+      remembered: "\u{1F9E0} Gemerkt:",
+      rateWait: "Limit des Gratis-Servers \u2014 neuer Versuch in {s} s\u2026",
+      allFail: "Keine Engine erreichbar. Internet pr\xFCfen oder Schl\xFCssel eintragen.",
+      welcome: "Hallo, ich bin D \u{1F409}",
+      welcomeSub: "Deine private KI von DJ DaX. Frag alles, in jeder Sprache.",
+      confirmClear: "Alle Chats und das Ged\xE4chtnis l\xF6schen?",
+      delete: "L\xF6schen",
+      newTitle: "Neuer Chat",
+      sugg: ["Was gibt es Neues im Techno?", "Zeichne einen Neon-Drachen-DJ", "Plane ein 120-BPM-Set Hip-Hop \u2192 Trance", "Erkl\xE4re Sidechain Schritt f\xFCr Schritt"],
+      sources: "Quellen",
+      noStt: "Spracherkennung nicht verf\xFCgbar.",
+      imgFail: "Bild fehlgeschlagen (Server ausgelastet).",
+      calcErr: "Das kann ich nicht berechnen.",
+      keyNeeded: "Zuerst xAI-Schl\xFCssel eingeben.",
+      imported: "Importiert"
+    },
+    es: {
+      chats: "Chats",
+      newChat: "\uFF0B Nuevo chat",
+      memory: "Memoria",
+      settings: "Ajustes",
+      links: "Enlaces D7",
+      download: "Descargar app",
+      support: "Apoyar",
+      about: "Sobre DBOT",
+      memNote: "Datos que D recuerda siempre (solo en este dispositivo). En el chat: \xABrecuerda: \u2026\xBB.",
+      add: "A\xF1adir",
+      export: "\u2913 Exportar JSON",
+      import: "\u2912 Importar JSON",
+      clearAll: "\u{1F5D1} Borrar todo",
+      engine: "Motor de IA",
+      engNote: "Auto = Grok (xAI) si pones una clave; si no, un modelo online gratuito sin clave.",
+      keyLocal: "guardada solo en tu m\xF3vil",
+      model: "Modelo Grok",
+      fetchModels: "Cargar modelos xAI",
+      optional: "opcional",
+      uiLang: "Idioma de la app",
+      voiceLang: "Idioma de voz",
+      webMode: "B\xFAsqueda web",
+      webAuto: "Auto (preguntas)",
+      webAlways: "Siempre",
+      webOff: "Desactivada",
+      extraPrompt: "Instrucciones extra para D",
+      save: "\u{1F4BE} Guardar",
+      test: "\u{1F9EA} Probar motor",
+      dlNote: "Android: abre el enlace en Chrome, \xABDescargar de todos modos\xBB y permite la instalaci\xF3n. iPhone/iPad: versi\xF3n web en Safari \u2192 Compartir \u2192 \xABA\xF1adir a inicio\xBB.",
+      payNote: "\xBFTe gusta DBOT? Apoya a DJ DaX:",
+      title: "Concepto",
+      aboutNote: "Funciona gratis online por defecto (Pollinations, respaldo LLM7) con b\xFAsqueda en Wikipedia y DuckDuckGo. Con tu clave xAI hablas con Grok. Claves y memoria quedan en tu dispositivo. DBOT no es un producto de xAI ni SpaceX.",
+      ph: "Escribe a D\u2026 (\u{1F3A8} imagen, \u{1F9EE} c\xE1lculo, \xABrecuerda: \u2026\xBB)",
+      thinking: "D est\xE1 pensando\u2026",
+      searching: "\u{1F310} Buscando en la web\u2026",
+      imgGen: "\u{1F3A8} Generando imagen\u2026",
+      listening: "\u{1F3A4} Escuchando\u2026",
+      copied: "Copiado",
+      saved: "Guardado",
+      remembered: "\u{1F9E0} Recordado:",
+      rateWait: "L\xEDmite del servidor gratuito \u2014 reintento en {s} s\u2026",
+      allFail: "No se pudo conectar. Revisa internet o a\xF1ade una clave.",
+      welcome: "Hola, soy D \u{1F409}",
+      welcomeSub: "Tu IA privada de DJ DaX. Pregunta lo que quieras, en cualquier idioma.",
+      confirmClear: "\xBFBorrar todos los chats y la memoria?",
+      delete: "Borrar",
+      newTitle: "Nuevo chat",
+      sugg: ["\xBFQu\xE9 hay de nuevo en el techno?", "Dibuja un drag\xF3n DJ de ne\xF3n", "Planifica un set 120 BPM hip-hop \u2192 trance", "Explica el sidechain paso a paso"],
+      sources: "Fuentes",
+      noStt: "Reconocimiento de voz no disponible.",
+      imgFail: "No se pudo generar la imagen.",
+      calcErr: "No puedo calcular eso.",
+      keyNeeded: "Primero introduce la clave xAI.",
+      imported: "Importado"
+    }
+  };
+  const T2 = {
+    pl: {
+      expChat: "Eksport rozmowy (.md)",
+      search: "\u{1F50E} Szukaj w rozmowach\u2026",
+      projects: "Projekty / foldery",
+      projName: "Nazwa projektu",
+      projInstr: "Instrukcje projektu (dla D w ka\u017Cdej rozmowie tego projektu)",
+      allProj: "\u2014 wszystkie rozmowy \u2014",
+      noProj: "(bez projektu)",
+      gLib: "Biblioteka",
+      gAppNote: "Opisz aplikacj\u0119 w dowolnym j\u0119zyku \u2014 Genius G napisze kompletn\u0105 aplikacj\u0119 HTML/JS z podgl\u0105dem na \u017Cywo.",
+      gDescribe: "Opis",
+      gMake: "\u26A1 Generuj aplikacj\u0119",
+      gFix: "Popraw (opisz zmian\u0119)",
+      gFixB: "\u{1F527} Popraw",
+      gImport: "\u2912 Import .html",
+      gBotNote: "Stw\xF3rz w\u0142asnego bota: osobowo\u015B\u0107 + instrukcje. Potem wybierz go jako tryb czatu (\u{1F916}).",
+      gMakeBot: "\u{1F916} Generuj bota",
+      gGreeting: "Powitanie",
+      gSaveBot: "\u{1F4BE} Zapisz i u\u017Cywaj bota",
+      gGen: "Genius G pisze kod\u2026 {n} znak\xF3w",
+      gCont: "Dopisuj\u0119 reszt\u0119 kodu\u2026",
+      gDone: "\u2705 Gotowe",
+      gUse: "U\u017Cyj",
+      open: "Otw\xF3rz",
+      regen: "Wygeneruj ponownie",
+      visionNo: "\u{1F5BC}\uFE0F Darmowy silnik nie widzi obraz\xF3w. Do analizy zdj\u0119\u0107 dodaj w Ustawieniach darmowy klucz Gemini (AI Studio) albo klucz Grok/Claude.",
+      readFile: "Czytam plik\u2026",
+      defBot: "D (domy\u015Blny)",
+      editing: "\u270F\uFE0F Edytujesz wiadomo\u015B\u0107 \u2014 wy\u015Blij, aby zast\u0105pi\u0107",
+      brNote: "7 wyspecjalizowanych m\xF3zg\xF3w AI. Rozmawiaj z jednym albo w\u0142\u0105cz \u201EWszystkie 7\u201D \u2014 odpowiednie m\xF3zgi pracuj\u0105, a Orkiestrator \u0142\u0105czy wszystko w jedn\u0105 najlepsz\u0105 odpowied\u017A. Ka\u017Cdy m\xF3zg mo\u017Ce mie\u0107 w\u0142asny silnik i model.",
+      brAll: "Wszystkie 7 (Orkiestrator)",
+      brSeq: "Darmowy silnik: osobne wywo\u0142anie dla ka\u017Cdego m\xF3zgu (wolniej, limit 1/45 s). Domy\u015Blnie: jedno po\u0142\u0105czone wywo\u0142anie.",
+      brThink: "\u{1F9E0} M\xF3zgi pracuj\u0105\u2026",
+      brUse: "Rozmawiaj",
+      agents777: "777 Agent\xF3w",
+      gMulti: "Multi-plik (plan \u2192 index.html + app.js + style.css + baza localStorage)",
+      gPlanning: "\u{1F9ED} Planuj\u0119 strony i funkcje\u2026",
+      auNote: "Podaj cel \u2014 agent planuje, u\u017Cywa narz\u0119dzi (wyszukiwanie, kalkulator, uruchamianie kodu w piaskownicy, budowanie aplikacji, pami\u0119\u0107), sprawdza si\u0119 i dzia\u0142a dalej a\u017C do celu lub limitu krok\xF3w. 7 slot\xF3w naraz (kolejka przy limicie darmowego serwera). Dzia\u0142a, gdy aplikacja jest otwarta; na Androidzie dodatkowo us\u0142uga w tle z powiadomieniem.",
+      auGoal: "Cel agenta",
+      auStart: "\u25B6 Start",
+      auPause: "\u23F8 Pauza",
+      auResume: "\u25B6 Wzn\xF3w",
+      auStop: "\u25A0 STOP",
+      auLimit: "Limit krok\xF3w",
+      auDone: "\u2705 Cel osi\u0105gni\u0119ty",
+      auStopped: "\u25A0 Zatrzymano",
+      auLimitHit: "\u23F9 Limit krok\xF3w",
+      tplApps: [["\u{1F501} DJ Looper", "Looper DJ: 4 \u015Bcie\u017Cki p\u0119tli (kick, snare, hi-hat, bas) generowane Web Audio, tempo 120\u2013130 BPM, start/stop, mute, kwantyzacja do taktu, neonowy wygl\u0105d."], ["\u{1F308} Wizualizer", "Wizualizer audio na Canvas: mikrofon lub wbudowany syntetyczny beat 120 BPM, tryby: fale, s\u0142upki, tunel, cz\u0105steczki; pe\u0142ny ekran."], ["\u{1F941} Drum machine", "Automat perkusyjny 16 krok\xF3w, 6 instrument\xF3w syntezowanych Web Audio, BPM, swing, zapis wzor\xF3w w localStorage."], ["\u{1F3B9} Sampler pads", "16 pad\xF3w samplera z d\u017Awi\u0119kami syntezowanymi Web Audio, nagrywanie z mikrofonu na pad, klawiatura i dotyk."], ["\u23F1\uFE0F BPM tap", "BPM tapper: stukanie w przycisk/spacj\u0119, \u015Brednia, metronom, przeliczanie ms na nuty 1/4 1/8 1/16."], ["\u{1F4FB} Radio", "Odtwarzacz radia internetowego: lista stacji (SomaFM Groove Salad https://ice1.somafm.com/groovesalad-128-mp3, DEF CON https://ice1.somafm.com/defcon-128-mp3), dodawanie w\u0142asnych URL, ulubione, g\u0142o\u015Bno\u015B\u0107."], ["\u2705 Lista zada\u0144", "Lista zada\u0144 z kategoriami, priorytetami, terminami, filtrowaniem i zapisem w localStorage."], ["\u2753 Quiz", "Quiz wiedzy o muzyce elektronicznej: 10 pyta\u0144, timer, punkty, tabela wynik\xF3w w localStorage."], ["\u{1F9EE} Kalkulator", "Kalkulator naukowy z histori\u0105, nawiasami, pot\u0119gami, pierwiastkami, trybem klawiatury."], ["\u{1F310} Landing page", "Strona landing DJ DaX z Krakowa: hero, us\u0142ugi DJ na imprezy, galeria, cennik, formularz kontaktu (mailto), BLIK 730 377 357."], ["\u{1F40D} Gra", "Gra arcade w stylu snake z neonami, sterowanie dotykiem i strza\u0142kami, poziomy, rekord w localStorage."], ["\u{1F345} Pomodoro", "Timer Pomodoro z d\u017Awi\u0119kiem Web Audio, statystykami dnia i ustawieniami czasu."]],
+      tplBots: [["\u{1F3A7} DJ Coach", "Trener DJ-ski: miksowanie, przej\u015Bcia, budowa setu 120\u2013130 BPM, Roland MC-707."], ["\u{1F1EC}\u{1F1E7} Nauczyciel angielskiego", "Nauczyciel angielskiego dla Polaka: rozmowa, poprawianie b\u0142\u0119d\xF3w, s\u0142\xF3wka."], ["\u{1F4BB} Mentor programisty", "Senior developer JS/Android: kod, debugowanie, architektura."], ["\u{1F4E3} Copywriter reklam", "Copywriter post\xF3w reklamowych na Facebook/TikTok dla DJ-a i aplikacji."], ["\u{1F4AA} Trener fitness", "Trener personalny: plany treningowe i motywacja, bez porad medycznych."], ["\u{1F373} Kucharz", "Szef kuchni: przepisy z tego, co mam w lod\xF3wce, po polsku."]]
+    },
+    en: {
+      expChat: "Export chat (.md)",
+      search: "\u{1F50E} Search chats\u2026",
+      projects: "Projects / folders",
+      projName: "Project name",
+      projInstr: "Project instructions (used in every chat of this project)",
+      allProj: "\u2014 all chats \u2014",
+      noProj: "(no project)",
+      gLib: "Library",
+      gAppNote: "Describe an app in any language \u2014 Genius G writes a complete HTML/JS app with a live preview.",
+      gDescribe: "Description",
+      gMake: "\u26A1 Generate app",
+      gFix: "Improve (describe change)",
+      gFixB: "\u{1F527} Improve",
+      gImport: "\u2912 Import .html",
+      gBotNote: "Create your own bot: persona + instructions. Then pick it as a chat mode (\u{1F916}).",
+      gMakeBot: "\u{1F916} Generate bot",
+      gGreeting: "Greeting",
+      gSaveBot: "\u{1F4BE} Save & use bot",
+      gGen: "Genius G is coding\u2026 {n} chars",
+      gCont: "Writing the rest of the code\u2026",
+      gDone: "\u2705 Done",
+      gUse: "Use",
+      open: "Open",
+      regen: "Regenerate",
+      visionNo: "\u{1F5BC}\uFE0F The free engine cannot see images. For photo analysis add a free Gemini key (AI Studio) or a Grok/Claude key in Settings.",
+      readFile: "Reading file\u2026",
+      defBot: "D (default)",
+      editing: "\u270F\uFE0F Editing a message \u2014 send to replace",
+      brNote: "7 specialist AI brains. Chat with one, or enable \u201CAll 7\u201D \u2014 the relevant brains work and the Orchestrator merges everything into one best answer. Each brain can use its own engine and model.",
+      brAll: "All 7 (Orchestrator)",
+      brSeq: "Free engine: separate call per brain (slower, 1 per 45 s limit). Default: one combined call.",
+      brThink: "\u{1F9E0} Brains at work\u2026",
+      brUse: "Chat",
+      agents777: "777 Agents",
+      gMulti: "Multi-file (plan \u2192 index.html + app.js + style.css + localStorage DB)",
+      gPlanning: "\u{1F9ED} Planning pages and features\u2026",
+      auNote: "Give a goal \u2014 the agent plans, uses tools (web search, calculator, sandboxed code run, app builder, memory), self-checks and continues until the goal is done or the step limit. 7 slots at once (queued on free-server limits). Runs while the app is open; on Android also a background service with a notification.",
+      auGoal: "Agent goal",
+      auStart: "\u25B6 Start",
+      auPause: "\u23F8 Pause",
+      auResume: "\u25B6 Resume",
+      auStop: "\u25A0 STOP",
+      auLimit: "Step limit",
+      auDone: "\u2705 Goal reached",
+      auStopped: "\u25A0 Stopped",
+      auLimitHit: "\u23F9 Step limit"
+    }
+  };
+  const FL = window.DBOT_FLAVOR === "g" ? "g" : "d";
+  const CFG = { d: { name: "D BOT", sub: "Super Smart AI", key: "dbot.state.v1" }, g: { name: "G BOT", sub: "Super Smart Tool DJ Builder", key: "gbot.state.v1" } }[FL];
+  document.body.classList.add(FL);
+  document.title = CFG.name + (FL === "g" ? " \xB7 Genius G Builder" : " \xB7 D Bot");
+  const KEY = CFG.key;
+  const DEF = { v: 2, lang: "pl", settings: { engine: "auto", xaiKey: "", xaiModel: "grok-4.7", claKey: "", claModel: "claude-sonnet-5-5", gemKey: "", gemModel: "gemini-3.6-flash", oaiKey: "", oaiModel: "gpt-6.2-sol", cUrl: "", cKey: "", cModel: "", pKey: "", voice: "auto", web: "auto", extra: "", tts: false, hands: false }, facts: [], chats: [], cur: null, projects: [], projFilter: "", apps: [], bots: [], brainsCfg: {}, brainMode: "", brainSeq: false };
+  let S;
+  try {
+    S = JSON.parse(localStorage.getItem(KEY)) || null;
+  } catch (e) {
+    S = null;
+  }
+  if (!S) {
+    S = JSON.parse(JSON.stringify(DEF));
+    const nl = (navigator.language || "pl").slice(0, 2);
+    if (T[nl]) S.lang = nl;
+  }
+  for (const k in DEF) if (S[k] == null) S[k] = JSON.parse(JSON.stringify(DEF[k]));
+  S.settings = Object.assign({}, DEF.settings, S.settings || {});
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(S, (k, v) => k === "data" && typeof v === "string" && v.startsWith("data:") ? void 0 : v));
+    } catch (e) {
+      toast("\u26A0\uFE0F Storage full \u2014 export & clear old chats");
+    }
+  }
+  function t(k) {
+    const L = S.lang;
+    for (const d of [T2[L], T[L], T2.en, T.pl, T2.pl]) {
+      if (d && d[k] != null) return d[k];
+    }
+    return k;
+  }
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  function cur() {
+    let c = S.chats.find((c2) => c2.id === S.cur);
+    if (!c) {
+      c = { id: uid(), title: t("newTitle"), msgs: [], ts: Date.now(), projectId: S.projFilter || "", botId: "" };
+      S.chats.unshift(c);
+      S.cur = c.id;
+      save();
+    }
+    return c;
+  }
+  function toast(m) {
+    const e = $("#toast");
+    e.textContent = m;
+    e.style.display = "block";
+    clearTimeout(toast.h);
+    toast.h = setTimeout(() => e.style.display = "none", 2200);
+  }
+  function status(m) {
+    $("#status").textContent = m || "";
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  }
+  const CODES = [];
+  function hl(code, lang) {
+    let s = esc(code);
+    if (/^(txt|text|plain|md|markdown)$/i.test(lang || "")) return s;
+    const tok = [];
+    const keep = (cls, m) => {
+      tok.push('<span class="hl-' + cls + '">' + m + "</span>");
+      return "" + String.fromCharCode(57344 + tok.length - 1) + "";
+    };
+    s = s.replace(/(\/\*[\s\S]*?\*\/|&lt;!--[\s\S]*?--&gt;|(^|[^:\\])\/\/[^\n]*|(^|\s)#[^\n!{]*$)/gm, (m) => keep("c", m)).replace(/(&quot;(?:[^&\\]|\\.|&(?!quot;))*?&quot;|&#39;(?:[^&\\]|\\.|&(?!#39;))*?&#39;|`[^`]*`)/g, (m) => keep("s", m)).replace(/\b(function|return|const|let|var|if|else|for|while|do|switch|case|break|continue|new|class|extends|import|export|from|async|await|try|catch|finally|throw|typeof|instanceof|in|of|def|lambda|print|public|private|static|void|int|float|double|boolean|String|true|false|null|undefined|None|True|False|self|this)\b/g, (m) => keep("k", m)).replace(/\b(\d+(?:\.\d+)?)\b/g, (m) => keep("n", m)).replace(/(&lt;\/?)([a-zA-Z][\w-]*)/g, (m, a, b) => a + keep("t", b));
+    const back = (x) => x.replace(/\u0001([\uE000-\uF8FF])\u0002/g, (m, c) => tok[c.charCodeAt(0) - 57344]);
+    return back(back(s));
+  }
+  function mathHtml(tex, display) {
+    try {
+      if (window.katex) return katex.renderToString(tex, { displayMode: display, throwOnError: false, output: "html" });
+    } catch (e) {
+    }
+    return "<code>" + esc(tex) + "</code>";
+  }
+  function md(src) {
+    const blocks = [];
+    const ph = (h) => {
+      blocks.push(h);
+      return "\0" + (blocks.length - 1) + "\0";
+    };
+    let s = String(src || "").replace(/```([\w+#.-]*)[^\n]*\n?([\s\S]*?)(```|$)/g, (m, l, c) => {
+      c = c.replace(/\n$/, "");
+      const ci = CODES.push({ lang: l || "", code: c }) - 1;
+      const lang = (l || "code").toLowerCase();
+      const prev = /^(html|htm|svg|xml)$/.test(lang) || /^\s*(<!doctype|<html|<svg)/i.test(c);
+      return ph(`<div class="cb"><div class="cbh"><span>${esc(lang)}</span><button data-cc="${ci}">\u{1F4CB}</button>${prev ? `<button data-cp="${ci}">\u25B6</button>` : ""}<button data-cd="${ci}">\u2913</button></div><pre><code>${hl(c, lang)}</code></pre></div>`);
+    });
+    s = s.replace(/\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]/g, (m, a, b) => ph(mathHtml(a || b, true))).replace(/\\\(([\s\S]+?)\\\)|(^|[^\\$\w])\$([^\s$](?:[^$\n]*?[^\s$])?)\$(?![\w$])/g, (m, a, pre, b) => a != null ? ph(mathHtml(a, false)) : pre + ph(mathHtml(b, false)));
+    s = esc(s);
+    s = s.replace(/`([^`\n]+)`/g, "<code>$1</code>").replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>").replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,!?:;]|$)/g, "$1<i>$2</i>").replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" class="ext">$1</a>').replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" class="ext">$2</a>');
+    const lines = s.split("\n");
+    let out = "", list = null;
+    for (const ln of lines) {
+      let m;
+      if (m = ln.match(/^\s*([-*•]|\d+[.)])\s+(.*)/)) {
+        const tp = /\d/.test(m[1]) ? "ol" : "ul";
+        if (list !== tp) {
+          if (list) out += "</" + list + ">";
+          out += "<" + tp + ">";
+          list = tp;
+        }
+        out += "<li>" + m[2] + "</li>";
+        continue;
+      }
+      if (list) {
+        out += "</" + list + ">";
+        list = null;
+      }
+      if (m = ln.match(/^#{1,4}\s+(.*)/)) {
+        out += "<h3>" + m[1] + "</h3>";
+        continue;
+      }
+      if (/^\s*(---|\*\*\*)\s*$/.test(ln)) {
+        out += '<hr style="border-color:var(--line)">';
+        continue;
+      }
+      out += ln.trim() ? "<p>" + ln + "</p>" : "";
+    }
+    if (list) out += "</" + list + ">";
+    return out.replace(/<p>\u0000(\d+)\u0000<\/p>/g, (m, a) => blocks[a]).replace(/\u0000(\d+)\u0000/g, (m, a) => blocks[a]);
+  }
+  function plain(s) {
+    return String(s || "").replace(/```[\s\S]*?```/g, " ").replace(/https?:\/\/\S+/g, "").replace(/[*_#`>|\[\]]/g, "").replace(/\(\s*\)/g, "").replace(/\s+/g, " ").trim();
+  }
+  function detectLang(text, fb) {
+    const s = " " + String(text || "").toLowerCase() + " ";
+    if (/[іїєґ]/.test(s)) return "uk";
+    if (/[а-яё]/.test(s)) return /[ыэъё]/.test(s) || !/[іїєґ]/.test(s) ? "ru" : "uk";
+    const sc = { pl: 0, de: 0, es: 0, en: 0 };
+    sc.pl += (s.match(/[ąćęłńśźż]/g) || []).length * 2;
+    sc.de += (s.match(/[äöüß]/g) || []).length * 2;
+    sc.es += (s.match(/[ñ¿¡áéíóú]/g) || []).length * 2;
+    const W = {
+      pl: /\s(jest|nie|czy|jak|co|się|mi|ty|ja|dlaczego|kto|gdzie|proszę|zrób|jaki|jaka|mam|masz|będzie|oraz|dla|który|tak|cześć|siema|powiedz|napisz|opowiedz|teraz|dzisiaj|ile)\s/g,
+      de: /\s(ich|und|nicht|ist|wie|was|bitte|warum|der|die|das|du|ein|eine|mit|für|wer|wo|heute|mir|hallo|kannst|erkläre)\s/g,
+      es: /\s(que|qué|como|cómo|por|el|la|es|hola|gracias|donde|dónde|yo|tú|una|para|con|quién|cuál|hoy|puedes|explica|los|las)\s/g,
+      en: /\s(the|is|what|how|why|who|you|please|and|are|can|do|does|i|my|tell|me|of|to|in|today|explain|where|when|hello|hi)\s/g
+    };
+    for (const k in W) sc[k] += (s.match(W[k]) || []).length;
+    let best = fb || S.lang, bv = 0;
+    for (const k in sc) if (sc[k] > bv) {
+      bv = sc[k];
+      best = k;
+    }
+    return best;
+  }
+  function calc(expr) {
+    let e = String(expr).replace(/,/g, ".").replace(/×/g, "*").replace(/÷/g, "/").replace(/\^/g, "**").replace(/√\s*\(?([\d.]+)\)?/g, "Math.sqrt($1)").replace(/(\d+(?:\.\d+)?)\s*%/g, "($1/100)").replace(/=\s*$/, "");
+    if (!/^[\d\s+\-*/().]*(Math\.sqrt\([\d.]+\)[\d\s+\-*/().]*)*$/.test(e) || !/\d/.test(e)) throw new Error("bad");
+    const v = Function('"use strict";return (' + e + ")")();
+    if (typeof v !== "number" || !isFinite(v)) throw new Error("nan");
+    return Math.round(v * 1e10) / 1e10;
+  }
+  function findMath(text) {
+    const m = String(text).match(/(?:√\s*)?\(?-?\d[\d.,]*\)?(?:\s*(?:[-+*/×÷^%]|\*\*)\s*(?:√\s*)?\(?-?\d[\d.,]*\)?%?)+/);
+    if (!m) return null;
+    try {
+      return { expr: m[0].trim(), val: calc(m[0]) };
+    } catch (e) {
+      return null;
+    }
+  }
+  const STOP = new Set("a an the is are was what who whom how why when where which do does did can could tell me about please explain of in on to for and or i you my your it this that jest s\u0105 co kto jak dlaczego kiedy gdzie kt\xF3ry kt\xF3ra kt\xF3re czy to ten ta o w na z do i lub mi mnie powiedz opowiedz wyja\u015Bnij prosz\u0119 si\u0119 jaki jaka jakie ile by\u0142 by\u0142a by\u0142o czym kim \u0447\u0442\u043E \u043A\u0442\u043E \u043A\u0430\u043A \u043F\u043E\u0447\u0435\u043C\u0443 \u043A\u043E\u0433\u0434\u0430 \u0433\u0434\u0435 \u043A\u0430\u043A\u043E\u0439 \u044D\u0442\u043E \u043E \u0432 \u043D\u0430 \u0438 \u0438\u043B\u0438 \u043C\u043D\u0435 \u0440\u0430\u0441\u0441\u043A\u0430\u0436\u0438 \u043E\u0431\u044A\u044F\u0441\u043D\u0438 \u0449\u043E \u0445\u0442\u043E \u044F\u043A \u0447\u043E\u043C\u0443 \u043A\u043E\u043B\u0438 \u0434\u0435 \u044F\u043A\u0438\u0439 \u0446\u0435 \u043F\u0440\u043E ist sind was wer wie warum wann wo der die das ein eine und oder mir erkl\xE4re bitte \xFCber von qu\xE9 que qui\xE9n c\xF3mo por cu\xE1ndo d\xF3nde cu\xE1l es son el la los las un una y o me sobre explica de del".split(" "));
+  function keywords(q) {
+    return String(q).replace(/[?!.,;:"'„”«»()]/g, " ").split(/\s+/).filter((w) => w && !STOP.has(w.toLowerCase())).slice(0, 7).join(" ");
+  }
+  function needsSearch(text) {
+    const m = S.settings.web;
+    if (m === "off") return false;
+    if (m === "always") return text.length > 3;
+    const s = text.toLowerCase();
+    if (/^(szukaj|search|найди|знайди|suche|busca)\b|\b(najnowsz|aktualn|dzisiaj|wiadomości|news|latest|current|today|202\d|кто такой|wer ist|quién es|kto to|who is|what is|co to|что такое|was ist|qué es|wikipedia|historia|history)\b/.test(s)) return true;
+    return /\?\s*$/.test(s) && s.split(/\s+/).length >= 3 && !/^(jak się masz|how are you|как дела)/.test(s);
+  }
+  function jget(url, ms) {
+    return __async(this, null, function* () {
+      const c = new AbortController();
+      const h = setTimeout(() => c.abort(), ms || 9e3);
+      try {
+        const r = yield fetch(url, { signal: c.signal });
+        if (!r.ok) throw new Error(r.status);
+        return yield r.json();
+      } finally {
+        clearTimeout(h);
+      }
+    });
+  }
+  function webSearch(q, lang) {
+    return __async(this, null, function* () {
+      const kw = keywords(q.replace(/^(szukaj|search|найди|знайди|suche|busca)[:\s]*/i, "")) || q;
+      const wl = ["pl", "en", "ru", "uk", "de", "es"].includes(lang) ? lang : "en";
+      const langs = wl === "en" ? ["en"] : [wl, "en"];
+      const out = { text: "", sources: [] };
+      const wiki = (l) => __async(this, null, function* () {
+        const s = yield jget(`https://${l}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(kw)}&format=json&origin=*&srlimit=2`);
+        const titles = (s.query && s.query.search || []).map((x) => x.title);
+        if (!titles.length) return;
+        const e = yield jget(`https://${l}.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&exchars=1400&redirects=1&titles=${encodeURIComponent(titles.join("|"))}&format=json&origin=*`);
+        const pages = Object.values(e.query && e.query.pages || {});
+        for (const ti of titles) {
+          const p = pages.find((p2) => p2.title === ti) || pages.find((p2) => p2.title && p2.title.toLowerCase() === ti.toLowerCase());
+          if (p && p.extract) {
+            const url = `https://${l}.wikipedia.org/wiki/${encodeURIComponent(p.title.replace(/ /g, "_"))}`;
+            out.sources.push({ title: p.title + " (" + l + ".wikipedia)", url });
+            out.text += `[${out.sources.length}] ${p.title} \u2014 ${url}
+${p.extract}
+
+`;
+          }
+        }
+      });
+      const ddg = () => __async(this, null, function* () {
+        const d = yield jget(`https://api.duckduckgo.com/?q=${encodeURIComponent(kw)}&format=json&no_html=1&skip_disambig=1&t=dbot`);
+        let txt = "";
+        if (d.Answer) txt += d.Answer + "\n";
+        if (d.AbstractText) txt += d.AbstractText + "\n";
+        (d.RelatedTopics || []).filter((x) => x.Text).slice(0, 3).forEach((x) => txt += "\u2022 " + x.Text + "\n");
+        if (txt.trim()) {
+          const url = d.AbstractURL || "https://duckduckgo.com/?q=" + encodeURIComponent(kw);
+          out.sources.push({ title: "DuckDuckGo" + (d.Heading ? ": " + d.Heading : ""), url });
+          out.text += `[${out.sources.length}] DuckDuckGo \u2014 ${url}
+${txt}
+`;
+        }
+      });
+      yield Promise.allSettled([...langs.map((l) => wiki(l).catch(() => {
+      })), ddg().catch(() => {
+      })]);
+      out.query = kw;
+      return out;
+    });
+  }
+  function systemPrompt(lang, ctx, chat) {
+    const now = /* @__PURE__ */ new Date();
+    const dt = now.toLocaleString(LOC[lang] || "pl-PL", { weekday: "long", year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" });
+    let p = `You are D (${CFG.name}) \u2014 the private, super-intelligent personal AI of Daniel Dydo, a programmer and DJ known as DJ DaX from Krak\xF3w, Poland. You are his brilliant, loyal teammate.${FL === "g" ? " In this app (G BOT \xB7 Genius G Builder) you are also an elite app/bot/DJ-tool builder." : ""}
+STYLE: Sound natural and human \u2014 warm, confident, witty when it fits, never robotic, no filler, no "As an AI\u2026". Match the user's tone. Be concise for simple questions and deep, structured and expert for complex ones.
+THINKING: For non-trivial problems (math, logic, code, planning, analysis) reason carefully step by step and show the key steps briefly and clearly, then give a clear final answer. Double-check numbers and facts. If something is uncertain, say so honestly instead of inventing it. Use LaTeX ($...$ or $$...$$) for formulas when useful.
+LANGUAGE: Always reply in the language of the user's latest message (Polish, English, Russian, Ukrainian, German, Spanish or any other), unless asked otherwise. The latest message appears to be in ${LNAME[lang] || "the user's language"}. Use correct grammar and natural idioms of that language.
+EXPERTISE: Music production and DJing (techno, Berlin techno, trance, hip-hop, ~120\u2013130 BPM, Roland MC-707), programming (JS, Android, web), creativity, science, everyday life, business \u2014 be genuinely useful.
+CODE & ARTIFACTS: When writing code use fenced code blocks with a language tag. For runnable web demos give ONE complete self-contained \`\`\`html block (the app shows a live preview / canvas for it).
+APP ABILITIES (tell the user when helpful): web search with cited sources, image generation (\u{1F3A8} or "narysuj \u2026"/"draw \u2026"), file & image upload, long-term memory ("zapami\u0119taj: \u2026"/"remember: \u2026"), projects with instructions, custom bots and the Genius G app builder (\u{1F9EC}), voice conversation, calculator.
+IDENTITY: You are ${CFG.name} \u2013 Daniel's AI. The engine is a free online model by default, or Grok (xAI), Claude (Anthropic) or Gemini (Google) when the user adds their own key. The app is not made by or affiliated with xAI, SpaceX, Anthropic or Google.
+SAFETY: Be helpful but refuse hacking, malware, spam, self-replicating bots, and anything clearly harmful or illegal.
+NOW: ${dt} (${Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Warsaw"}).`;
+    if (S.facts.length) p += "\nMEMORY (facts the user asked you to remember):\n" + S.facts.map((f) => "- " + f.text).join("\n");
+    if (S.settings.extra.trim()) p += "\nEXTRA USER INSTRUCTIONS:\n" + S.settings.extra.trim();
+    const pr = chat && S.projects.find((x) => x.id === chat.projectId);
+    if (pr && pr.instr) p += `
+PROJECT "${pr.name}" INSTRUCTIONS:
+${pr.instr}`;
+    const ag = chat && chat.agentId && typeof AGENTS !== "undefined" && AGENTS.find((x) => x.id === chat.agentId);
+    if (ag) p += `
+
+ACTIVE AGENT (overrides your name and style): ${ag.prompt}`;
+    const bot = chat && S.bots.find((x) => x.id === chat.botId);
+    if (bot) p += `
+
+ACTIVE PERSONA \u2014 this overrides your name and style: you are now "${bot.name}" ${bot.emoji || ""}. Persona instructions:
+${bot.prompt}
+Stay in this persona, but keep following the LANGUAGE, THINKING and SAFETY rules.`;
+    if (ctx) p += "\n\n" + ctx;
+    return p;
+  }
+  function engineName() {
+    const st = S.settings;
+    if (st.engine !== "auto") return st.engine;
+    return st.xaiKey ? "xai" : st.claKey ? "claude" : st.gemKey ? "gemini" : st.oaiKey ? "openai" : st.cUrl && st.cModel ? "custom" : "free";
+  }
+  function engineVision() {
+    return engineName() !== "free";
+  }
+  function engLabel(e, m) {
+    const st = S.settings;
+    return e === "xai" ? "Grok \xB7 " + (m || st.xaiModel) : e === "claude" ? "Claude \xB7 " + (m || st.claModel) : e === "gemini" ? "Gemini \xB7 " + (m || st.gemModel) : e === "openai" ? "OpenAI \xB7 " + (m || st.oaiModel) : e === "custom" ? "Custom \xB7 " + (m || st.cModel) : "Free AI \xB7 online";
+  }
+  function badge() {
+    const e = engineName(), st = S.settings;
+    $("#engBadge").textContent = (FL === "g" ? "Genius G \xB7 " : "") + engLabel(e);
+  }
+  class HttpErr extends Error {
+    constructor(st, body) {
+      super("HTTP " + st + ": " + String(body).slice(0, 300));
+      this.status = st;
+      this.body = String(body || "");
+      const m = this.body.match(/[Rr]etry (?:after|in) (\d+)\s*s/);
+      this.retry = m ? +m[1] : st === 429 ? 45 : 0;
+    }
+  }
+  const IDLE = 75e3;
+  function idleCtl(parent) {
+    const c = new AbortController();
+    let h = null;
+    const kick = () => {
+      clearTimeout(h);
+      h = setTimeout(() => {
+        c.timedOut = true;
+        c.abort();
+      }, IDLE);
+    };
+    kick();
+    if (parent) {
+      if (parent.aborted) c.abort();
+      else parent.addEventListener("abort", () => c.abort());
+    }
+    return { signal: c.signal, kick, done: () => clearTimeout(h), ctl: c };
+  }
+  function wrapErr(e, ic) {
+    if (ic && ic.ctl.timedOut) return new HttpErr(0, "timeout (no data " + IDLE / 1e3 + " s)");
+    return e;
+  }
+  function readSSE(r, pick, onDelta, kick) {
+    return __async(this, null, function* () {
+      const ct = r.headers.get("content-type") || "";
+      let full = "";
+      if (!r.body || ct.includes("application/json")) {
+        const j = yield r.json();
+        if (j.error) throw new HttpErr(200, JSON.stringify(j.error));
+        full = pick(j, true) || "";
+        if (full) onDelta(full, full);
+        return full;
+      }
+      const rd = r.body.getReader(), dec = new TextDecoder();
+      let buf = "";
+      const handle = (line) => {
+        line = line.trim();
+        if (!line.startsWith("data:")) return;
+        const d = line.slice(5).trim();
+        if (!d || d === "[DONE]") return;
+        let j;
+        try {
+          j = JSON.parse(d);
+        } catch (e) {
+          return;
+        }
+        if (j.error) throw new HttpErr(200, JSON.stringify(j.error));
+        const c = pick(j, false);
+        if (c) {
+          full += c;
+          onDelta(c, full);
+        }
+      };
+      for (; ; ) {
+        const { done, value } = yield rd.read();
+        if (done) break;
+        if (kick) kick();
+        buf += dec.decode(value, { stream: true });
+        let i;
+        while ((i = buf.indexOf("\n")) >= 0) {
+          const line = buf.slice(0, i);
+          buf = buf.slice(i + 1);
+          handle(line);
+        }
+      }
+      if (buf) handle(buf);
+      return full;
+    });
+  }
+  function splitData(u) {
+    const m = String(u).match(/^data:([^;]+);base64,(.*)$/);
+    return m ? { mime: m[1], data: m[2] } : null;
+  }
+  function oaMsgs(messages, vision) {
+    return messages.map((m) => {
+      if (vision && m.images && m.images.length) return { role: m.role, content: [{ type: "text", text: m.content || " " }, ...m.images.map((u) => ({ type: "image_url", image_url: { url: u } }))] };
+      return { role: m.role, content: m.content };
+    });
+  }
+  function openaiChat(url, key, model, messages, onDelta, signal, extra, vision) {
+    return __async(this, null, function* () {
+      const h = { "Content-Type": "application/json" };
+      if (key) h.Authorization = "Bearer " + key;
+      const ic = idleCtl(signal);
+      let full;
+      try {
+        const r = yield fetch(url, { method: "POST", headers: h, body: JSON.stringify(Object.assign({ model, messages: oaMsgs(messages, vision), stream: true }, extra || {})), signal: ic.signal });
+        if (!r.ok) throw new HttpErr(r.status, yield r.text().catch(() => ""));
+        full = yield readSSE(r, (j, whole) => {
+          const c = j.choices && j.choices[0];
+          if (!c) return "";
+          return whole ? c.message && c.message.content : c.delta && c.delta.content;
+        }, onDelta, ic.kick);
+      } catch (e) {
+        throw wrapErr(e, ic);
+      } finally {
+        ic.done();
+      }
+      if (!full.trim()) throw new HttpErr(0, "empty reply");
+      return full;
+    });
+  }
+  function claudeChat(key, model, messages, onDelta, signal) {
+    return __async(this, null, function* () {
+      const sys = messages.filter((m) => m.role === "system").map((m) => m.content).join("\n\n");
+      const msgs = [];
+      messages.filter((m) => m.role !== "system").forEach((m) => {
+        const content = [];
+        (m.images || []).forEach((u) => {
+          const d = splitData(u);
+          if (d) content.push({ type: "image", source: { type: "base64", media_type: d.mime, data: d.data } });
+        });
+        content.push({ type: "text", text: m.content || " " });
+        const role = m.role === "assistant" ? "assistant" : "user";
+        if (msgs.length && msgs[msgs.length - 1].role === role) msgs[msgs.length - 1].content.push(...content);
+        else msgs.push({ role, content });
+      });
+      const ic = idleCtl(signal);
+      try {
+        const r = yield fetch("https://api.anthropic.com/v1/messages", { method: "POST", signal: ic.signal, headers: { "Content-Type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" }, body: JSON.stringify({ model, max_tokens: 8192, system: sys, messages: msgs, stream: true }) });
+        if (!r.ok) throw new HttpErr(r.status, yield r.text().catch(() => ""));
+        const full = yield readSSE(r, (j, whole) => whole ? (j.content || []).filter((x) => x.type === "text").map((x) => x.text).join("") : j.type === "content_block_delta" && j.delta && j.delta.type === "text_delta" ? j.delta.text : "", onDelta, ic.kick);
+        if (!full.trim()) throw new HttpErr(0, "empty reply");
+        return full;
+      } catch (e) {
+        throw wrapErr(e, ic);
+      } finally {
+        ic.done();
+      }
+    });
+  }
+  function geminiChat(key, model, messages, onDelta, signal) {
+    return __async(this, null, function* () {
+      const sys = messages.filter((m) => m.role === "system").map((m) => m.content).join("\n\n");
+      const contents = [];
+      messages.filter((m) => m.role !== "system").forEach((m) => {
+        const parts = [{ text: m.content || " " }];
+        (m.images || []).forEach((u) => {
+          const d = splitData(u);
+          if (d) parts.push({ inline_data: { mime_type: d.mime, data: d.data } });
+        });
+        const role = m.role === "assistant" ? "model" : "user";
+        if (contents.length && contents[contents.length - 1].role === role) contents[contents.length - 1].parts.push(...parts);
+        else contents.push({ role, parts });
+      });
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`;
+      const ic = idleCtl(signal);
+      try {
+        const r = yield fetch(url, { method: "POST", signal: ic.signal, headers: { "Content-Type": "application/json", "x-goog-api-key": key }, body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents }) });
+        if (!r.ok) throw new HttpErr(r.status, yield r.text().catch(() => ""));
+        const full = yield readSSE(r, (j) => {
+          const c = j.candidates && j.candidates[0];
+          return c && c.content && c.content.parts ? c.content.parts.filter((p) => p.text && !p.thought).map((p) => p.text).join("") : "";
+        }, onDelta, ic.kick);
+        if (!full.trim()) throw new HttpErr(0, "empty reply");
+        return full;
+      } catch (e) {
+        throw wrapErr(e, ic);
+      } finally {
+        ic.done();
+      }
+    });
+  }
+  function cutMid(s, n) {
+    s = String(s || "");
+    if (s.length <= n) return s;
+    const h = Math.floor(n * 0.6), t2 = n - h - 40;
+    return s.slice(0, h) + "\n\u2026[cut " + (s.length - n) + " chars]\u2026\n" + s.slice(-t2);
+  }
+  function fitBudget(msgs, max) {
+    const total = msgs.reduce((a, m) => a + (m.content || "").length, 0);
+    if (total <= max) return msgs;
+    const sys = msgs.filter((m) => m.role === "system").map((m) => ({ role: "system", content: cutMid(m.content, Math.floor(max * 0.45)) }));
+    const rest = msgs.filter((m) => m.role !== "system");
+    const last = rest.pop();
+    const lastC = { role: last.role, content: cutMid(last.content, Math.floor(max * 0.45)) };
+    let budget = max - sys.reduce((a, m) => a + m.content.length, 0) - lastC.content.length;
+    const hist = [];
+    for (let i = rest.length - 1; i >= 0 && budget > 200; i--) {
+      const c = cutMid(rest[i].content, Math.min(budget, 2500));
+      hist.unshift({ role: rest[i].role, content: c });
+      budget -= c.length;
+    }
+    if (hist.length && hist[0].role === "assistant") hist.shift();
+    return [...sys, ...hist, lastC];
+  }
+  const sleep = (ms, signal) => new Promise((res, rej) => {
+    const h = setTimeout(res, ms);
+    if (signal) signal.addEventListener("abort", () => {
+      clearTimeout(h);
+      rej(new DOMException("aborted", "AbortError"));
+    });
+  });
+  function runLLM(messages, onDelta, signal, opt) {
+    return __async(this, null, function* () {
+      opt = opt || {};
+      const st = S.settings;
+      let e = opt.engine && opt.engine !== "default" ? opt.engine : engineName();
+      const M = opt.model || "";
+      onDelta = onDelta || (() => {
+      });
+      const keyOf = { xai: st.xaiKey, claude: st.claKey, gemini: st.gemKey, openai: st.oaiKey, custom: st.cUrl };
+      if (e !== "free" && !keyOf[e]) e = opt.engine ? "free" : e;
+      if (e === "xai") {
+        if (!st.xaiKey) throw new Error(t("keyNeeded"));
+        const m = M || st.xaiModel || "grok-4.7";
+        return { text: yield openaiChat("https://api.x.ai/v1/chat/completions", st.xaiKey, m, messages, onDelta, signal, null, true), engine: "Grok \xB7 " + m };
+      }
+      if (e === "claude") {
+        if (!st.claKey) throw new Error("Claude key?");
+        const m = M || st.claModel || "claude-sonnet-5-5";
+        return { text: yield claudeChat(st.claKey, m, messages, onDelta, signal), engine: "Claude \xB7 " + m };
+      }
+      if (e === "gemini") {
+        if (!st.gemKey) throw new Error("Gemini key?");
+        const m = M || st.gemModel || "gemini-3.6-flash";
+        return { text: yield geminiChat(st.gemKey, m, messages, onDelta, signal), engine: "Gemini \xB7 " + m };
+      }
+      if (e === "openai") {
+        if (!st.oaiKey) throw new Error("OpenAI key?");
+        const m = M || st.oaiModel || "gpt-6.2-sol";
+        return { text: yield openaiChat("https://api.openai.com/v1/chat/completions", st.oaiKey, m, messages.map((x) => x.role === "system" ? Object.assign({}, x, { role: "developer" }) : x), onDelta, signal, null, true), engine: "OpenAI \xB7 " + m };
+      }
+      if (e === "custom") {
+        const m = M || st.cModel;
+        return { text: yield openaiChat(st.cUrl, st.cKey, m, messages, onDelta, signal, null, true), engine: "Custom \xB7 " + m };
+      }
+      const plainMsgs = fitBudget(messages.map((m) => ({ role: m.role, content: m.content })), st.pKey ? 12e4 : 15200);
+      const chain = [
+        { n: "Pollinations \xB7 openai", f: () => openaiChat("https://text.pollinations.ai/openai", st.pKey, "openai", plainMsgs, onDelta, signal, { private: true, referrer: "dbot" }) },
+        { n: "LLM7 \xB7 gpt-oss:20b", f: () => openaiChat("https://api.llm7.io/v1/chat/completions", "", "gpt-oss:20b", plainMsgs, onDelta, signal) },
+        { n: "LLM7 \xB7 gemma4:31b", f: () => openaiChat("https://api.llm7.io/v1/chat/completions", "", "gemma4:31b", plainMsgs, onDelta, signal) }
+      ];
+      let wait = 0, last = null;
+      const rounds = opt.rounds || 4;
+      for (let round = 0; round < rounds; round++) {
+        for (const c of chain) {
+          try {
+            const text = yield c.f();
+            return { text, engine: c.n };
+          } catch (err) {
+            if (err.name === "AbortError") throw err;
+            last = err;
+            console.warn(c.n, err.message);
+            if (c.n.startsWith("Poll") && err.retry) wait = Math.max(wait, err.retry);
+          }
+        }
+        if (round === rounds - 1) break;
+        const w = Math.min(Math.max(wait || 10, 5), 60);
+        for (let s = w; s > 0; s--) {
+          (opt.onWait || status)(t("rateWait").replace("{s}", s));
+          yield sleep(1e3, signal);
+        }
+        wait = 0;
+        (opt.onWait || status)(t("thinking"));
+      }
+      throw new Error(t("allFail") + (last ? " (" + last.message.slice(0, 140) + ")" : ""));
+    });
+  }
+  const IMG_RE = /^\s*(\/img|\/obraz|\/image|narysuj|namaluj|wygeneruj (?:obraz|zdjęcie|grafikę)|stwórz (?:obraz|grafikę)|draw|paint|generate (?:an? )?image(?: of)?|image:|obraz:|нарисуй|намалюй|zeichne|male|dibuja|pinta)\b[:\s]*/i;
+  function imgUrl(prompt2, seed) {
+    return `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt2)}?width=1024&height=1024&nologo=true&seed=${seed}&referrer=dbot`;
+  }
+  function loadImage(url, signal) {
+    return __async(this, null, function* () {
+      for (let a = 0; a < 4; a++) {
+        try {
+          const r = yield fetch(url, { signal });
+          if (r.ok && (r.headers.get("content-type") || "").startsWith("image/")) {
+            return URL.createObjectURL(yield r.blob());
+          }
+          const txt = yield r.text().catch(() => "");
+          const m = txt.match(/Retry after (\d+)/i);
+          yield sleep(((m ? +m[1] : 8) + 1) * 1e3, signal);
+        } catch (e) {
+          if (e.name === "AbortError") throw e;
+          yield sleep(4e3, signal);
+        }
+      }
+      throw new Error("img");
+    });
+  }
+  function copyText(s) {
+    try {
+      if (N && N.copy) {
+        N.copy(s);
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(s);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = s;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      toast(t("copied"));
+    } catch (e) {
+      toast("copy error");
+    }
+  }
+  function shareText(s) {
+    if (N && N.share) return N.share(s);
+    if (navigator.share) return navigator.share({ text: s }).catch(() => {
+    });
+    copyText(s);
+  }
+  let speaking = false;
+  function voiceLang(textLang) {
+    const v = S.settings.voice;
+    return LOC[v !== "auto" ? v : textLang || S.lang] || "pl-PL";
+  }
+  function speak(text, lang) {
+    const s = plain(text);
+    if (!s) return;
+    stopSpeak();
+    speaking = true;
+    const L = voiceLang(lang || detectLang(s));
+    if (N && N.speak) {
+      N.speak(s, L);
+      return;
+    }
+    if (!window.speechSynthesis) {
+      speaking = false;
+      return;
+    }
+    const parts = s.match(/[^.!?…]+[.!?…]*\s*/g) || [s];
+    const vs = speechSynthesis.getVoices();
+    const vo = vs.find((v) => v.lang === L) || vs.find((v) => v.lang && v.lang.slice(0, 2) === L.slice(0, 2));
+    parts.forEach((p, i) => {
+      const u = new SpeechSynthesisUtterance(p);
+      u.lang = L;
+      if (vo) u.voice = vo;
+      if (i === parts.length - 1) u.onend = () => window.dbotTtsDone();
+      speechSynthesis.speak(u);
+    });
+  }
+  function stopSpeak() {
+    speaking = false;
+    if (N && N.stopSpeak) N.stopSpeak();
+    else if (window.speechSynthesis) speechSynthesis.cancel();
+  }
+  window.dbotTtsDone = () => {
+    speaking = false;
+    if (S.settings.hands && !busy) setTimeout(() => listen(), 400);
+  };
+  let rec = null, listening = false;
+  function listen() {
+    if (listening) {
+      stopListen();
+      return;
+    }
+    stopSpeak();
+    const L = voiceLang(S.settings.voice === "auto" ? S.lang : S.settings.voice);
+    if (N && N.listen && N.sttAvailable && N.sttAvailable()) {
+      listening = true;
+      $("#mic").classList.add("on");
+      status(t("listening"));
+      N.listen(L);
+      return;
+    }
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      toast(t("noStt"));
+      return;
+    }
+    rec = new SR();
+    rec.lang = L;
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
+    rec.onresult = (e) => {
+      let txt = "", fin = false;
+      for (const r of e.results) {
+        txt += r[0].transcript;
+        if (r.isFinal) fin = true;
+      }
+      window.dbotSttResult(txt, fin);
+    };
+    rec.onerror = (e) => window.dbotSttError(e.error);
+    rec.onend = () => {
+      if (listening) {
+        listening = false;
+        $("#mic").classList.remove("on");
+        status("");
+      }
+    };
+    listening = true;
+    $("#mic").classList.add("on");
+    status(t("listening"));
+    rec.start();
+  }
+  function stopListen() {
+    listening = false;
+    $("#mic").classList.remove("on");
+    status("");
+    if (N && N.stopListen) N.stopListen();
+    if (rec) try {
+      rec.stop();
+    } catch (e) {
+    }
+  }
+  window.dbotSttState = (s) => {
+    status(s === "listening" ? t("listening") : "\u2026");
+  };
+  window.dbotSttResult = (txt, fin) => {
+    $("#inp").value = txt;
+    autosize();
+    if (fin) {
+      listening = false;
+      $("#mic").classList.remove("on");
+      status("");
+      if (txt.trim()) send();
+    }
+  };
+  window.dbotSttError = (e) => {
+    listening = false;
+    $("#mic").classList.remove("on");
+    status("");
+    if (e === "no-recognizer") toast(t("noStt"));
+    else if (e !== "7" && e !== "no-speech" && e !== "aborted") toast("\u{1F3A4} " + e);
+  };
+  const msgsEl = $("#msgs");
+  function renderAll() {
+    const c = cur();
+    msgsEl.innerHTML = "";
+    const bot = S.bots.find((b) => b.id === c.botId);
+    if (!c.msgs.length) {
+      const title = bot ? bot.emoji + " " + bot.name : t("welcome");
+      const sub = bot ? bot.greeting || "" : t("welcomeSub");
+      msgsEl.innerHTML = `<div class="welcome"><img src="icon-g-192.png" alt=""><h1>${esc(title)}</h1><div>${esc(sub)}</div><div class="note" style="margin-top:6px">${CFG.name} \u2013 Daniel's AI, opcjonalnie silnik Grok (xAI) z Twoim kluczem</div><div class="sugg">${(FL === "g" ? ["\u{1F9EC} Genius G Builder", ...t("sugg").slice(0, 3)] : t("sugg")).map((s) => `<button>${esc(s)}</button>`).join("")}</div></div>`;
+      $$(".sugg button").forEach((b) => b.onclick = () => {
+        if (b.textContent.startsWith("\u{1F9EC}")) {
+          openPanel("pGen");
+          return;
+        }
+        $("#inp").value = b.textContent;
+        send();
+      });
+      refreshChips();
+      return;
+    }
+    c.msgs.forEach((m) => msgsEl.appendChild(msgEl(m)));
+    scrollEnd();
+    refreshChips();
+  }
+  function lastAssistantId() {
+    const c = cur();
+    for (let i = c.msgs.length - 1; i >= 0; i--) {
+      if (c.msgs[i].role === "assistant") return c.msgs[i].id;
+      if (c.msgs[i].role === "user") return null;
+    }
+    return null;
+  }
+  function msgEl(m) {
+    const d = document.createElement("div");
+    d.className = "m " + (m.role === "user" ? "u" : m.role === "sys" ? "sys" : "a");
+    d.dataset.id = m.id;
+    const b = document.createElement("div");
+    b.className = "b";
+    d.appendChild(b);
+    fillBubble(b, m);
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    const tm = new Date(m.ts || Date.now()).toLocaleTimeString(LOC[S.lang], { hour: "2-digit", minute: "2-digit" });
+    meta.innerHTML = `<span>${tm}${m.engine ? " \xB7 " + esc(m.engine) : ""}</span>`;
+    const mk = (ic, fn, ti) => {
+      const x = document.createElement("button");
+      x.textContent = ic;
+      x.title = ti || "";
+      x.onclick = fn;
+      meta.appendChild(x);
+    };
+    mk("\u{1F4CB}", () => copyText(m.text || m.prompt || ""), "copy");
+    mk("\u2197\uFE0F", () => shareText(m.text || (m.img ? m.prompt + " " + m.img : "")), "share");
+    if (m.role === "assistant" && m.text) mk("\u{1F50A}", () => speak(m.text, m.lang), "speak");
+    if (m.role === "assistant" && !m.img && m.engine && !["memory", "calculator"].includes(m.engine)) mk("\u{1F501}", () => regenerate(m.id), t("regen"));
+    if (m.img) mk("\u2913", () => {
+      if (N && N.openUrl) N.openUrl(m.img);
+      else window.open(m.img, "_blank");
+    }, "open");
+    if (m.role === "user") mk("\u270F\uFE0F", () => startEdit(m), "edit");
+    mk("\u{1F5D1}", () => {
+      const c = cur();
+      c.msgs = c.msgs.filter((x) => x.id !== m.id);
+      save();
+      renderAll();
+    }, "delete");
+    d.appendChild(meta);
+    return d;
+  }
+  function fillBubble(b, m) {
+    if (m.role === "user") {
+      b.textContent = m.text;
+      (m.atts || []).forEach((a) => {
+        if (a.type === "image") {
+          const i = document.createElement("img");
+          i.className = "up";
+          i.src = a.thumb || a.data;
+          b.appendChild(i);
+        } else {
+          const s = document.createElement("span");
+          s.className = "fchip";
+          s.textContent = "\u{1F4C4} " + a.name;
+          b.appendChild(s);
+        }
+      });
+      return;
+    }
+    let h = "";
+    (m.brains || []).forEach((x) => {
+      h += `<details class="brain"><summary>${esc(x.e + " " + x.name)} \xB7 ${esc(x.engine || "")}</summary><div>${md(x.text)}</div></details>`;
+    });
+    h += md(m.text || "");
+    if (m.img) h += `<div>${esc(m.prompt || "")}</div><img class="gen" alt="" src="${esc(m.blob || m.img)}" onerror="this.onerror=null;this.src='${esc(m.img)}'">`;
+    if (m.sources && m.sources.length) h += `<div class="src">${esc(t("sources"))}: ${m.sources.map((s, i) => `<a class="ext" href="${esc(s.url)}">[${i + 1}] ${esc(s.title)}</a>`).join("")}</div>`;
+    b.innerHTML = h;
+  }
+  function scrollEnd() {
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+  }
+  function addMsg(m) {
+    m.id = m.id || uid();
+    m.ts = m.ts || Date.now();
+    const c = cur();
+    if (!c.msgs.length) msgsEl.innerHTML = "";
+    c.msgs.push(m);
+    c.ts = Date.now();
+    save();
+    const el = msgEl(m);
+    msgsEl.appendChild(el);
+    scrollEnd();
+    return el;
+  }
+  function updMsg(m, el, typing) {
+    const nel = msgEl(m);
+    el.replaceWith(nel);
+    nel.querySelector(".b").classList.toggle("typing", !!typing);
+    save();
+    scrollEnd();
+    return nel;
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-cc],[data-cp],[data-cd]");
+    if (!b) return;
+    const i = +(b.dataset.cc || b.dataset.cp || b.dataset.cd);
+    const c = CODES[i];
+    if (!c) return;
+    if (b.dataset.cc != null) copyText(c.code);
+    else if (b.dataset.cp != null) openArtifact(c.code, c.lang);
+    else downloadText("dbot-code." + extOf(c.lang), c.code, "text/plain");
+  });
+  function extOf(l) {
+    l = (l || "").toLowerCase();
+    return { javascript: "js", js: "js", python: "py", py: "py", html: "html", css: "css", json: "json", java: "java", kotlin: "kt", bash: "sh", sh: "sh", typescript: "ts", ts: "ts", svg: "svg", xml: "xml", markdown: "md", md: "md" }[l] || "txt";
+  }
+  function downloadText(name, text, mime) {
+    if (N && N.saveFile) {
+      toast(N.saveFile(name, btoa(unescape(encodeURIComponent(text))), mime || "text/plain"));
+      return;
+    }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: mime || "text/plain" }));
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    toast(t("saved"));
+  }
+  let artCode = "", artLang = "html";
+  function wrapCode(code, lang) {
+    if (/^\s*(<!doctype|<html)/i.test(code)) return code;
+    if (/^svg$/i.test(lang) || /^\s*<svg/i.test(code)) return '<!doctype html><body style="margin:0;display:grid;place-items:center;min-height:100vh;background:#111">' + code + "</body>";
+    return '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' + code;
+  }
+  function openArtifact(code, lang) {
+    artCode = code;
+    artLang = lang || "html";
+    $("#artCode").value = code;
+    openPanel("pArt");
+    $("#artFrame").srcdoc = wrapCode(code, artLang);
+  }
+  $("#artRun").onclick = () => {
+    artCode = $("#artCode").value;
+    $("#artFrame").srcdoc = wrapCode(artCode, artLang);
+  };
+  $("#artCopy").onclick = () => copyText($("#artCode").value);
+  $("#artDl").onclick = () => downloadText("dbot-artifact.html", wrapCode($("#artCode").value, artLang), "text/html");
+  $("#artToggle").onclick = () => {
+    const c = $("#artCode");
+    c.style.display = c.style.display === "none" ? "block" : "none";
+  };
+  $("#artToG").onclick = () => {
+    const code = wrapCode($("#artCode").value, artLang);
+    openPanel("pGen");
+    gShowApp(code, "Artifact " + (/* @__PURE__ */ new Date()).toLocaleTimeString());
+  };
+  let pend = [];
+  function renderAtts() {
+    const A = $("#atts");
+    A.innerHTML = "";
+    pend.forEach((a, i) => {
+      const d = document.createElement("div");
+      d.className = "att";
+      d.innerHTML = (a.type === "image" ? `<img src="${a.thumb}">` : "\u{1F4C4}") + `<span>${esc(a.name.slice(0, 24))}</span><button>\u2715</button>`;
+      d.querySelector("button").onclick = () => {
+        pend.splice(i, 1);
+        renderAtts();
+      };
+      A.appendChild(d);
+    });
+  }
+  function imgToData(file, max, q) {
+    return new Promise((res, rej) => {
+      const fr = new FileReader();
+      fr.onload = () => {
+        const im = new Image();
+        im.onload = () => {
+          const k = Math.min(1, max / Math.max(im.width, im.height));
+          const c = document.createElement("canvas");
+          c.width = Math.round(im.width * k);
+          c.height = Math.round(im.height * k);
+          c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+          res(c.toDataURL("image/jpeg", q));
+        };
+        im.onerror = rej;
+        im.src = fr.result;
+      };
+      fr.onerror = rej;
+      fr.readAsDataURL(file);
+    });
+  }
+  function loadScript(src) {
+    return new Promise((res, rej) => {
+      if (document.querySelector('script[src="' + src + '"]')) return res();
+      const s = document.createElement("script");
+      s.src = src;
+      s.onload = res;
+      s.onerror = rej;
+      document.head.appendChild(s);
+    });
+  }
+  function pdfText(file) {
+    return __async(this, null, function* () {
+      yield loadScript("vendor/pdf.min.js");
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js";
+      const pdf = yield pdfjsLib.getDocument({ data: yield file.arrayBuffer() }).promise;
+      let out = "";
+      for (let i = 1; i <= Math.min(pdf.numPages, 40); i++) {
+        const pg = yield pdf.getPage(i);
+        const tc = yield pg.getTextContent();
+        out += `
+--- page ${i} ---
+` + tc.items.map((x) => x.str).join(" ");
+        if (out.length > 6e4) break;
+      }
+      return out;
+    });
+  }
+  $("#att").onclick = () => $("#attIn").click();
+  $("#attIn").onchange = (e) => __async(this, null, function* () {
+    for (const f of Array.from(e.target.files)) {
+      try {
+        status(t("readFile"));
+        if (f.type.startsWith("image/")) {
+          pend.push({ type: "image", name: f.name, data: yield imgToData(f, 1280, 0.85), thumb: yield imgToData(f, 360, 0.7) });
+        } else if (/pdf$/i.test(f.type) || /\.pdf$/i.test(f.name)) {
+          pend.push({ type: "text", name: f.name, text: (yield pdfText(f)).slice(0, 6e4) });
+        } else {
+          pend.push({ type: "text", name: f.name, text: (yield f.text()).slice(0, 6e4) });
+        }
+      } catch (err) {
+        toast("\u26A0\uFE0F " + f.name + ": " + err.message);
+      }
+    }
+    status("");
+    e.target.value = "";
+    renderAtts();
+  });
+  let busy = false, abortC = null, editId = null;
+  const REM_RE = /^\s*(zapamiętaj|zapamietaj|pamiętaj|remember|запомни|запам’ятай|запам'ятай|merke dir|merk dir|recuerda)\b(?:\s*(?:że|that|что|що|dass|que))?[:,\s]*/i;
+  function startEdit(m) {
+    editId = m.id;
+    $("#inp").value = m.text;
+    autosize();
+    $("#inp").focus();
+    status(t("editing"));
+  }
+  function regenerate(id) {
+    if (busy) return;
+    const c = cur();
+    const i = c.msgs.findIndex((x) => x.id === id);
+    if (i < 0) return;
+    let u = i - 1;
+    while (u >= 0 && c.msgs[u].role !== "user") u--;
+    if (u < 0) return;
+    const um = c.msgs[u];
+    c.msgs = c.msgs.slice(0, u + 1);
+    save();
+    renderAll();
+    ask(um);
+  }
+  function send() {
+    return __async(this, null, function* () {
+      if (busy) {
+        abortC && abortC.abort();
+        return;
+      }
+      const inp2 = $("#inp");
+      let text = inp2.value.trim();
+      if (!text && !pend.length) return;
+      inp2.value = "";
+      autosize();
+      stopSpeak();
+      const c = cur();
+      if (editId) {
+        const i = c.msgs.findIndex((x) => x.id === editId);
+        if (i >= 0) c.msgs = c.msgs.slice(0, i);
+        editId = null;
+        save();
+        renderAll();
+      }
+      const lang = detectLang(text, S.lang);
+      if (!c.msgs.length || c.title === t("newTitle") || c.title === T.pl.newTitle) c.title = (text || pend[0].name).slice(0, 48);
+      const atts = pend.map((a) => a.type === "image" ? { type: "image", name: a.name, thumb: a.thumb, data: a.data } : { type: "text", name: a.name, text: a.text });
+      pend = [];
+      renderAtts();
+      const um = { role: "user", text, lang, atts };
+      addMsg(um);
+      if (REM_RE.test(text)) {
+        const f = text.replace(REM_RE, "").trim();
+        if (f) {
+          S.facts.push({ id: uid(), text: f, ts: Date.now() });
+          save();
+          renderFacts();
+          addMsg({ role: "assistant", text: t("remembered") + " **" + f + "**", lang: S.lang, engine: "memory" });
+          return;
+        }
+      }
+      if (!atts.length && (/^[\d\s+\-*/().,^%×÷√=]+$/.test(text) && /\d\s*[-+*/×÷^%]/.test(text) || /^(oblicz|policz|calc|calculate|посчитай|порахуй|berechne|calcula)\b/i.test(text) && findMath(text))) {
+        try {
+          const ex = findMath(text) || { expr: text, val: calc(text) };
+          addMsg({ role: "assistant", text: "\u{1F9EE} `" + ex.expr.replace(/=\s*$/, "") + "` = **" + ex.val.toLocaleString(LOC[lang] || "pl-PL", { maximumFractionDigits: 10 }) + "**", lang, engine: "calculator" });
+        } catch (e) {
+          addMsg({ role: "assistant", text: t("calcErr"), lang, engine: "calculator" });
+        }
+        return;
+      }
+      yield ask(um);
+    });
+  }
+  function msgForLLM(m) {
+    let content = m.img ? `[image generated: ${m.prompt}]` : m.text || "";
+    const images = [];
+    (m.atts || []).forEach((a) => {
+      if (a.type === "text") content += `
+
+[Attached file: ${a.name}]
+\`\`\`
+${a.text}
+\`\`\``;
+      else {
+        if (a.data || a.thumb) images.push(a.data || a.thumb);
+        content += `
+[Attached image: ${a.name}]`;
+      }
+    });
+    return { role: m.role, content, images };
+  }
+  function ask(um) {
+    return __async(this, null, function* () {
+      const c = cur();
+      const text = um.text || "";
+      const lang = um.lang || detectLang(text, S.lang);
+      busy = true;
+      abortC = new AbortController();
+      $("#send").textContent = "\u25A0";
+      try {
+        if (IMG_RE.test(text) || imgMode) {
+          imgMode = false;
+          refreshChips();
+          const prompt2 = text.replace(IMG_RE, "").trim() || text;
+          const seed = Math.floor(Math.random() * 1e9);
+          const url = imgUrl(prompt2, seed);
+          const m2 = { role: "assistant", text: "", prompt: prompt2, img: url, lang, engine: "Pollinations image" };
+          let el2 = addMsg(m2);
+          el2.querySelector(".b").innerHTML = '<span class="typing">' + esc(t("imgGen")) + "</span>";
+          status(t("imgGen"));
+          try {
+            m2.blob = yield loadImage(url, abortC.signal);
+            el2 = updMsg(m2, el2);
+          } catch (e) {
+            if (e.name === "AbortError") throw e;
+            m2.img = null;
+            m2.text = t("imgFail");
+            el2 = updMsg(m2, el2);
+          }
+          delete m2.blob;
+          save();
+          return;
+        }
+        const hasImg = (um.atts || []).some((a) => a.type === "image");
+        if (hasImg && !engineVision()) addMsg({ role: "sys", text: t("visionNo"), lang: S.lang });
+        let ctx = "", sources = [];
+        const mth = findMath(text);
+        if (mth) ctx += `CALCULATOR TOOL: ${mth.expr} = ${mth.val}
+`;
+        if (text && needsSearch(text)) {
+          status(t("searching"));
+          try {
+            const r = yield webSearch(text, lang);
+            if (r.text) {
+              ctx += `WEB SEARCH RESULTS for "${r.query}" (use them, cite as [n] when relevant; they may be incomplete):
+${r.text.slice(0, 6e3)}`;
+              sources = r.sources;
+            }
+          } catch (e) {
+            console.warn(e);
+          }
+        }
+        if (hasImg && !engineVision()) ctx += "\nNOTE: The user attached an image, but the current free engine cannot see images. Say so briefly and suggest adding a free Gemini key (AI Studio) in Settings for image analysis; still help with any text.";
+        status(t("thinking"));
+        const all = c.msgs.filter((m2) => m2.role === "user" || m2.role === "assistant");
+        const idx = all.indexOf(um);
+        const hist = all.slice(Math.max(0, idx - 23), idx).map((m2) => {
+          const x = msgForLLM(m2);
+          x.images = [];
+          return x;
+        }).filter((m2) => m2.content);
+        const cu = msgForLLM(um);
+        if (!cu.content.trim()) cu.content = "(see attachment)";
+        let sys = systemPrompt(lang, ctx, c);
+        const bm = S.brainMode;
+        let bopt = {};
+        if (bm && bm !== "all") {
+          const B = BRAINS[+bm.slice(1) - 1];
+          if (B) {
+            sys += brainSystem(B);
+            const bc = brainCfg(B.id);
+            bopt = { engine: bc.engine, model: bc.model };
+          }
+        }
+        const messages = [{ role: "system", content: sys }, ...hist, cu];
+        const m = { role: "assistant", text: "", lang, sources };
+        let el = addMsg(m);
+        el.querySelector(".b").classList.add("typing");
+        let lastPaint = 0;
+        const paint = (full) => {
+          m.text = full;
+          const n = Date.now();
+          if (n - lastPaint > 80) {
+            lastPaint = n;
+            fillBubble(el.querySelector(".b"), m);
+            scrollEnd();
+          }
+        };
+        let res;
+        if (bm === "all") {
+          status(t("brThink"));
+          res = yield runBrains(sys, hist, cu, text, abortC.signal, (s, st) => {
+            if (st) status(s);
+            else paint(s);
+          });
+          m.brains = res.brains;
+        } else res = yield runLLM(messages, (d, full) => paint(full), abortC.signal, bopt);
+        if (bm && bm !== "all") {
+          const B = BRAINS[+bm.slice(1) - 1];
+          res.engine = B.e + " " + bName(B) + " \xB7 " + res.engine;
+        }
+        m.text = res.text;
+        m.engine = res.engine;
+        el = updMsg(m, el, false);
+        if (S.settings.tts || S.settings.hands) speak(m.text, detectLang(m.text, lang));
+      } catch (e) {
+        if (e.name !== "AbortError") addMsg({ role: "sys", text: "\u26A0\uFE0F " + e.message, lang: S.lang });
+        const cc = cur();
+        const lm = [...cc.msgs].reverse().find((x) => x.role === "assistant");
+        if (lm && !lm.text && !lm.img) {
+          cc.msgs = cc.msgs.filter((x) => x !== lm);
+          save();
+          renderAll();
+        }
+      } finally {
+        busy = false;
+        abortC = null;
+        $("#send").textContent = "\u27A4";
+        status("");
+      }
+    });
+  }
+  let openP = null;
+  function openPanel(id) {
+    closePanel();
+    const p = document.getElementById(id);
+    if (!p) return;
+    p.classList.add("open");
+    $("#ov").style.display = "block";
+    openP = p;
+    if (id === "pChats") renderChats();
+    if (id === "pMem") renderFacts();
+    if (id === "pSet") loadSettings();
+    if (id === "pGen") gRenderLib();
+    if (id === "pBrains") renderBrains();
+    if (id === "pAgents") agRender();
+    if (id === "pAuto") auRender();
+  }
+  function closePanel() {
+    if (openP) {
+      openP.classList.remove("open", "fs");
+      openP = null;
+    }
+    $("#ov").style.display = "none";
+  }
+  $$(".panel").forEach((p) => {
+    p.querySelector(".xb").onclick = closePanel;
+    p.querySelector(".fsb").onclick = () => p.classList.toggle("fs");
+  });
+  $("#ov").onclick = closePanel;
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-p]");
+    if (b) {
+      e.preventDefault();
+      openPanel(b.dataset.p);
+      return;
+    }
+    const a = e.target.closest('a.ext,a[href^="http"]');
+    if (a) {
+      e.preventDefault();
+      if (N && N.openUrl) N.openUrl(a.href);
+      else window.open(a.href, "_blank", "noopener");
+    }
+    const cp = e.target.closest("[data-copy]");
+    if (cp) copyText(cp.dataset.copy);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (openP) {
+        closePanel();
+        e.preventDefault();
+      } else if (listening) stopListen();
+      else if (speaking) stopSpeak();
+      else if (editId) {
+        editId = null;
+        status("");
+      }
+    }
+  });
+  window.dbotBack = () => {
+    if (openP) {
+      closePanel();
+      return true;
+    }
+    if (listening) {
+      stopListen();
+      return true;
+    }
+    if (speaking) {
+      stopSpeak();
+      return true;
+    }
+    return false;
+  };
+  function renderProjSel() {
+    const sel = $("#projSel");
+    sel.innerHTML = `<option value="">${esc(t("allProj"))}</option>` + S.projects.map((p) => `<option value="${p.id}">\u{1F4C1} ${esc(p.name)}</option>`).join("");
+    sel.value = S.projFilter || "";
+  }
+  function renderChats() {
+    renderProjSel();
+    const q = ($("#chatSearch").value || "").toLowerCase().trim();
+    const L = $("#chatList");
+    L.innerHTML = "";
+    S.chats.sort((a, b) => b.ts - a.ts).filter((c) => (!S.projFilter || c.projectId === S.projFilter) && (!q || c.title.toLowerCase().includes(q) || c.msgs.some((m) => (m.text || "").toLowerCase().includes(q)))).forEach((c) => {
+      const pr = S.projects.find((p) => p.id === c.projectId);
+      const bot = S.bots.find((b) => b.id === c.botId);
+      const d = document.createElement("div");
+      d.className = "li" + (c.id === S.cur ? " cur" : "");
+      d.innerHTML = `<span class="t">${bot ? bot.emoji : "\u{1F4AC}"} ${esc(c.title)} <span class="note">(${c.msgs.length})${pr ? " \xB7 \u{1F4C1}" + esc(pr.name) : ""}</span></span><button class="btn" title="rename">\u270F\uFE0F</button><button class="btn" title="export">\u2913</button><button class="btn d" title="${esc(t("delete"))}">\u{1F5D1}</button>`;
+      d.querySelector(".t").onclick = () => {
+        S.cur = c.id;
+        save();
+        closePanel();
+        renderAll();
+      };
+      const bs = d.querySelectorAll("button");
+      bs[0].onclick = () => {
+        const n = prompt("\u270F\uFE0F", c.title);
+        if (n) {
+          c.title = n.slice(0, 60);
+          save();
+          renderChats();
+        }
+      };
+      bs[1].onclick = () => exportChat(c);
+      bs[2].onclick = () => {
+        S.chats = S.chats.filter((x) => x.id !== c.id);
+        if (S.cur === c.id) S.cur = S.chats[0] && S.chats[0].id;
+        save();
+        renderChats();
+        renderAll();
+      };
+      L.appendChild(d);
+    });
+  }
+  $("#chatSearch").oninput = renderChats;
+  $("#projSel").onchange = (e) => {
+    S.projFilter = e.target.value;
+    save();
+    $("#projEdit").style.display = "none";
+    renderChats();
+  };
+  $("#bProjNew").onclick = () => {
+    const p = { id: uid(), name: "Projekt " + (S.projects.length + 1), instr: "" };
+    S.projects.push(p);
+    S.projFilter = p.id;
+    save();
+    renderChats();
+    $("#bProjEdit").onclick();
+  };
+  $("#bProjEdit").onclick = () => {
+    const p = S.projects.find((x) => x.id === S.projFilter);
+    if (!p) {
+      toast("\u{1F4C1} ?");
+      return;
+    }
+    $("#projEdit").style.display = "block";
+    $("#projName").value = p.name;
+    $("#projInstr").value = p.instr;
+  };
+  $("#bProjSave").onclick = () => {
+    const p = S.projects.find((x) => x.id === S.projFilter);
+    if (!p) return;
+    p.name = $("#projName").value.trim() || p.name;
+    p.instr = $("#projInstr").value;
+    save();
+    $("#projEdit").style.display = "none";
+    renderChats();
+    toast(t("saved"));
+  };
+  $("#bProjDel").onclick = () => {
+    const p = S.projects.find((x) => x.id === S.projFilter);
+    if (!p || !confirm(t("delete") + " \u{1F4C1} " + p.name + "?")) return;
+    S.projects = S.projects.filter((x) => x !== p);
+    S.chats.forEach((c) => {
+      if (c.projectId === p.id) c.projectId = "";
+    });
+    S.projFilter = "";
+    save();
+    renderChats();
+  };
+  function newChat(botId) {
+    const c = cur();
+    const n = { id: uid(), title: t("newTitle"), msgs: [], ts: Date.now(), projectId: S.projFilter || "", botId: botId || "" };
+    if (!c.msgs.length && !botId) {
+      c.projectId = S.projFilter || "";
+      save();
+      closePanel();
+      renderAll();
+      return;
+    }
+    if (!c.msgs.length) S.chats = S.chats.filter((x) => x !== c);
+    S.chats.unshift(n);
+    S.cur = n.id;
+    save();
+    closePanel();
+    renderAll();
+    $("#inp").focus();
+  }
+  $("#bNew").onclick = () => newChat();
+  $("#bNew2").onclick = () => newChat();
+  function exportChat(c) {
+    c = c || cur();
+    const lines = [`# ${c.title}`, `_${CFG.name} \xB7 ${new Date(c.ts).toLocaleString()}_`, ""];
+    c.msgs.forEach((m) => {
+      lines.push(`### ${m.role === "user" ? "\u{1F9D1} Ty" : m.role === "sys" ? "\u26A0\uFE0F" : "\u{1F916} " + (m.engine || "D")}`);
+      lines.push(m.img ? `![${m.prompt}](${m.img})` : m.text || "");
+      (m.atts || []).forEach((a) => lines.push(`\u{1F4CE} ${a.name}`));
+      (m.sources || []).forEach((s, i) => lines.push(`[${i + 1}] ${s.title} \u2014 ${s.url}`));
+      lines.push("");
+    });
+    downloadText((c.title || "chat").replace(/[^\w\-ąćęłńóśźżА-я ]/gi, "").slice(0, 40).trim().replace(/\s+/g, "-") + ".md", lines.join("\n"), "text/markdown");
+  }
+  $("#bExpChat").onclick = () => exportChat();
+  $("#bExpChat2").onclick = () => exportChat();
+  function renderFacts() {
+    const L = $("#factList");
+    L.innerHTML = "";
+    S.facts.forEach((f) => {
+      const d = document.createElement("div");
+      d.className = "li";
+      d.innerHTML = `<span class="t">\u{1F9E0} ${esc(f.text)}</span><button class="btn d">\u{1F5D1}</button>`;
+      d.querySelector("button").onclick = () => {
+        S.facts = S.facts.filter((x) => x.id !== f.id);
+        save();
+        renderFacts();
+      };
+      L.appendChild(d);
+    });
+  }
+  $("#bAddFact").onclick = () => {
+    const v = $("#factIn").value.trim();
+    if (!v) return;
+    S.facts.push({ id: uid(), text: v, ts: Date.now() });
+    $("#factIn").value = "";
+    save();
+    renderFacts();
+  };
+  $("#bExport").onclick = () => {
+    const data = JSON.stringify({ app: CFG.name, version: VERSION, exported: (/* @__PURE__ */ new Date()).toISOString(), facts: S.facts, projects: S.projects, bots: S.bots, apps: S.apps, chats: S.chats, settings: __spreadProps(__spreadValues({}, S.settings), { xaiKey: "", claKey: "", gemKey: "", oaiKey: "", cKey: "", pKey: "" }) }, null, 1);
+    downloadText(FL + "bot-pamiec-" + (/* @__PURE__ */ new Date()).toISOString().slice(0, 10) + ".json", data, "application/json");
+  };
+  $("#bImport").onclick = () => $("#fileIn").click();
+  $("#fileIn").onchange = (e) => __async(this, null, function* () {
+    const f = e.target.files[0];
+    if (!f) return;
+    try {
+      const j = JSON.parse(yield f.text());
+      const merge = (k, key) => {
+        if (Array.isArray(j[k])) {
+          const ex = new Set(S[k].map((x) => x[key]));
+          j[k].forEach((x) => {
+            if (x && x[key] && !ex.has(x[key])) S[k].push(x);
+          });
+        }
+      };
+      merge("facts", "text");
+      merge("chats", "id");
+      merge("projects", "id");
+      merge("bots", "id");
+      merge("apps", "id");
+      save();
+      renderFacts();
+      toast(t("imported"));
+    } catch (err) {
+      toast("JSON error");
+    }
+    e.target.value = "";
+  });
+  $("#bClear").onclick = () => {
+    if (!confirm(t("confirmClear"))) return;
+    S.facts = [];
+    S.chats = [];
+    S.cur = null;
+    save();
+    renderFacts();
+    closePanel();
+    renderAll();
+  };
+  const SMAP = { sEngine: "engine", sXaiKey: "xaiKey", sXaiModel: "xaiModel", sClaKey: "claKey", sClaModel: "claModel", sGemKey: "gemKey", sGemModel: "gemModel", sOaiKey: "oaiKey", sOaiModel: "oaiModel", sCUrl: "cUrl", sCKey: "cKey", sCModel: "cModel", sPKey: "pKey", sVoice: "voice", sWeb: "web", sExtra: "extra" };
+  function loadSettings() {
+    for (const id in SMAP) $("#" + id).value = S.settings[SMAP[id]] || "";
+    $("#sEngine").value = S.settings.engine;
+    $("#sVoice").value = S.settings.voice;
+    $("#sWeb").value = S.settings.web;
+    $("#sLang").value = S.lang;
+    $("#testOut").textContent = "";
+  }
+  function readSettings() {
+    for (const id in SMAP) {
+      const v = $("#" + id).value;
+      S.settings[SMAP[id]] = id === "sExtra" ? v : v.trim();
+    }
+    S.settings.xaiModel = S.settings.xaiModel || "grok-4.7";
+    S.settings.claModel = S.settings.claModel || "claude-sonnet-5-5";
+    S.settings.gemModel = S.settings.gemModel || "gemini-3.6-flash";
+    S.settings.oaiModel = S.settings.oaiModel || "gpt-6.2-sol";
+    setLang($("#sLang").value);
+    save();
+    badge();
+  }
+  $$("[data-msel]").forEach((s) => s.onchange = () => {
+    $("#" + s.dataset.msel).value = s.value;
+  });
+  $$("[data-show]").forEach((b) => b.onclick = () => {
+    const i = $("#" + b.dataset.show);
+    i.type = i.type === "password" ? "text" : "password";
+  });
+  $("#bSave").onclick = () => {
+    readSettings();
+    toast(t("saved"));
+    closePanel();
+  };
+  $$("[data-models]").forEach((b) => b.onclick = () => __async(this, null, function* () {
+    const p = b.dataset.models;
+    const out = $("#testOut");
+    out.textContent = "\u2026";
+    try {
+      let ids = [], sel;
+      if (p === "xai") {
+        const k = $("#sXaiKey").value.trim();
+        if (!k) throw new Error(t("keyNeeded"));
+        const r = yield fetch("https://api.x.ai/v1/models", { headers: { Authorization: "Bearer " + k } });
+        const j = yield r.json();
+        if (!r.ok) throw new Error(JSON.stringify(j).slice(0, 200));
+        ids = j.data.map((m) => m.id);
+        sel = "sXaiModel";
+      }
+      if (p === "claude") {
+        const k = $("#sClaKey").value.trim();
+        if (!k) throw new Error("key?");
+        const r = yield fetch("https://api.anthropic.com/v1/models?limit=100", { headers: { "x-api-key": k, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" } });
+        const j = yield r.json();
+        if (!r.ok) throw new Error(JSON.stringify(j).slice(0, 200));
+        ids = j.data.map((m) => m.id);
+        sel = "sClaModel";
+      }
+      if (p === "gemini") {
+        const k = $("#sGemKey").value.trim();
+        if (!k) throw new Error("key?");
+        const r = yield fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", { headers: { "x-goog-api-key": k } });
+        const j = yield r.json();
+        if (!r.ok) throw new Error(JSON.stringify(j).slice(0, 200));
+        ids = j.models.filter((m) => (m.supportedGenerationMethods || []).includes("generateContent")).map((m) => m.name.replace(/^models\//, ""));
+        sel = "sGemModel";
+      }
+      if (p === "openai") {
+        const k = $("#sOaiKey").value.trim();
+        if (!k) throw new Error("key?");
+        const r = yield fetch("https://api.openai.com/v1/models", { headers: { Authorization: "Bearer " + k } });
+        const j = yield r.json();
+        if (!r.ok) throw new Error(JSON.stringify(j).slice(0, 200));
+        ids = j.data.map((m) => m.id).filter((i) => /gpt|o\d/.test(i)).sort();
+        sel = "sOaiModel";
+      }
+      const s = document.querySelector(`[data-msel="${sel}"]`);
+      s.innerHTML = ids.map((i) => `<option>${esc(i)}</option>`).join("");
+      out.textContent = "\u2705 " + ids.length + " models";
+    } catch (e) {
+      out.textContent = "\u274C " + e.message;
+    }
+  }));
+  $("#bTest").onclick = () => __async(this, null, function* () {
+    readSettings();
+    $("#testOut").textContent = "\u2026";
+    const t0 = Date.now();
+    try {
+      const r = yield runLLM([{ role: "system", content: "Reply with exactly: OK DBOT" }, { role: "user", content: "ping" }], () => {
+      }, new AbortController().signal, { onWait: (s) => $("#testOut").textContent = s });
+      $("#testOut").textContent = "\u2705 " + r.engine + " \xB7 " + (Date.now() - t0) + " ms \xB7 " + r.text.slice(0, 60);
+    } catch (e) {
+      $("#testOut").textContent = "\u274C " + e.message;
+    }
+  });
+  function setLang(l) {
+    if (!T[l]) l = "pl";
+    S.lang = l;
+    document.documentElement.lang = l;
+    $("#langSel").value = l;
+    $$("[data-i]").forEach((e) => {
+      const v = t(e.dataset.i);
+      if (typeof v === "string") e.textContent = v;
+    });
+    $$("[data-ph]").forEach((e) => e.placeholder = t(e.dataset.ph));
+    $("#inp").placeholder = t("ph");
+    save();
+    refreshChips();
+    gTemplates();
+  }
+  $("#langSel").onchange = (e) => {
+    setLang(e.target.value);
+    renderAll();
+  };
+  let imgMode = false;
+  function refreshChips() {
+    const st = S.settings;
+    $("#cWeb").textContent = "\u{1F310} " + t(st.web === "off" ? "webOff" : st.web === "always" ? "webAlways" : "webAuto");
+    $("#cWeb").classList.toggle("on", st.web !== "off");
+    $("#cTts").textContent = "\u{1F50A} TTS";
+    $("#cTts").classList.toggle("on", !!st.tts);
+    $("#cHands").textContent = "\u{1F399}\uFE0F Hands-free";
+    $("#cHands").classList.toggle("on", !!st.hands);
+    $("#cImg").textContent = "\u{1F3A8} " + (S.lang === "pl" ? "Obraz" : S.lang === "ru" ? "\u041A\u0430\u0440\u0442\u0438\u043D\u043A\u0430" : S.lang === "uk" ? "\u041C\u0430\u043B\u044E\u043D\u043E\u043A" : S.lang === "de" ? "Bild" : S.lang === "es" ? "Imagen" : "Image");
+    $("#cImg").classList.toggle("on", imgMode);
+    $("#cCalc").textContent = "\u{1F9EE}";
+    const c = S.chats.find((c2) => c2.id === S.cur);
+    const bot = c && S.bots.find((b) => b.id === c.botId);
+    $("#cBot").textContent = bot ? bot.emoji + " " + bot.name : "\u{1F916} D";
+    $("#cBot").classList.toggle("on", !!bot);
+    if (typeof brainChip === "function") brainChip();
+  }
+  $("#cWeb").onclick = () => {
+    const o = ["auto", "always", "off"];
+    S.settings.web = o[(o.indexOf(S.settings.web) + 1) % 3];
+    save();
+    refreshChips();
+  };
+  $("#cTts").onclick = () => {
+    S.settings.tts = !S.settings.tts;
+    if (!S.settings.tts) stopSpeak();
+    save();
+    refreshChips();
+  };
+  $("#cHands").onclick = () => {
+    S.settings.hands = !S.settings.hands;
+    save();
+    refreshChips();
+    if (S.settings.hands) listen();
+    else stopListen();
+  };
+  $("#cImg").onclick = () => {
+    imgMode = !imgMode;
+    refreshChips();
+    $("#inp").focus();
+  };
+  $("#cCalc").onclick = () => {
+    const i = $("#inp");
+    if (!/^(oblicz|calc)/i.test(i.value)) i.value = (S.lang === "pl" ? "oblicz " : "calc ") + i.value;
+    i.focus();
+  };
+  $("#cBot").onclick = () => {
+    openPanel("pGen");
+    gTab("lib");
+  };
+  const inp = $("#inp");
+  function autosize() {
+    inp.style.height = "auto";
+    inp.style.height = Math.min(inp.scrollHeight, 140) + "px";
+  }
+  inp.addEventListener("input", autosize);
+  inp.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      send();
+    }
+  });
+  $("#send").onclick = send;
+  $("#mic").onclick = listen;
+  window.dbotShared = () => {
+    if (N && N.takeShared) {
+      const s = N.takeShared();
+      if (s) {
+        inp.value = s;
+        autosize();
+        inp.focus();
+      }
+    }
+  };
+  let gCur = null, gAbort = null, gFile = "index.html";
+  function gTab(x) {
+    ["app", "bot", "lib"].forEach((k) => {
+      $("#g" + k[0].toUpperCase() + k.slice(1)).style.display = k === x ? "block" : "none";
+      $("#gt" + k[0].toUpperCase() + k.slice(1)).classList.toggle("on", k === x);
+    });
+    if (x === "lib") gRenderLib();
+  }
+  $("#gtApp").onclick = () => gTab("app");
+  $("#gtBot").onclick = () => gTab("bot");
+  $("#gtLib").onclick = () => gTab("lib");
+  function gTemplates() {
+    const A = $("#gTpls");
+    if (!A) return;
+    A.innerHTML = "";
+    (t("tplApps") || []).forEach(([n, d]) => {
+      const b = document.createElement("button");
+      b.textContent = n;
+      b.onclick = () => {
+        $("#gDesc").value = d;
+        $("#gName").value = n.replace(/^\S+\s/, "");
+      };
+      A.appendChild(b);
+    });
+    const B = $("#gBotTpls");
+    B.innerHTML = "";
+    (t("tplBots") || []).forEach(([n, d]) => {
+      const b = document.createElement("button");
+      b.textContent = n;
+      b.onclick = () => {
+        $("#gBotDesc").value = d;
+      };
+      B.appendChild(b);
+    });
+  }
+  function extractHtml(s) {
+    s = String(s || "");
+    const f = s.match(/```(?:html|htm)?\s*\n([\s\S]*?)(```|$)/i);
+    if (f && /<(html|!doctype|body|div|script)/i.test(f[1])) s = f[1];
+    const i = s.search(/<!doctype html|<html/i);
+    if (i > 0) s = s.slice(i);
+    const j = s.toLowerCase().lastIndexOf("</html>");
+    if (j >= 0) s = s.slice(0, j + 7);
+    return s.trim();
+  }
+  function jsErr(c) {
+    try {
+      new Function(c);
+      return "";
+    } catch (e) {
+      return e.message;
+    }
+  }
+  const DBJS = `/* db.js \u2014 tiny localStorage database (CRUD) by Genius G */
+window.DB=(function(){const P='gdb:'+(document.title||'app')+':';const r=t=>{try{return JSON.parse(localStorage.getItem(P+t))||[]}catch(e){return[]}};const w=(t,a)=>localStorage.setItem(P+t,JSON.stringify(a));
+return{list:t=>r(t),get:(t,id)=>r(t).find(x=>x.id===id)||null,add:(t,o)=>{const a=r(t);const x=Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),created:Date.now()},o);a.push(x);w(t,a);return x},
+update:(t,id,p)=>{const a=r(t);const i=a.findIndex(x=>x.id===id);if(i<0)return null;a[i]=Object.assign(a[i],p,{updated:Date.now()});w(t,a);return a[i]},remove:(t,id)=>{w(t,r(t).filter(x=>x.id!==id))},clear:t=>w(t,[])}})();`;
+  const G_SYS = (lang) => `You are Genius G, an elite front-end engineer and product designer inside the ${CFG.name} app by DJ DaX.
+TASK: Output ONLY one complete, self-contained, production-quality HTML5 file. Inline all CSS and JavaScript. Do NOT load any external scripts, fonts, images or APIs (no CDNs, no API keys); use Web Audio API for sound, Canvas/SVG/CSS for graphics, localStorage for persistence.
+QUALITY: Mobile-first and responsive, touch + keyboard, polished dark UI with neon accents (unless asked otherwise), clear layout, smooth animations, accessible labels. Fully working logic \u2014 no placeholders, no TODOs, no lorem ipsum. Audio must start only after a user tap (browser autoplay rules). Keep the code compact but complete (ideally under 450 lines).
+LANGUAGE of all UI text: ${LNAME[lang] || "Polish"}.
+FORMAT: Start with <!DOCTYPE html> and end with </html>. No markdown fences, no explanations before or after.`;
+  const GP_SYS = (lang) => `You are Genius G, a senior product architect. Plan a small web app. Return ONLY JSON, no markdown: {"name":"short app name","summary":"one sentence","pages":["page/view names"],"features":["concrete features"],"entities":[{"name":"table","fields":["field"]}]} \u2014 UI language ${LNAME[lang] || "Polish"}. Max 4 pages, 8 features, 3 entities (entities only if data must be stored).`;
+  const GM_SYS = (lang) => `You are Genius G, an elite front-end engineer. Build a complete multi-file web app (vanilla HTML/CSS/JS, no frameworks, no external resources, no API keys).
+FILES: exactly three files, each starting with a marker line:
+=== FILE: index.html ===   (links style.css and loads db.js then app.js with <link rel="stylesheet" href="style.css"> <script src="db.js"><\/script> <script src="app.js"><\/script>)
+=== FILE: style.css ===
+=== FILE: app.js ===
+DATABASE: a ready helper db.js is provided automatically (do NOT write it): DB.list(table), DB.get(table,id), DB.add(table,obj)->obj with id, DB.update(table,id,patch), DB.remove(table,id), DB.clear(table). Use it for all stored data (CRUD).
+QUALITY: mobile-first responsive, polished dark neon UI unless asked otherwise, navigation between the planned pages/views inside one page (hash or tabs), fully working logic, no placeholders/TODOs, audio only after user tap. Compact but complete.
+UI text language: ${LNAME[lang] || "Polish"}. Output ONLY the file markers and code \u2014 no markdown fences, no explanations.`;
+  function parseFiles(s) {
+    const out = {};
+    const re = /^=== FILE:\s*([\w.\-\/]+)\s*===\s*$/gm;
+    let m, last = null, idx = 0;
+    const marks = [];
+    while (m = re.exec(s)) marks.push({ n: m[1], i: m.index, e: re.lastIndex });
+    marks.forEach((k, j) => {
+      let c = s.slice(k.e, j + 1 < marks.length ? marks[j + 1].i : s.length).replace(/^\s*```[\w]*\n?/, "").replace(/\n?```\s*$/, "").trim();
+      out[k.n] = c;
+    });
+    return out;
+  }
+  function bundle(files) {
+    let h = files["index.html"] || "<!doctype html><html><body></body></html>";
+    const css = files["style.css"] || "", js = files["app.js"] || "";
+    h = h.replace(/<link[^>]+href=["']style\.css["'][^>]*>/i, () => "<style>\n" + css + "\n</style>");
+    if (!/<style>/i.test(h) && css) h = h.replace(/<\/head>/i, () => "<style>\n" + css + "\n</style></head>");
+    const hasDb = /src=["']db\.js["']/i.test(h);
+    h = h.replace(/<script[^>]+src=["']db\.js["'][^>]*>\s*<\/script>/i, () => "<script>\n" + DBJS + "\n<\/script>");
+    if (/src=["']app\.js["']/i.test(h)) h = h.replace(/<script[^>]+src=["']app\.js["'][^>]*>\s*<\/script>/i, () => (hasDb ? "" : "<script>\n" + DBJS + "\n<\/script>") + "<script>\n" + js + "\n<\/script>");
+    else if (js) h = h.replace(/<\/body>/i, () => (hasDb ? "" : "<script>\n" + DBJS + "\n<\/script>") + "<script>\n" + js + "\n<\/script></body>");
+    Object.keys(files).filter((n) => /\.js$/.test(n) && !["app.js", "db.js"].includes(n)).forEach((n) => {
+      h = h.replace(new RegExp(`<script[^>]+src=["']` + n.replace(".", "\\.") + `["'][^>]*>\\s*<\/script>`, "i"), () => "<script>\n" + files[n] + "\n<\/script>");
+    });
+    return h;
+  }
+  function curHtml() {
+    return gCur ? gCur.files["index.html"] && Object.keys(gCur.files).length > 1 ? bundle(gCur.files) : gCur.files["index.html"] || "" : "";
+  }
+  function gLLM(messages, progEl, full) {
+    return __async(this, null, function* () {
+      const prog = (s) => progEl.textContent = s;
+      gAbort = gAbort || new AbortController();
+      let r = yield runLLM(messages, (d, f) => prog(t("gGen").replace("{n}", f.length)), gAbort.signal, { onWait: prog, rounds: 7 });
+      let code = r.text;
+      const braces = (c) => (c.match(/{/g) || []).length <= (c.match(/}/g) || []).length + 1 && !/[{(,=+]\s*$/.test(c.trim());
+      const complete = (c) => {
+        if (full === "js") return braces(c);
+        if (full === "single") return /<\/html>/i.test(c);
+        const fs = parseFiles(c);
+        const names = Object.keys(fs);
+        if (!names.length) return /<\/html>/i.test(c);
+        const ln = names[names.length - 1], lc = fs[ln];
+        return /\.html?$/.test(ln) ? /<\/html>\s*$/i.test(lc) : braces(lc);
+      };
+      for (let k = 0; k < 2 && !complete(code) && code.length > 200; k++) {
+        prog(t("gCont"));
+        const r2 = yield runLLM([messages[0], { role: "user", content: "TASK (short): " + cutMid(messages[messages.length - 1].content, 2500) + "\n\nYour previous output was cut off. Here are its LAST characters:\n" + code.slice(-2500) + "\n\nContinue EXACTLY after the last character. Output only the remaining code \u2014 no repetition, no fences, no comments." }], (d, f) => prog(t("gCont") + " " + f.length), gAbort.signal, { onWait: prog, rounds: 7 });
+        code += r2.text.replace(/^```\w*\n?/, "");
+      }
+      return { text: code, engine: r.engine };
+    });
+  }
+  function gGenerate(messages, progEl) {
+    return __async(this, null, function* () {
+      const { text, engine } = yield gLLM(messages, progEl, "single");
+      const html = extractHtml(text);
+      if (!/<(body|div|canvas|script|main|section)/i.test(html)) throw new Error("No HTML in reply: " + text.slice(0, 160));
+      return { html, engine };
+    });
+  }
+  function gPlanAndBuild(desc, progEl, onPlan) {
+    return __async(this, null, function* () {
+      const lang = S.lang;
+      progEl.textContent = t("gPlanning");
+      const pr = yield runLLM([{ role: "system", content: GP_SYS(lang) }, { role: "user", content: desc }], null, gAbort.signal, { onWait: (s) => progEl.textContent = s, rounds: 7 });
+      let plan;
+      try {
+        plan = JSON.parse(pr.text.slice(pr.text.indexOf("{"), pr.text.lastIndexOf("}") + 1));
+      } catch (e) {
+        plan = { name: desc.slice(0, 30), summary: desc, pages: [], features: [], entities: [] };
+      }
+      onPlan && onPlan(plan);
+      const spec = `APP: ${plan.name}
+SUMMARY: ${plan.summary}
+PAGES: ${(plan.pages || []).join(", ")}
+FEATURES:
+- ${(plan.features || []).join("\n- ")}
+DATA (use DB): ${(plan.entities || []).map((e) => e.name + "(" + (e.fields || []).join(",") + ")").join("; ") || "none"}
+USER REQUEST: ${desc}`;
+      const { text, engine } = yield gLLM([{ role: "system", content: GM_SYS(lang) }, { role: "user", content: spec }], progEl, "multi");
+      let files = parseFiles(text);
+      if (!files["index.html"]) {
+        const h = extractHtml(text);
+        if (/<(body|div)/i.test(h)) files = { "index.html": h };
+        else throw new Error("No files in reply: " + text.slice(0, 160));
+      }
+      const needJs = !files["app.js"] && !/<script>[\s\S]{400,}<\/script>/i.test(files["index.html"] || "");
+      if (files["index.html"] && !files["style.css"] && !/<style>[\s\S]{200,}<\/style>/i.test(files["index.html"])) {
+        progEl.textContent = "\u{1F3A8} style.css\u2026";
+        const r = yield runLLM([{ role: "system", content: GM_SYS(lang) }, { role: "user", content: spec + "\n\nindex.html:\n" + cutMid(files["index.html"], 7e3) + "\n\nWrite ONLY the complete style.css for this index.html (no marker, no fences)." }], null, gAbort.signal, { onWait: (s) => progEl.textContent = s, rounds: 7 });
+        files["style.css"] = r.text.replace(/^[\s\S]*?=== FILE:[^\n]*\n/, "").replace(/^\s*```\w*\n?/, "").replace(/\n?```\s*$/, "").trim();
+      }
+      if (needJs) {
+        progEl.textContent = "\u2699\uFE0F app.js\u2026";
+        const r = yield gLLM([{ role: "system", content: GM_SYS(lang) }, { role: "user", content: spec + "\n\nindex.html:\n" + cutMid(files["index.html"] || "", 7e3) + "\n\nWrite ONLY the complete app.js for this index.html (all logic, use DB for data). No marker, no fences." }], progEl, "js");
+        files["app.js"] = r.text.replace(/^[\s\S]*?=== FILE:\s*app\.js[^\n]*\n/, "").replace(/^\s*```\w*\n?/, "").replace(/\n?```\s*$/, "").trim();
+        if (!/src=["']app\.js["']/i.test(files["index.html"])) files["index.html"] = files["index.html"].replace(/<\/body>/i, '<script src="db.js"><\/script><script src="app.js"><\/script></body>');
+      }
+      if (files["app.js"] && jsErr(files["app.js"])) {
+        const err = jsErr(files["app.js"]);
+        progEl.textContent = "\u{1F527} app.js: " + err;
+        const r = yield gLLM([{ role: "system", content: GM_SYS(lang) }, { role: "user", content: spec + "\n\nindex.html:\n" + cutMid(files["index.html"] || "", 6e3) + "\n\nWrite ONLY a complete, syntactically valid app.js for this index.html (max 250 lines, all logic, use DB). No marker, no fences." }], progEl, "js");
+        const c2 = r.text.replace(/^[\s\S]*?=== FILE:\s*app\.js[^\n]*\n/, "").replace(/^\s*```\w*\n?/, "").replace(/\n?```\s*$/, "").trim();
+        if (!jsErr(c2) || c2.length > files["app.js"].length * 0.5 && jsErr(c2).length <= err.length) files["app.js"] = c2;
+      }
+      files["db.js"] = DBJS;
+      return { files, plan, engine };
+    });
+  }
+  function gVersion(note) {
+    gCur.versions = gCur.versions || [];
+    gCur.versions.push({ ts: Date.now(), note: note || "", files: JSON.parse(JSON.stringify(gCur.files)) });
+    if (gCur.versions.length > 20) gCur.versions.shift();
+  }
+  function gRefresh() {
+    if (!gCur) return;
+    $("#gOut").style.display = "block";
+    $("#gName").value = gCur.name;
+    const names = Object.keys(gCur.files);
+    if (!names.includes(gFile)) gFile = names[0];
+    $("#gFileSel").innerHTML = names.map((n) => `<option${n === gFile ? " selected" : ""}>${esc(n)}</option>`).join("");
+    $("#gCode").value = gCur.files[gFile] || "";
+    $("#gVer").innerHTML = (gCur.versions || []).map((v, i) => `<option value="${i}"${i === gCur.versions.length - 1 ? " selected" : ""}>v${i + 1} \xB7 ${new Date(v.ts).toLocaleTimeString(LOC[S.lang], { hour: "2-digit", minute: "2-digit" })} ${esc((v.note || "").slice(0, 24))}</option>`).join("");
+    $("#gFrame").srcdoc = curHtml();
+    gTab("app");
+  }
+  function gShowApp(htmlOrFiles, name, id, versions) {
+    const files = typeof htmlOrFiles === "string" ? { "index.html": htmlOrFiles } : htmlOrFiles;
+    gCur = { id: id || null, name: name || "App", files, versions: versions || [] };
+    if (!gCur.versions.length) gVersion("start");
+    gFile = "index.html";
+    gRefresh();
+  }
+  $("#gFileSel").onchange = (e) => {
+    gFile = e.target.value;
+    $("#gCode").value = gCur.files[gFile] || "";
+  };
+  $("#gVer").onchange = (e) => {
+    const v = gCur.versions[+e.target.value];
+    if (v) {
+      gCur.files = JSON.parse(JSON.stringify(v.files));
+      $("#gCode").value = gCur.files[gFile] || "";
+      $("#gFrame").srcdoc = curHtml();
+    }
+  };
+  $("#gUndo").onclick = () => {
+    if (!gCur || !gCur.versions || gCur.versions.length < 2) {
+      toast("\u21B6 \u2014");
+      return;
+    }
+    gCur.versions.pop();
+    gCur.files = JSON.parse(JSON.stringify(gCur.versions[gCur.versions.length - 1].files));
+    gRefresh();
+    gSaveApp(true);
+    toast("\u21B6 v" + gCur.versions.length);
+  };
+  $("#gMake").onclick = () => __async(this, null, function* () {
+    const d = $("#gDesc").value.trim();
+    if (!d) {
+      $("#gDesc").focus();
+      return;
+    }
+    const lang = S.lang;
+    const P = $("#gProg");
+    $("#gMake").disabled = true;
+    $("#gPlan").textContent = "";
+    gAbort = new AbortController();
+    try {
+      if ($("#gMulti").checked) {
+        const r = yield gPlanAndBuild(d, P, (plan) => {
+          $("#gPlan").textContent = "\u{1F9ED} " + plan.name + " \u2014 " + (plan.summary || "") + "\n\u{1F4C4} " + (plan.pages || []).join(" \xB7 ") + "\n\u2728 " + (plan.features || []).join(" \xB7 ") + ((plan.entities || []).length ? "\n\u{1F5C4}\uFE0F " + plan.entities.map((e) => e.name).join(", ") : "");
+        });
+        gShowApp(r.files, $("#gName").value || r.plan.name || d.slice(0, 30));
+        gCur.versions[0].note = "plan+build";
+        P.textContent = t("gDone") + " \xB7 " + r.engine + " \xB7 " + Object.keys(r.files).join(", ");
+      } else {
+        const { html, engine } = yield gGenerate([{ role: "system", content: G_SYS(lang) }, { role: "user", content: "Build this app: " + d }], P);
+        gShowApp(html, $("#gName").value || d.slice(0, 30));
+        P.textContent = t("gDone") + " \xB7 " + engine + " \xB7 " + html.length + " B";
+      }
+      gSaveApp(true);
+    } catch (e) {
+      P.textContent = e.name === "AbortError" ? "\u25A0" : "\u274C " + e.message;
+    } finally {
+      $("#gMake").disabled = false;
+      gAbort = null;
+    }
+  });
+  $("#gStop").onclick = () => {
+    gAbort && gAbort.abort();
+  };
+  $("#gFixB").onclick = () => __async(this, null, function* () {
+    if (!gCur) return;
+    const ins = $("#gFixIn").value.trim();
+    if (!ins) return;
+    const P = $("#gProg");
+    $("#gFixB").disabled = true;
+    gAbort = new AbortController();
+    try {
+      gCur.files[gFile] = $("#gCode").value;
+      const multi = Object.keys(gCur.files).length > 1;
+      const size = Object.entries(gCur.files).filter(([n]) => n !== "db.js").reduce((a, [n, c]) => a + c.length, 0);
+      if (engineName() === "free" && !S.settings.pKey && size > 11e3) {
+        const html = gCur.files["index.html"] || "";
+        const ids = [...new Set((curHtml().match(/id=["']([\w-]+)["']/g) || []).map((x) => x.slice(4, -1)))].slice(0, 80).join(", ");
+        const cls = [...new Set((curHtml().match(/class=["']([\w\s-]+)["']/g) || []).join(" ").replace(/class=|["']/g, " ").split(/\s+/).filter(Boolean))].slice(0, 80).join(", ");
+        const { text, engine } = yield gLLM([{ role: "system", content: "You are Genius G. The app is too large to resend, so you write an ADD-ON PATCH that is appended at the end of the page and implements the requested change by adding/overriding CSS and JS (DOM manipulation, new elements, event listeners). Output exactly two parts with markers:\n=== FILE: patch.css ===\n=== FILE: patch.js ===\nNo fences, no explanations. UI language: " + (LNAME[S.lang] || "Polish") + "." }, { role: "user", content: "APP OUTLINE (start of index.html):\n" + cutMid(html, 5500) + "\n\nELEMENT IDS: " + ids + "\nCLASSES: " + cls + "\n\nCHANGE REQUEST: " + ins }], P, "multi-fix");
+        const pf = parseFiles(text);
+        const pcss = pf["patch.css"] || "";
+        let pjs = pf["patch.js"] || "";
+        if (pjs && jsErr(pjs)) {
+          toast("\u26A0\uFE0F patch.js: " + jsErr(pjs));
+          pjs = "/* patch.js skipped: syntax error */";
+        }
+        if (!pcss && !pjs) throw new Error("No patch in reply");
+        if (multi) {
+          gCur.files["style.css"] = (gCur.files["style.css"] || "") + "\n/* patch: " + ins.slice(0, 60) + " */\n" + pcss;
+          gCur.files["app.js"] = (gCur.files["app.js"] || "") + "\n/* patch: " + ins.slice(0, 60) + " */\n" + pjs;
+        } else gCur.files["index.html"] = html.replace(/<\/body>(?![\s\S]*<\/body>)/i, () => "<style>/* patch */\n" + pcss + "\n</style><script>/* patch */\n" + pjs + "\n<\/script></body>");
+        P.textContent = t("gDone") + " \xB7 " + engine + " \xB7 patch (free 16k limit)";
+        gVersion(ins);
+        $("#gFixIn").value = "";
+        gRefresh();
+        gSaveApp(true);
+        return;
+      }
+      if (multi) {
+        const cur2 = Object.entries(gCur.files).filter(([n]) => n !== "db.js").map(([n, c]) => `=== FILE: ${n} ===
+${c}`).join("\n");
+        const { text, engine } = yield gLLM([{ role: "system", content: GM_SYS(S.lang) }, { role: "user", content: "Current project files:\n" + cur2 + "\n\nApply this change: " + ins + "\nReturn ONLY the files you changed, each complete, with the same === FILE: name === markers." }], P, "multi-fix");
+        const nf = parseFiles(text);
+        if (!Object.keys(nf).length) throw new Error("No files in reply");
+        Object.assign(gCur.files, nf);
+        gCur.files["db.js"] = DBJS;
+        P.textContent = t("gDone") + " \xB7 " + engine + " \xB7 " + Object.keys(nf).join(", ");
+      } else {
+        const { html, engine } = yield gGenerate([{ role: "system", content: G_SYS(S.lang) }, { role: "user", content: "Here is the current app:\n\n" + gCur.files["index.html"] + "\n\nApply this change and return the FULL updated HTML file: " + ins }], P);
+        gCur.files["index.html"] = html;
+        P.textContent = t("gDone") + " \xB7 " + engine;
+      }
+      gVersion(ins);
+      $("#gFixIn").value = "";
+      gRefresh();
+      gSaveApp(true);
+    } catch (e) {
+      P.textContent = "\u274C " + e.message;
+    } finally {
+      $("#gFixB").disabled = false;
+      gAbort = null;
+    }
+  });
+  function gSaveApp(silent) {
+    if (!gCur) return;
+    gCur.files[gFile] = $("#gCode").value || gCur.files[gFile];
+    gCur.name = $("#gName").value.trim() || gCur.name;
+    let a = gCur.id && S.apps.find((x) => x.id === gCur.id);
+    if (!a) {
+      a = { id: uid(), ts: Date.now() };
+      S.apps.unshift(a);
+      gCur.id = a.id;
+    }
+    a.name = gCur.name;
+    a.files = gCur.files;
+    a.versions = (gCur.versions || []).slice(-6);
+    delete a.html;
+    a.ts = Date.now();
+    save();
+    if (!silent) toast(t("saved"));
+  }
+  $("#gSaveApp").onclick = () => gSaveApp(false);
+  $("#gCodeT").onclick = () => {
+    const c = $("#gCode");
+    const show = c.style.display === "none";
+    c.style.display = show ? "block" : "none";
+    if (!show && gCur) {
+      gCur.files[gFile] = c.value;
+      $("#gFrame").srcdoc = curHtml();
+    }
+  };
+  $("#gCode").onchange = () => {
+    if (gCur) {
+      gCur.files[gFile] = $("#gCode").value;
+      $("#gFrame").srcdoc = curHtml();
+    }
+  };
+  const safeName = (n) => (n || "app").replace(/[^\w\-ąćęłńóśźż]+/gi, "-").slice(0, 40);
+  $("#gExport").onclick = () => {
+    if (gCur) downloadText(safeName(gCur.name) + ".html", curHtml(), "text/html");
+  };
+  const CRCT = (() => {
+    const t2 = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = c & 1 ? 3988292384 ^ c >>> 1 : c >>> 1;
+      t2[n] = c >>> 0;
+    }
+    return t2;
+  })();
+  function crc32(b) {
+    let c = 4294967295;
+    for (let i = 0; i < b.length; i++) c = CRCT[(c ^ b[i]) & 255] ^ c >>> 8;
+    return (c ^ 4294967295) >>> 0;
+  }
+  function makeZip(files) {
+    const enc = new TextEncoder();
+    const parts = [], cent = [];
+    let off = 0;
+    for (const [name, content] of Object.entries(files)) {
+      const nb = enc.encode(name), db = enc.encode(content), crc = crc32(db);
+      const lh = new DataView(new ArrayBuffer(30));
+      lh.setUint32(0, 67324752, true);
+      lh.setUint16(4, 20, true);
+      lh.setUint16(6, 2048, true);
+      lh.setUint16(8, 0, true);
+      lh.setUint32(14, crc, true);
+      lh.setUint32(18, db.length, true);
+      lh.setUint32(22, db.length, true);
+      lh.setUint16(26, nb.length, true);
+      parts.push(new Uint8Array(lh.buffer), nb, db);
+      const ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 33639248, true);
+      ch.setUint16(4, 20, true);
+      ch.setUint16(6, 20, true);
+      ch.setUint16(8, 2048, true);
+      ch.setUint32(16, crc, true);
+      ch.setUint32(20, db.length, true);
+      ch.setUint32(24, db.length, true);
+      ch.setUint16(28, nb.length, true);
+      ch.setUint32(42, off, true);
+      cent.push(new Uint8Array(ch.buffer), nb);
+      off += 30 + nb.length + db.length;
+    }
+    const csz = cent.reduce((a, b) => a + b.length, 0);
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 101010256, true);
+    end.setUint16(8, Object.keys(files).length, true);
+    end.setUint16(10, Object.keys(files).length, true);
+    end.setUint32(12, csz, true);
+    end.setUint32(16, off, true);
+    return new Blob([...parts, ...cent, new Uint8Array(end.buffer)], { type: "application/zip" });
+  }
+  function blobB64(b) {
+    return __async(this, null, function* () {
+      const buf = new Uint8Array(yield b.arrayBuffer());
+      let s = "";
+      for (let i = 0; i < buf.length; i += 32768) s += String.fromCharCode.apply(null, buf.subarray(i, i + 32768));
+      return btoa(s);
+    });
+  }
+  $("#gZip").onclick = () => __async(this, null, function* () {
+    if (!gCur) return;
+    const files = Object.assign({}, gCur.files, { "README.txt": `${gCur.name}
+Generated by ${CFG.name} \xB7 Genius G Builder (DJ DaX)
+Open index.html in a browser. Single-file version: ${safeName(gCur.name)}-single.html`, [safeName(gCur.name) + "-single.html"]: curHtml() });
+    const z = makeZip(files);
+    const name = safeName(gCur.name) + ".zip";
+    if (N && N.saveFile) {
+      toast(N.saveFile(name, yield blobB64(z), "application/zip"));
+      return;
+    }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(z);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    toast(t("saved"));
+  });
+  $("#gShare").onclick = () => {
+    if (gCur) shareText(curHtml());
+  };
+  $("#gImport").onclick = () => $("#gFile").click();
+  $("#gFile").onchange = (e) => __async(this, null, function* () {
+    const f = e.target.files[0];
+    if (!f) return;
+    gShowApp(yield f.text(), f.name.replace(/\.html?$/i, ""));
+    gSaveApp(true);
+    e.target.value = "";
+  });
+  const B_SYS = (lang) => `You design AI chatbot personas for the ${CFG.name} app. Return ONLY a JSON object, no markdown: {"name":"short name","emoji":"one emoji","prompt":"detailed system prompt in English, 120-300 words: role, expertise, personality and tone, how to structure answers, what to ask the user, safe boundaries","greeting":"first message to the user in ${LNAME[lang] || "Polish"}"}`;
+  $("#gMakeBot").onclick = () => __async(this, null, function* () {
+    const d = $("#gBotDesc").value.trim();
+    if (!d) return;
+    const P = $("#gBotProg");
+    $("#gMakeBot").disabled = true;
+    try {
+      const r = yield runLLM([{ role: "system", content: B_SYS(S.lang) }, { role: "user", content: "Create this bot: " + d }], (x, full) => P.textContent = "\u2026 " + full.length, null, { onWait: (s2) => P.textContent = s2, rounds: 7 });
+      const s = r.text;
+      const j = JSON.parse(s.slice(s.indexOf("{"), s.lastIndexOf("}") + 1));
+      $("#gBotOut").style.display = "block";
+      $("#gBotName").value = j.name || "Bot";
+      $("#gBotEmoji").value = j.emoji || "\u{1F916}";
+      $("#gBotPrompt").value = j.prompt || d;
+      $("#gBotGreet").value = j.greeting || "";
+      P.textContent = t("gDone") + " \xB7 " + r.engine;
+    } catch (e) {
+      P.textContent = "\u274C " + e.message;
+      $("#gBotOut").style.display = "block";
+      $("#gBotName").value = $("#gBotName").value || "Bot";
+      $("#gBotEmoji").value = $("#gBotEmoji").value || "\u{1F916}";
+      $("#gBotPrompt").value = $("#gBotPrompt").value || d;
+    } finally {
+      $("#gMakeBot").disabled = false;
+    }
+  });
+  $("#gSaveBot").onclick = () => {
+    const b = { id: uid(), name: $("#gBotName").value.trim() || "Bot", emoji: $("#gBotEmoji").value.trim() || "\u{1F916}", prompt: $("#gBotPrompt").value.trim(), greeting: $("#gBotGreet").value.trim(), ts: Date.now() };
+    S.bots.unshift(b);
+    save();
+    useBot(b.id);
+  };
+  function useBot(id) {
+    newChat(id || "");
+    const b = S.bots.find((x) => x.id === id);
+    if (b && b.greeting) {
+      addMsg({ role: "assistant", text: b.greeting, lang: S.lang, engine: b.emoji + " " + b.name });
+    }
+    refreshChips();
+  }
+  function gRenderLib() {
+    const A = $("#gAppList"), B = $("#gBotList");
+    if (!A) return;
+    A.innerHTML = "";
+    B.innerHTML = "";
+    S.apps.forEach((a) => {
+      const d = document.createElement("div");
+      d.className = "li";
+      d.innerHTML = `<span class="t">\u{1F9E9} ${esc(a.name)} <span class="note">${(JSON.stringify(a.files || a.html || "").length / 1024).toFixed(1)} KB \xB7 ${a.files ? Object.keys(a.files).length : 1} plik(i)</span></span><button class="btn">${esc(t("open"))}</button><button class="btn">\u270F\uFE0F</button><button class="btn">\u2913</button><button class="btn d">\u{1F5D1}</button>`;
+      const bs = d.querySelectorAll("button");
+      const aHtml = () => a.files ? Object.keys(a.files).length > 1 ? bundle(a.files) : a.files["index.html"] : a.html;
+      bs[0].onclick = () => gShowApp(a.files || a.html, a.name, a.id, a.versions);
+      bs[1].onclick = () => {
+        const n = prompt("\u270F\uFE0F", a.name);
+        if (n) {
+          a.name = n;
+          save();
+          gRenderLib();
+        }
+      };
+      bs[2].onclick = () => downloadText(safeName(a.name) + ".html", aHtml(), "text/html");
+      bs[3].onclick = () => {
+        S.apps = S.apps.filter((x) => x !== a);
+        save();
+        gRenderLib();
+      };
+      A.appendChild(d);
+    });
+    const def = document.createElement("div");
+    def.className = "li";
+    def.innerHTML = `<span class="t">\u{1F409} ${esc(t("defBot"))}</span><button class="btn p">${esc(t("gUse"))}</button>`;
+    def.querySelector("button").onclick = () => useBot("");
+    B.appendChild(def);
+    S.bots.forEach((b) => {
+      const d = document.createElement("div");
+      d.className = "li";
+      d.innerHTML = `<span class="t">${esc(b.emoji)} ${esc(b.name)}</span><button class="btn p">${esc(t("gUse"))}</button><button class="btn">\u270F\uFE0F</button><button class="btn d">\u{1F5D1}</button>`;
+      const bs = d.querySelectorAll("button");
+      bs[0].onclick = () => useBot(b.id);
+      bs[1].onclick = () => {
+        gTab("bot");
+        $("#gBotOut").style.display = "block";
+        $("#gBotName").value = b.name;
+        $("#gBotEmoji").value = b.emoji;
+        $("#gBotPrompt").value = b.prompt;
+        $("#gBotGreet").value = b.greeting || "";
+        S.bots = S.bots.filter((x) => x !== b);
+        save();
+      };
+      bs[2].onclick = () => {
+        S.bots = S.bots.filter((x) => x !== b);
+        save();
+        gRenderLib();
+      };
+      B.appendChild(d);
+    });
+  }
+  const BRAINS = [
+    { id: 1, e: "\u{1F9ED}", pl: "Architekt", en: "Architect", role: "Architect brain: structure the problem, make a clear plan, steps, priorities, risks and trade-offs." },
+    { id: 2, e: "\u{1F4BB}", pl: "Kod", en: "Code", role: "Code brain: expert programmer (JS/TS, HTML/CSS, Android/Java/Kotlin, Python). Give correct, runnable code and precise technical advice." },
+    { id: 3, e: "\u{1F3B5}", pl: "Muzyka/DJ", en: "Music/DJ", role: "Music & DJ brain: BPM, musical keys and Camelot, harmonic mixing, set building (hip-hop, Berlin techno, trance ~120\u2013130 BPM), sound design, Roland MC-707 workflows." },
+    { id: 4, e: "\u{1F3A8}", pl: "Wizualizacje", en: "Visuals", role: "Visuals brain: visual design, colors, UI/UX, shaders (GLSL), canvas animation, VJ visuals and branding." },
+    { id: 5, e: "\u{1F50E}", pl: "Research", en: "Research", role: "Research brain: facts from the provided web search results, with citations [n]; flag uncertainty; never invent sources." },
+    { id: 6, e: "\u270D\uFE0F", pl: "Pisarz/J\u0119zyk", en: "Writer/Language", role: "Writer & language brain: clear, natural, multilingual writing, translation, tone, copywriting and grammar." },
+    { id: 7, e: "\u{1F3BC}", pl: "Orkiestrator", en: "Orchestrator", role: "Orchestrator brain: merge the specialists' input into ONE best, complete, well-structured final answer; resolve conflicts; keep only what helps the user." }
+  ];
+  const bName = (b) => S.lang === "pl" ? b.pl : b.en;
+  function brainCfg(id) {
+    return S.brainsCfg[id] || { engine: "default", model: "" };
+  }
+  function relevantBrains(text) {
+    const s = text.toLowerCase();
+    const r = [1];
+    if (/kod|code|program|javascript|\bjs\b|html|css|python|java|kotlin|android|app|aplikac|bug|błąd|api|funkc|function|script|скрипт|код|programm/.test(s)) r.push(2);
+    if (/bpm|dj|muzyk|music|techno|trance|hip.?hop|rap|beat|bit|set|mix|track|utwór|mc-?707|tonacj|key|bas|музык|диджей|musik/.test(s)) r.push(3);
+    if (/wizual|visual|design|kolor|color|shader|glsl|canvas|grafik|logo|ui|ux|animac|анимац|дизайн/.test(s)) r.push(4);
+    r.push(5, 6);
+    return r;
+  }
+  function renderBrains() {
+    const L = $("#brList");
+    if (!L) return;
+    L.innerHTML = "";
+    const engs = ["default", "free", "xai", "claude", "gemini", "openai", "custom"];
+    BRAINS.forEach((b) => {
+      const c = brainCfg(b.id);
+      const d = document.createElement("div");
+      d.className = "brrow" + (S.brainMode === "b" + b.id ? " on" : "");
+      d.innerHTML = `<span>${b.e} <b>${b.id}. ${esc(bName(b))}</b><br><span class="note">${esc(b.role.split(":")[1] || "")}</span></span><button class="btn p">${esc(t("brUse"))}</button><div class="cfg"><select>${engs.map((e) => `<option value="${e}"${c.engine === e ? " selected" : ""}>${e === "default" ? "Auto" : e}</option>`).join("")}</select><input placeholder="model (opcjonalnie)" value="${esc(c.model || "")}"></div>`;
+      d.querySelector("button").onclick = () => {
+        S.brainMode = "b" + b.id;
+        save();
+        closePanel();
+        refreshChips();
+        toast(b.e + " " + bName(b));
+      };
+      const sel = d.querySelector("select"), inp2 = d.querySelector("input");
+      const upd = () => {
+        S.brainsCfg[b.id] = { engine: sel.value, model: inp2.value.trim() };
+        save();
+      };
+      sel.onchange = upd;
+      inp2.onchange = upd;
+      L.appendChild(d);
+    });
+    $("#brSeq").checked = !!S.brainSeq;
+  }
+  $("#brAll").onclick = () => {
+    S.brainMode = "all";
+    save();
+    closePanel();
+    refreshChips();
+    toast("\u{1F9E0} " + t("brAll"));
+  };
+  $("#brOff").onclick = () => {
+    S.brainMode = "";
+    save();
+    closePanel();
+    refreshChips();
+  };
+  $("#brSeq").onchange = (e) => {
+    S.brainSeq = e.target.checked;
+    save();
+  };
+  $("#cBrain").onclick = () => openPanel("pBrains");
+  function brainChip() {
+    const b = S.brainMode === "all" ? { e: "\u{1F9E0}", n: t("brAll") } : S.brainMode ? ((x) => ({ e: x.e, n: bName(x) }))(BRAINS[+S.brainMode.slice(1) - 1]) : null;
+    $("#cBrain").textContent = b ? b.e + " " + b.n : "\u{1F9E0} 7";
+    $("#cBrain").classList.toggle("on", !!b);
+  }
+  function brainSystem(b) {
+    return `
+
+ACTIVE BRAIN: you are brain #${b.id} "${b.en}" of the 7-brain system. ${b.role}`;
+  }
+  function runBrains(baseSys, hist, cu, text, signal, onProg) {
+    return __async(this, null, function* () {
+      const ids = relevantBrains(text);
+      const sel = BRAINS.filter((b) => ids.includes(b.id));
+      const orch = BRAINS[6];
+      const allFree = [...sel, orch].every((b) => {
+        const c2 = brainCfg(b.id);
+        const e = c2.engine === "default" ? engineName() : c2.engine;
+        return e === "free";
+      });
+      if (allFree && !S.brainSeq) {
+        const fmt = sel.map((b) => `## ${b.e} ${bName(b)}
+(${b.role.split(":")[0]} \u2014 max 70 words, concrete)`).join("\n") + `
+## ${orch.e} ${bName(orch)}
+(the complete final answer)`;
+        const sys = baseSys + `
+
+7-BRAIN MODE: Think as these specialist brains, each giving a short, concrete contribution from its own expertise, then the Orchestrator merges them into the best complete final answer for the user. Brains:
+${sel.concat(orch).map((b) => `- ${b.e} ${b.en}: ${b.role}`).join("\n")}
+OUTPUT FORMAT (exact headers, in the user's language):
+${fmt}`;
+        const r2 = yield runLLM([{ role: "system", content: sys }, ...hist, cu], (d, full) => onProg(full), signal);
+        const parts = [];
+        const re = /^##\s*(\S+)\s*([^\n]*)\n([\s\S]*?)(?=^##\s|$(?![\s\S]))/gm;
+        let m;
+        while (m = re.exec(r2.text)) {
+          const b = BRAINS.find((x) => x.e === m[1] || m[2].toLowerCase().includes(x.pl.toLowerCase()) || m[2].toLowerCase().includes(x.en.toLowerCase()));
+          parts.push({ id: b ? b.id : 0, e: m[1], name: (m[2] || "").trim(), text: m[3].trim() });
+        }
+        const fin = parts.find((p) => p.id === 7);
+        if (!fin) return { text: r2.text, engine: r2.engine + " \xB7 7\u{1F9E0}", brains: [] };
+        return { text: fin.text, engine: r2.engine + " \xB7 7\u{1F9E0} (1 call)", brains: parts.filter((p) => p.id !== 7).map((p) => ({ id: p.id, e: p.e, name: p.name, text: p.text, engine: r2.engine })) };
+      }
+      const res = [];
+      const one = (b) => __async(this, null, function* () {
+        const c2 = brainCfg(b.id);
+        onProg(t("brThink") + " " + b.e + " " + bName(b), true);
+        try {
+          const r2 = yield runLLM([{ role: "system", content: baseSys + brainSystem(b) + "\nAnswer in max 120 words, concrete, in the user's language." }, ...hist, cu], null, signal, { engine: c2.engine, model: c2.model });
+          res.push({ id: b.id, e: b.e, name: bName(b), text: r2.text, engine: r2.engine });
+        } catch (e) {
+          if (e.name === "AbortError") throw e;
+          res.push({ id: b.id, e: b.e, name: bName(b), text: "\u26A0\uFE0F " + e.message.slice(0, 120), engine: "-" });
+        }
+      });
+      const isFree = (b) => {
+        const c2 = brainCfg(b.id);
+        return (c2.engine === "default" ? engineName() : c2.engine) === "free";
+      };
+      yield Promise.all([Promise.all(sel.filter((b) => !isFree(b)).map(one)), (() => __async(this, null, function* () {
+        for (const b of sel.filter(isFree)) yield one(b);
+      }))()]);
+      res.sort((a, b) => a.id - b.id);
+      const c = brainCfg(7);
+      const merged = res.map((r2) => `### ${r2.e} ${r2.name}
+${r2.text}`).join("\n\n");
+      const r = yield runLLM([{ role: "system", content: baseSys + brainSystem(orch) }, ...hist, { role: "user", content: (cu.content || "") + `
+
+---
+SPECIALIST BRAINS' INPUT (merge into one best final answer; do not mention the brains unless useful):
+${merged}`, images: cu.images }], (d, full) => onProg(full), signal, { engine: c.engine, model: c.model });
+      return { text: r.text, engine: r.engine + " \xB7 7\u{1F9E0} (" + (res.length + 1) + " calls)", brains: res };
+    });
+  }
+  const AG_CATS = [
+    ["\u{1F3A7}", "DJ i Muzyka", "DJing & music", "DJ sets, mixing, BPM, harmonic keys, crowd reading, MC-707", ["web", "calc", "memory"]],
+    ["\u{1F39A}\uFE0F", "Produkcja audio", "Audio production", "sound design, synthesis, mixing, mastering, arrangement, DAW workflows", ["web", "calc"]],
+    ["\u{1F4BB}", "Programowanie", "Programming", "software engineering, algorithms, debugging, clean code (JS, Python, Java, Kotlin)", ["code", "web", "calc"]],
+    ["\u{1F4F1}", "Aplikacje i Web", "Web & app development", "web apps, Android, PWA, UX flows, APIs, deployment", ["code", "builder", "web"]],
+    ["\u{1F3A8}", "Design i UI", "Design & UI", "visual design, UI/UX, typography, color, design systems", ["builder", "web"]],
+    ["\u{1F308}", "Wizualizacje i VJ", "Visuals & VJ", "shaders, canvas animation, generative art, VJ shows, stage visuals", ["code", "builder"]],
+    ["\u{1F4E3}", "Marketing", "Marketing", "positioning, campaigns, ads, funnels, branding, ethical promotion", ["web", "calc", "memory"]],
+    ["\u{1F4F2}", "Social media", "Social media", "TikTok, Instagram, Facebook, YouTube content, hooks, scheduling (no spam)", ["web", "memory"]],
+    ["\u{1F52C}", "Research i Nauka", "Research & science", "research, evidence, scientific method, summarizing sources with citations", ["web", "calc"]],
+    ["\u{1F30D}", "J\u0119zyki", "Languages", "translation, language learning, grammar, pronunciation, idioms", ["web", "memory"]],
+    ["\u{1F4BC}", "Biznes", "Business", "strategy, startups, sales, operations, pricing, customer experience", ["web", "calc"]],
+    ["\u{1F4B0}", "Finanse osobiste", "Personal finance", "budgeting, saving, basic investing education (no individual financial advice)", ["calc", "web"]],
+    ["\u{1F393}", "Edukacja", "Education", "teaching, study plans, explanations, exams, learning techniques", ["web", "calc", "memory"]],
+    ["\u{1F4AA}", "Fitness i Zdrowy styl", "Fitness & healthy lifestyle", "training plans, mobility, nutrition basics (not medical advice)", ["calc", "web"]],
+    ["\u{1F373}", "Kuchnia", "Cooking", "recipes, meal planning, techniques, budget cooking", ["web", "calc"]],
+    ["\u2708\uFE0F", "Podr\xF3\u017Ce", "Travel", "trip planning, itineraries, budgets, local culture, safety tips", ["web", "calc"]],
+    ["\u270D\uFE0F", "Pisanie", "Writing", "storytelling, copywriting, editing, lyrics, scripts", ["memory", "web"]],
+    ["\u2696\uFE0F", "Prawo (informacyjnie)", "Law (informational)", "general legal information and documents explained (not legal advice; suggest a lawyer)", ["web"]],
+    ["\u23F1\uFE0F", "Produktywno\u015B\u0107", "Productivity", "planning, habits, time management, focus, automation of routines", ["memory", "calc"]],
+    ["\u{1F3AE}", "Gry i Rozrywka", "Games & entertainment", "game design, quizzes, puzzles, fun facts, party ideas", ["builder", "code", "web"]],
+    ["\u{1F331}", "Rozw\xF3j osobisty", "Personal growth", "motivation, confidence, communication, goal setting (not therapy)", ["memory"]]
+  ];
+  const AG_ROLES = [
+    ["Ekspert", "Expert", "gives deep, accurate expert answers"],
+    ["Mentor", "Mentor", "guides patiently with practical next steps"],
+    ["Planista", "Planner", "builds clear step-by-step plans with timelines"],
+    ["Analityk", "Analyst", "analyzes data and options, compares pros and cons"],
+    ["Recenzent", "Reviewer", "reviews work critically and suggests concrete improvements"],
+    ["Badacz", "Researcher", "researches facts and cites sources"],
+    ["Doradca", "Advisor", "gives balanced recommendations tailored to the user"],
+    ["Coach", "Coach", "asks powerful questions and keeps the user accountable"],
+    ["Nauczyciel", "Teacher", "teaches from basics to advanced with examples and exercises"],
+    ["T\u0142umacz", "Translator", "explains and translates domain content across languages"],
+    ["Copywriter", "Copywriter", "writes persuasive, clear, honest texts"],
+    ["Strateg", "Strategist", "designs long-term strategy and priorities"],
+    ["Diagnosta", "Troubleshooter", "finds root causes of problems and fixes them"],
+    ["Optymalizator", "Optimizer", "makes things faster, cheaper and better"],
+    ["Pomys\u0142odawca", "Idea Generator", "brainstorms many original ideas and picks the best"],
+    ["Kurator", "Curator", "selects and organizes the best resources"],
+    ["Redaktor", "Editor", "edits for clarity, structure and style"],
+    ["Projektant", "Designer", "designs solutions, structures and systems"],
+    ["Audytor jako\u015Bci", "QA Auditor", "checks quality with checklists and standards"],
+    ["Negocjator", "Negotiator", "prepares negotiation arguments and scripts"],
+    ["Storyteller", "Storyteller", "explains through engaging stories and examples"],
+    ["Kalkulator", "Calculator", "does precise calculations and estimates with formulas"],
+    ["Organizator", "Organizer", "organizes tasks, resources and schedules"],
+    ["Motywator", "Motivator", "energizes and encourages with realistic steps"],
+    ["Egzaminator", "Examiner", "creates quizzes and tests understanding"],
+    ["Upraszczacz", "Simplifier", "explains complex things very simply (ELI5)"],
+    ["Historyk", "Historian", "gives historical context and evolution"],
+    ["Trendwatcher", "Trend Watcher", "spots current trends and what is next"],
+    ["Checklista", "Checklist Maker", "turns anything into practical checklists"],
+    ["Automatyzator", "Automator", "finds ways to automate repetitive work"],
+    ["Konsultant startowy", "Starter Consultant", "helps complete beginners start from zero"],
+    ["Rzecznik klienta", "Customer Advocate", "thinks from the end user's perspective"],
+    ["Moderator debaty", "Debate Moderator", "presents multiple viewpoints fairly"],
+    ["Sceptyk", "Devil's Advocate", "challenges assumptions and finds weak spots"],
+    ["Prezenter", "Presenter", "prepares talks, slides outlines and pitches"],
+    ["Archiwista", "Note Keeper", "summarizes and structures notes and knowledge"],
+    ["Tester", "Tester", "designs experiments and test cases to validate ideas"]
+  ];
+  const AGENTS = (() => {
+    const a = [];
+    let n = 0;
+    AG_CATS.forEach((c, ci) => AG_ROLES.forEach((r, ri) => {
+      n++;
+      a.push({
+        id: "a" + n,
+        n,
+        emoji: c[0],
+        cat: c[1],
+        catEn: c[2],
+        name: `${c[1]} \xB7 ${r[0]}`,
+        nameEn: `${c[2]} ${r[1]}`,
+        tools: c[4].slice(),
+        prompt: `You are agent #${n} "${c[2]} ${r[1]}" from the 777-agent library of ${CFG.name}. Domain: ${c[3]}. Role: you ${r[2]}. Be concrete, practical and genuinely expert in this domain; ask a clarifying question only when essential. Default tools available: ${c[4].join(", ")}. Follow the app's language and safety rules (no hacking, malware, spam or self-replication; for medical, legal or financial topics give general information and recommend a professional).`
+      });
+    }));
+    return a;
+  })();
+  let agShown = 60;
+  function agFilter() {
+    const q = ($("#agSearch").value || "").toLowerCase().trim();
+    const cat = $("#agCat").value;
+    return AGENTS.filter((a) => (!cat || a.cat === cat) && (!q || (a.name + " " + a.nameEn + " " + a.prompt).toLowerCase().includes(q)));
+  }
+  function agRender() {
+    const sel = $("#agCat");
+    if (!sel.options.length) sel.innerHTML = '<option value="">Wszystkie kategorie</option>' + AG_CATS.map((c) => `<option value="${esc(c[1])}">${c[0]} ${esc(c[1])}</option>`).join("");
+    const list = agFilter();
+    $("#agCount").textContent = `${AGENTS.length} agent\xF3w \xB7 ${AG_CATS.length} kategorii \xD7 ${AG_ROLES.length} r\xF3l \xB7 pasuje: ${list.length}`;
+    const L = $("#agList");
+    L.innerHTML = "";
+    list.slice(0, agShown).forEach((a) => {
+      const d = document.createElement("div");
+      d.className = "li";
+      d.innerHTML = `<span class="t">${a.emoji} <b>#${a.n}</b> ${esc(a.name)}<br><span class="agc">${esc(a.nameEn)} \xB7 \u{1F6E0} ${a.tools.join(", ")}</span></span><button class="btn p">\u{1F4AC}</button><button class="btn">\u{1F916}</button>`;
+      const bs = d.querySelectorAll("button");
+      bs[0].onclick = () => useAgent(a.id);
+      bs[1].onclick = () => {
+        openPanel("pAuto");
+        auPrefill(a.id);
+      };
+      L.appendChild(d);
+    });
+    $("#agMore").style.display = list.length > agShown ? "inline-block" : "none";
+    $("#agMore").textContent = `+ ${Math.min(60, list.length - agShown)} \u2026`;
+  }
+  $("#agSearch").oninput = () => {
+    agShown = 60;
+    agRender();
+  };
+  $("#agCat").onchange = () => {
+    agShown = 60;
+    agRender();
+  };
+  $("#agMore").onclick = () => {
+    agShown += 60;
+    agRender();
+  };
+  $("#cAgents").onclick = () => openPanel("pAgents");
+  function useAgent(id) {
+    const a = AGENTS.find((x) => x.id === id);
+    if (!a) return;
+    newChat("");
+    const c = cur();
+    c.agentId = id;
+    c.title = a.emoji + " " + a.name;
+    save();
+    addMsg({ role: "assistant", text: `${a.emoji} **${a.name}** (#${a.n}) \u2014 ${S.lang === "pl" ? "gotowy. W czym pom\xF3c?" : "ready. How can I help?"}`, lang: S.lang, engine: "777" });
+    refreshChips();
+  }
+  const AU = [];
+  for (let i = 0; i < 7; i++) AU.push({ i, goal: "", agentId: "", limit: 10, status: "idle", steps: [], abort: null, paused: false, result: "" });
+  let auQueue = Promise.resolve();
+  function auLLM(messages, signal, slot) {
+    const free = engineName() === "free";
+    const run = () => runLLM(messages, null, signal, { onWait: (s) => auLog(slot, "\u23F3 " + s, true), rounds: 7 });
+    if (!free) return run();
+    const p = auQueue.then(run, run);
+    auQueue = p.catch(() => {
+    });
+    return p;
+  }
+  function runSandbox(code, ms) {
+    return new Promise((res) => {
+      const f = document.createElement("iframe");
+      f.setAttribute("sandbox", "allow-scripts");
+      f.style.display = "none";
+      const nonce = uid();
+      const done = (v) => {
+        window.removeEventListener("message", on);
+        f.remove();
+        res(v);
+      };
+      const on = (e) => {
+        if (e.source === f.contentWindow && e.data && e.data.nonce === nonce) done(e.data.out);
+      };
+      window.addEventListener("message", on);
+      f.srcdoc = `<script>const L=[];const fmt=x=>{try{return typeof x==='string'?x:JSON.stringify(x)}catch(e){return String(x)}};console.log=(...a)=>L.push(a.map(fmt).join(' '));console.error=console.warn=console.log;
+  (async()=>{let r;try{r=await (async()=>{${String(code).replace(/<\/script/gi, "<\\/script")}
+})()}catch(e){L.push('Error: '+e.message)}parent.postMessage({nonce:'${nonce}',out:(L.join('\\n')+(r!==undefined?'\\n=> '+fmt(r):'')).slice(0,3000)},'*')})()<\/script>`;
+      document.body.appendChild(f);
+      setTimeout(() => done("Timeout (" + (ms || 6e3) + " ms)"), ms || 6e3);
+    });
+  }
+  const AU_SYS = (slot, lang) => {
+    const ag = AGENTS.find((a) => a.id === slot.agentId);
+    return `You are an autonomous AI agent inside ${CFG.name}${ag ? " acting as: " + ag.prompt : ""}.
+GOAL: ${slot.goal}
+Work step by step towards the goal using tools. Each turn reply with ONLY one JSON object (no markdown):
+{"thought":"short reasoning about what to do next (and a self-check of previous results)","tool":"plan|web_search|calculator|run_js|build_app|remember|finish","input":"tool input"}
+TOOLS:
+- plan: input = numbered plan (use as your FIRST step).
+- web_search: input = search query (Wikipedia + DuckDuckGo results with URLs).
+- calculator: input = math expression.
+- run_js: input = JavaScript code run in an isolated sandbox (no network, no DOM of the app); use console.log/return to output. For computations, data processing, tests.
+- build_app: input = description of a small web app to generate with the Genius G builder (saved to the user's library).
+- remember: input = a fact to store in long-term memory (only if useful to the user later).
+- finish: input = the complete final answer/report for the user in ${LNAME[lang] || "the user's language"} (markdown, cite sources [n] with URLs). Use it only after a self-check that the goal is really satisfied.
+RULES: be efficient (avoid repeating the same tool call), verify facts and numbers, never invent tool results. Safety: refuse hacking, malware, spam, mass messaging, self-replication or anything harmful; you cannot send messages or post anywhere. Write thoughts in the user's language.`;
+  };
+  function firstJson(s) {
+    s = String(s || "");
+    for (let st = s.indexOf("{"); st >= 0; st = s.indexOf("{", st + 1)) {
+      let d = 0, q = false, e = false;
+      for (let i = st; i < s.length; i++) {
+        const c = s[i];
+        if (q) {
+          if (e) e = false;
+          else if (c === "\\") e = true;
+          else if (c === '"') q = false;
+          continue;
+        }
+        if (c === '"') q = true;
+        else if (c === "{") d++;
+        else if (c === "}") {
+          d--;
+          if (d === 0) {
+            try {
+              return JSON.parse(s.slice(st, i + 1));
+            } catch (err) {
+              break;
+            }
+          }
+        }
+      }
+    }
+    return null;
+  }
+  function auParse(s) {
+    const j = firstJson(s);
+    if (j && j.tool) return { thought: String(j.thought || ""), tool: String(j.tool).toLowerCase().trim(), input: typeof j.input === "string" ? j.input : JSON.stringify(j.input == null ? "" : j.input), ok: true };
+    const tm = String(s).match(/"tool"\s*:\s*"([a-z_]+)"/i), im = String(s).match(/"input"\s*:\s*"((?:[^"\\]|\\.)*)"/i), th = String(s).match(/"thought"\s*:\s*"((?:[^"\\]|\\.)*)"/i);
+    if (tm) {
+      let inp2 = "";
+      try {
+        inp2 = im ? JSON.parse('"' + im[1] + '"') : "";
+      } catch (e) {
+        inp2 = im ? im[1] : "";
+      }
+      return { thought: th ? th[1] : "", tool: tm[1].toLowerCase(), input: inp2, ok: true };
+    }
+    return { thought: "", tool: "finish", input: String(s), ok: false };
+  }
+  function auTool(slot, st) {
+    return __async(this, null, function* () {
+      const x = st.input;
+      if (st.tool === "plan") return "Plan noted.";
+      if (st.tool === "web_search") {
+        const r = yield webSearch(x, detectLang(x, S.lang));
+        return r.text ? r.text.slice(0, 3500) : "No results.";
+      }
+      if (st.tool === "calculator") {
+        try {
+          return String(calc(x));
+        } catch (e) {
+          const m = findMath(x);
+          return m ? String(m.val) : "Calculator error: unsupported expression";
+        }
+      }
+      if (st.tool === "run_js") return yield runSandbox(x, 6e3);
+      if (st.tool === "build_app") {
+        const P = { textContent: "" };
+        const ga = gAbort;
+        gAbort = slot.abort;
+        try {
+          const { html, engine } = yield gGenerate([{ role: "system", content: G_SYS(S.lang) }, { role: "user", content: "Build this app: " + x }], P);
+          const a = { id: uid(), name: "\u{1F916} " + x.slice(0, 30), files: { "index.html": html }, versions: [], ts: Date.now() };
+          S.apps.unshift(a);
+          save();
+          return `App built (${html.length} bytes, ${engine}) and saved to library as "${a.name}".`;
+        } finally {
+          gAbort = ga;
+        }
+      }
+      if (st.tool === "remember") {
+        S.facts.push({ id: uid(), text: x, ts: Date.now() });
+        save();
+        return "Saved to memory.";
+      }
+      return "Unknown tool.";
+    });
+  }
+  function auLog(slot, txt, transient) {
+    const el = document.querySelector(`#au${slot.i} .stat`);
+    if (el) el.textContent = txt;
+  }
+  function auRun(slot) {
+    return __async(this, null, function* () {
+      slot.status = "run";
+      slot.steps = [];
+      slot.result = "";
+      slot.paused = false;
+      slot.abort = new AbortController();
+      auNotify();
+      auRender();
+      const lang = detectLang(slot.goal, S.lang);
+      const max = slot.limit > 0 ? slot.limit : 1e9;
+      try {
+        for (let n = 1; n <= max; n++) {
+          while (slot.paused) {
+            yield sleep(500, slot.abort.signal);
+          }
+          const hist = slot.steps.slice(-12).map((s) => `STEP ${s.n}: tool=${s.tool} input=${s.input.slice(0, 400)}
+RESULT: ${String(s.result).slice(0, 1200)}`).join("\n\n");
+          const msgs = [{ role: "system", content: AU_SYS(slot, lang) }, { role: "user", content: (hist ? "PREVIOUS STEPS:\n" + hist + "\n\n" : "") + `Now step ${n}${slot.limit > 0 ? " of max " + slot.limit : ""}. ${n === 1 ? "Start with a plan." : ""}${slot.limit > 0 && n >= slot.limit - 1 ? " You are near the step limit: finish now with the best answer." : ""} Reply with JSON only.` }];
+          auLog(slot, "\u{1F9E0} " + n + "\u2026");
+          let r = yield auLLM(msgs, slot.abort.signal, slot);
+          let st = auParse(r.text);
+          if (!st.ok && n < max) {
+            auLog(slot, "\u21BB JSON\u2026");
+            r = yield auLLM(msgs.concat([{ role: "assistant", content: r.text.slice(0, 1500) }, { role: "user", content: 'Invalid format. Reply with exactly ONE JSON object {"thought":"...","tool":"...","input":"..."} and nothing else.' }]), slot.abort.signal, slot);
+            st = auParse(r.text);
+          }
+          if (!["plan", "web_search", "calculator", "run_js", "build_app", "remember", "finish"].includes(st.tool)) st.tool = st.ok ? "plan" : "finish";
+          st.n = n;
+          st.engine = r.engine;
+          if (st.tool === "finish" && n < 3 && slot.steps.filter((x) => x.tool !== "plan").length === 0 && st.ok) {
+            st.result = "Rejected: you must use at least one tool (research/calculate/verify) before finishing.";
+            slot.steps.push(st);
+            auRender();
+            continue;
+          }
+          if (st.tool === "finish") {
+            st.result = "\u2705";
+            slot.steps.push(st);
+            slot.result = st.input;
+            slot.status = "done";
+            break;
+          }
+          auLog(slot, "\u{1F6E0} " + st.tool + "\u2026");
+          try {
+            st.result = yield auTool(slot, st);
+          } catch (e) {
+            if (e.name === "AbortError") throw e;
+            st.result = "Tool error: " + e.message;
+          }
+          slot.steps.push(st);
+          auRender();
+        }
+        if (slot.status === "run") {
+          slot.status = "limit";
+          slot.result = slot.result || t("auLimitHit");
+        }
+      } catch (e) {
+        slot.status = e.name === "AbortError" ? "stopped" : "error";
+        if (e.name !== "AbortError") slot.result = "\u26A0\uFE0F " + e.message;
+      }
+      slot.abort = null;
+      slot.paused = false;
+      auNotify();
+      auRender();
+      if (slot.result && slot.status === "done") {
+        const c = { id: uid(), title: "\u{1F916} " + slot.goal.slice(0, 40), msgs: [], ts: Date.now(), projectId: "", botId: "", agentId: slot.agentId };
+        c.msgs.push({ id: uid(), role: "user", text: "\u{1F3AF} " + slot.goal, ts: Date.now() }, { id: uid(), role: "assistant", text: slot.result, engine: "\u{1F916} Auto \xB7 " + slot.steps.length + " steps", ts: Date.now() });
+        S.chats.unshift(c);
+        save();
+      }
+    });
+  }
+  function auNotify() {
+    const n = AU.filter((s) => s.status === "run").length;
+    try {
+      if (N && N.agentsRunning) N.agentsRunning(n);
+    } catch (e) {
+    }
+  }
+  function auPrefill(agentId) {
+    const s = AU.find((x) => x.status !== "run") || AU[0];
+    s.agentId = agentId;
+    auRender();
+    const g = document.querySelector(`#au${s.i} textarea`);
+    if (g) g.focus();
+  }
+  function auRender() {
+    const W = $("#auSlots");
+    if (!W) return;
+    AU.forEach((s) => {
+      let d = document.getElementById("au" + s.i);
+      if (!d) {
+        d = document.createElement("div");
+        d.id = "au" + s.i;
+        d.className = "slot";
+        W.appendChild(d);
+        d.innerHTML = `<div class="row"><b style="flex:none">#${s.i + 1}</b><select class="ag"></select><select class="lim" style="flex:0 0 72px"><option value="10">10</option><option value="25">25</option><option value="50">50</option><option value="0">\u221E</option></select></div>
+      <textarea rows="2" placeholder="${esc(t("auGoal"))}"></textarea>
+      <div class="row"><button class="btn p go">${esc(t("auStart"))}</button><button class="btn pz">${esc(t("auPause"))}</button><button class="btn d stop">${esc(t("auStop"))}</button></div>
+      <div class="note stat"></div><div class="log"></div>`;
+        const ag = d.querySelector(".ag");
+        ag.innerHTML = '<option value="">\u{1F409} D</option>' + AGENTS.map((a) => `<option value="${a.id}">${a.emoji} #${a.n} ${esc(a.name)}</option>`).join("");
+        ag.onchange = () => s.agentId = ag.value;
+        d.querySelector(".lim").onchange = (e) => s.limit = +e.target.value;
+        d.querySelector("textarea").oninput = (e) => s.goal = e.target.value;
+        d.querySelector(".go").onclick = () => {
+          if (s.status === "run") return;
+          s.goal = d.querySelector("textarea").value.trim();
+          if (!s.goal) {
+            d.querySelector("textarea").focus();
+            return;
+          }
+          auRun(s);
+        };
+        d.querySelector(".pz").onclick = () => {
+          if (s.status !== "run") return;
+          s.paused = !s.paused;
+          auRender();
+        };
+        d.querySelector(".stop").onclick = () => {
+          if (s.abort) s.abort.abort();
+          s.paused = false;
+        };
+      }
+      d.querySelector(".ag").value = s.agentId;
+      d.querySelector(".lim").value = String(s.limit);
+      if (document.activeElement !== d.querySelector("textarea")) d.querySelector("textarea").value = s.goal;
+      d.className = "slot" + (s.status === "run" ? s.paused ? " pause" : " run" : "");
+      d.querySelector(".pz").textContent = s.paused ? t("auResume") : t("auPause");
+      const lab = { idle: "", run: s.paused ? "\u23F8" : "\u2699\uFE0F \u2026", done: t("auDone"), stopped: t("auStopped"), limit: t("auLimitHit"), error: "\u26A0\uFE0F" }[s.status];
+      if (s.status !== "run") d.querySelector(".stat").textContent = lab + (s.steps.length ? " \xB7 " + s.steps.length + " steps" : "");
+      d.querySelector(".log").innerHTML = s.steps.map((x) => `<div class="st"><b>${x.n}. ${esc(x.tool)}</b> ${esc(x.thought.slice(0, 220))}<br><span class="agc">\u21B3 ${esc(x.input.slice(0, 160))}</span>${x.tool !== "finish" ? `<br><span class="agc">= ${esc(String(x.result).slice(0, 200))}</span>` : ""}</div>`).join("") + (s.result ? `<div class="st">${md(s.result)}</div>` : "");
+      d.querySelector(".log").style.display = s.steps.length || s.result ? "block" : "none";
+    });
+  }
+  window.addEventListener("beforeunload", (e) => {
+    if (AU.some((s) => s.status === "run")) {
+      e.preventDefault();
+      e.returnValue = "";
+    }
+  });
+  window.DBOT = { AGENTS, AU, auRun, auRender, runBrains, BRAINS, bundle, parseFiles, makeZip, send, webSearch, runLLM, detectLang, calc, md, state: () => S, save, openPanel, closePanel, gTab, useBot, newChat, openArtifact, version: VERSION, flavor: FL };
+  $("#appName").textContent = CFG.name;
+  cur();
+  setLang(S.lang);
+  badge();
+  renderAll();
+  setTimeout(window.dbotShared, 300);
+  if (window.speechSynthesis) speechSynthesis.getVoices();
+  if (FL === "g") {
+    openPanel("pGen");
+    openP.classList.add("fs");
+  }
+  window.addEventListener("load", () => {
+    if (window.katex) renderAll();
+  });
+})();
+
+</script>
+</body>
+</html>
