@@ -284,7 +284,7 @@ details.brain{border:1px solid var(--line);border-radius:10px;margin:4px 0;backg
 
 <div class="panel" id="pAgents"><div class="ph"><h2>👥 777 Agentów</h2><button class="fsb">⛶</button><button class="xb">✕</button></div><div class="pb">
   <div class="row"><input id="agSearch" placeholder="🔎 DJ, kod, marketing, mentor…"><select id="agCat"></select></div>
-  <p class="note" id="agCount"></p><div id="agList"></div><button class="btn" id="agMore">…</button>
+  <p class="note" id="agCount"></p><div id="agList"></div><button class="btn" id="agMore">…</button> <button class="btn" id="agAll">📂 777</button>
 </div></div>
 <div class="panel" id="pAuto"><div class="ph"><h2>🤖 7 Agentów Autonomicznych</h2><button class="fsb">⛶</button><button class="xb">✕</button></div><div class="pb">
   <p class="note" data-i="auNote"></p>
@@ -420,7 +420,7 @@ var __async = (__this, __arguments, generator) => {
 })();
 (function() {
   "use strict";
-  const VERSION = "1.0.1";
+  const VERSION = "1.0.2";
   const N = window.DNative || null;
   const $ = (s) => document.querySelector(s), $$ = (s) => Array.from(document.querySelectorAll(s));
   const LOC = { pl: "pl-PL", en: "en-US", ru: "ru-RU", uk: "uk-UA", de: "de-DE", es: "es-ES" };
@@ -863,6 +863,12 @@ var __async = (__this, __arguments, generator) => {
       auLimitHit: "\u23F9 Step limit"
     }
   };
+  Object.assign(T2.pl, { offline: "Brak po\u0142\u0105czenia z internetem. Sprawd\u017A sie\u0107 i spr\xF3buj ponownie.", imgBusy: "Serwer obraz\xF3w zaj\u0119ty \u2014 pr\xF3buj\u0119 innego silnika\u2026", imgFail2: "Nie uda\u0142o si\u0119 wygenerowa\u0107 obrazu (wszystkie darmowe serwery zaj\u0119te). Spr\xF3buj za minut\u0119.", noAgent: "Brak wynik\xF3w \u2014 spr\xF3buj innego s\u0142owa (np. DJ, kod, marketing, mentor)." });
+  Object.assign(T2.en, { offline: "No internet connection. Check your network and try again.", imgBusy: "Image server busy \u2014 trying another engine\u2026", imgFail2: "Image generation failed (all free servers busy). Try again in a minute.", noAgent: "No results \u2014 try another word (e.g. DJ, code, marketing, mentor)." });
+  T2.ru = Object.assign(T2.ru || {}, { offline: "\u041D\u0435\u0442 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u044F \u043A \u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u0443. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0441\u0435\u0442\u044C \u0438 \u043F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0435." });
+  T2.uk = Object.assign(T2.uk || {}, { offline: "\u041D\u0435\u043C\u0430\u0454 \u043F\u0456\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u043D\u044F \u0434\u043E \u0456\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u0443. \u041F\u0435\u0440\u0435\u0432\u0456\u0440\u0442\u0435 \u043C\u0435\u0440\u0435\u0436\u0443 \u0439 \u043F\u043E\u0432\u0442\u043E\u0440\u0456\u0442\u044C." });
+  T2.de = Object.assign(T2.de || {}, { offline: "Keine Internetverbindung. Netzwerk pr\xFCfen und erneut versuchen." });
+  T2.es = Object.assign(T2.es || {}, { offline: "Sin conexi\xF3n a internet. Revisa la red e int\xE9ntalo de nuevo." });
   const FL = window.DBOT_FLAVOR === "g" ? "g" : "d";
   const CFG = { d: { name: "D BOT", sub: "Super Smart AI", key: "dbot.state.v1" }, g: { name: "G BOT", sub: "Super Smart Tool DJ Builder", key: "gbot.state.v1" } }[FL];
   document.body.classList.add(FL);
@@ -1013,11 +1019,27 @@ var __async = (__this, __arguments, generator) => {
     return best;
   }
   function calc(expr) {
-    let e = String(expr).replace(/,/g, ".").replace(/×/g, "*").replace(/÷/g, "/").replace(/\^/g, "**").replace(/√\s*\(?([\d.]+)\)?/g, "Math.sqrt($1)").replace(/(\d+(?:\.\d+)?)\s*%/g, "($1/100)").replace(/=\s*$/, "");
-    if (!/^[\d\s+\-*/().]*(Math\.sqrt\([\d.]+\)[\d\s+\-*/().]*)*$/.test(e) || !/\d/.test(e)) throw new Error("bad");
+    let e = String(expr).toLowerCase();
+    e = /\b(pow|min|max)\s*\(/.test(e) ? e : e.replace(/,/g, ".");
+    e = e.replace(/×/g, "*").replace(/÷/g, "/").replace(/\^/g, "**").replace(/π/g, "pi").replace(/√\s*\(?([\d.]+)\)?/g, "sqrt($1)").replace(/=\s*$/, "");
+    e = e.replace(/(\d+(?:\.\d+)?)\s*%\s*(?:z|of|от|von|de)\s*(\d+(?:\.\d+)?)/g, "(($1/100)*$2)").replace(/(\d+(?:\.\d+)?)\s*%/g, "($1/100)");
+    e = e.replace(/\b(sqrt|sin|cos|tan|asin|acos|atan|log10|log2|ln|log|exp|abs|round|floor|ceil|pow|min|max|pi|e)\b/g, (m) => m === "ln" ? "Math.log" : m === "log" ? "Math.log10" : m === "pi" ? "Math.PI" : m === "e" ? "Math.E" : "Math." + m);
+    if (/[^\d\s+\-*\/().,a-z_]/i.test(e.replace(/Math\.[A-Za-z0-9]+/g, ""))) throw new Error("bad");
+    if (/[a-z_]/i.test(e.replace(/Math\.(sqrt|sin|cos|tan|asin|acos|atan|log10|log2|log|exp|abs|round|floor|ceil|pow|min|max|PI|E)\b/g, ""))) throw new Error("bad");
+    if (!/\d|Math\.(PI|E)/.test(e)) throw new Error("bad");
     const v = Function('"use strict";return (' + e + ")")();
     if (typeof v !== "number" || !isFinite(v)) throw new Error("nan");
     return Math.round(v * 1e10) / 1e10;
+  }
+  function calcCmd(text) {
+    const m = String(text).match(/^(?:oblicz|policz|calc|calculate|посчитай|порахуй|berechne|calcula)\b\s*:?\s*(.*)$/i);
+    if (m && m[1]) {
+      try {
+        return { expr: m[1].trim(), val: calc(m[1]) };
+      } catch (e) {
+      }
+    }
+    return findMath(text);
   }
   function findMath(text) {
     const m = String(text).match(/(?:√\s*)?\(?-?\d[\d.,]*\)?(?:\s*(?:[-+*/×÷^%]|\*\*)\s*(?:√\s*)?\(?-?\d[\d.,]*\)?%?)+/);
@@ -1098,6 +1120,66 @@ ${txt}
       return out;
     });
   }
+  function lenientJson(txt, fields) {
+    let s = String(txt || "");
+    const a = s.indexOf("{"), b = s.lastIndexOf("}");
+    if (a >= 0 && b > a) s = s.slice(a, b + 1);
+    try {
+      return JSON.parse(s);
+    } catch (e) {
+    }
+    let o = "", q = false, esc2 = false;
+    for (const ch of s) {
+      if (q) {
+        if (esc2) {
+          esc2 = false;
+          o += ch;
+        } else if (ch === "\\") {
+          esc2 = true;
+          o += ch;
+        } else if (ch === '"') {
+          q = false;
+          o += ch;
+        } else if (ch === "\n") {
+          o += "\\n";
+        } else if (ch === "\r") {
+        } else if (ch === "	") {
+          o += "\\t";
+        } else if (ch.charCodeAt(0) < 32) {
+          o += " ";
+        } else o += ch;
+      } else {
+        if (ch === '"') q = true;
+        o += ch;
+      }
+    }
+    o = o.replace(/,\s*([}\]])/g, "$1");
+    try {
+      return JSON.parse(o);
+    } catch (e) {
+    }
+    if (fields) {
+      const r = {};
+      fields.forEach((f) => {
+        const m = s.match(new RegExp('"' + f + '"\\s*:\\s*"([\\s\\S]*?)"\\s*(?:,\\s*"[a-z]+"\\s*:|\\}\\s*$)'));
+        if (m) r[f] = m[1].replace(/\\n/g, "\n").replace(/\\"/g, '"');
+      });
+      if (Object.keys(r).length) return r;
+    }
+    throw new Error("JSON parse failed");
+  }
+  const PREV_SHIM = '<script>(function(){function mk(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}["localStorage","sessionStorage"].forEach(function(n){var ok=false;try{ok=!!window[n]&&(window[n].setItem("__t","1"),window[n].removeItem("__t"),true)}catch(e){}if(!ok){try{Object.defineProperty(window,n,{value:mk(),configurable:true})}catch(e){}}});try{var P=window.AudioScheduledSourceNode&&AudioScheduledSourceNode.prototype;if(P&&P.stop){var os=P.stop;P.stop=function(){try{return os.apply(this,arguments)}catch(e){}}}}catch(e){}})()<\/script>';
+  function withShim(h) {
+    h = String(h || "");
+    if (!h) return h;
+    const m = h.match(/<head[^>]*>/i);
+    if (m) return h.replace(m[0], m[0] + PREV_SHIM);
+    const m2 = h.match(/<html[^>]*>/i);
+    if (m2) return h.replace(m2[0], m2[0] + PREV_SHIM);
+    const m3 = h.match(/^\s*<!doctype[^>]*>/i);
+    if (m3) return m3[0] + PREV_SHIM + h.slice(m3[0].length);
+    return PREV_SHIM + h;
+  }
   function systemPrompt(lang, ctx, chat) {
     const now = /* @__PURE__ */ new Date();
     const dt = now.toLocaleString(LOC[lang] || "pl-PL", { weekday: "long", year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" });
@@ -1136,7 +1218,7 @@ Stay in this persona, but keep following the LANGUAGE, THINKING and SAFETY rules
     return st.xaiKey ? "xai" : st.claKey ? "claude" : st.gemKey ? "gemini" : st.oaiKey ? "openai" : st.cUrl && st.cModel ? "custom" : "free";
   }
   function engineVision() {
-    return engineName() !== "free";
+    return true;
   }
   function engLabel(e, m) {
     const st = S.settings;
@@ -1382,59 +1464,201 @@ Stay in this persona, but keep following the LANGUAGE, THINKING and SAFETY rules
         const m = M || st.cModel;
         return { text: yield openaiChat(st.cUrl, st.cKey, m, messages, onDelta, signal, null, true), engine: "Custom \xB7 " + m };
       }
-      const plainMsgs = fitBudget(messages.map((m) => ({ role: m.role, content: m.content })), st.pKey ? 12e4 : 15200);
-      const chain = [
-        { n: "Pollinations \xB7 openai", f: () => openaiChat("https://text.pollinations.ai/openai", st.pKey, "openai", plainMsgs, onDelta, signal, { private: true, referrer: "dbot" }) },
-        { n: "LLM7 \xB7 gpt-oss:20b", f: () => openaiChat("https://api.llm7.io/v1/chat/completions", "", "gpt-oss:20b", plainMsgs, onDelta, signal) },
-        { n: "LLM7 \xB7 gemma4:31b", f: () => openaiChat("https://api.llm7.io/v1/chat/completions", "", "gemma4:31b", plainMsgs, onDelta, signal) }
+      const raw = messages.map((m) => ({ role: m.role, content: m.content }));
+      const hasImg = messages.some((m) => m.images && m.images.length);
+      const plainMsgs = fitBudget(raw, st.pKey ? 12e4 : 15200);
+      const bigMsgs = fitBudget(raw, 3e4);
+      const OVH = "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions";
+      const ov = (id, n, model, vis) => ({ id, n: "OVH \xB7 " + n, f: (od, sg) => openaiChat(OVH, "", model, vis ? messages.map((m) => ({ role: m.role, content: m.content, images: m.images })) : bigMsgs, od, sg, null, !!vis) });
+      let chain;
+      if (hasImg) chain = [ov("ovhv1", "Qwen2.5-VL 72B (vision)", "Qwen2.5-VL-72B-Instruct", true), ov("ovhv2", "Qwen3-VL 30B (vision)", "qwen3-vl-30b-a3b", true)];
+      else chain = [
+        { id: "poll", n: "Pollinations \xB7 openai", f: (od, sg) => openaiChat("https://text.pollinations.ai/openai", st.pKey, "openai", plainMsgs, od, sg, { private: true, referrer: "dbot" }) },
+        ov("ovh1", "Llama 3.3 70B", "Meta-Llama-3_3-70B-Instruct"),
+        ov("ovh2", "DeepSeek V4.1 Flash", "DeepSeek-V4.1-Flash-1017"),
+        ov("ovh3", "Qwen3.8 27B", "Qwen3.8-27B"),
+        ov("ovh4", "Mistral Small 3.2", "Mistral-Small-3.2-24B-Instruct-2506"),
+        ov("ovh5", "Gemma 4 26B", "gemma-4-26b-a4b"),
+        ov("ovh6", "gpt-oss 120B", "gpt-oss-120b"),
+        ov("ovh7", "Qwen3.5 397B", "Qwen3.5-397B-A17B"),
+        { id: "llm7a", n: "LLM7 \xB7 gpt-oss:20b", f: (od, sg) => openaiChat("https://api.llm7.io/v1/chat/completions", "", "gpt-oss:20b", plainMsgs, od, sg) },
+        { id: "llm7b", n: "LLM7 \xB7 gemma4:31b", f: (od, sg) => openaiChat("https://api.llm7.io/v1/chat/completions", "", "gemma4:31b", plainMsgs, od, sg) }
       ];
-      let wait = 0, last = null;
-      const rounds = opt.rounds || 4;
+      const rounds = opt.rounds || 4, why = {};
+      if (typeof navigator !== "undefined" && navigator.onLine === false) throw new Error(t("offline"));
       for (let round = 0; round < rounds; round++) {
-        for (const c of chain) {
-          try {
-            const text = yield c.f();
-            return { text, engine: c.n };
-          } catch (err) {
-            if (err.name === "AbortError") throw err;
-            last = err;
-            console.warn(c.n, err.message);
-            if (c.n.startsWith("Poll") && err.retry) wait = Math.max(wait, err.retry);
-          }
+        let res = null;
+        try {
+          res = yield freeRace(chain, onDelta, signal, why, hasImg ? 9e3 : 15e3);
+        } catch (err) {
+          if (err && err.name === "AbortError") throw err;
         }
+        if (res) return res;
         if (round === rounds - 1) break;
-        const w = Math.min(Math.max(wait || 10, 5), 60);
+        const nxt = Math.min(...chain.map((c) => Math.max(0, (COOL[c.id] || 0) - Date.now())));
+        const w = Math.min(Math.max(Math.ceil(nxt / 1e3), 3) + Math.floor(Math.random() * 3) + round * 2, 60);
         for (let s = w; s > 0; s--) {
           (opt.onWait || status)(t("rateWait").replace("{s}", s));
           yield sleep(1e3, signal);
         }
-        wait = 0;
         (opt.onWait || status)(t("thinking"));
       }
-      throw new Error(t("allFail") + (last ? " (" + last.message.slice(0, 140) + ")" : ""));
+      const grp = {};
+      Object.keys(why).forEach((k) => {
+        (grp[why[k]] = grp[why[k]] || []).push(k.split(" \xB7 ")[0]);
+      });
+      const sum = Object.keys(grp).map((r) => r + ": " + [...new Set(grp[r])].map((n) => n + (grp[r].filter((x) => x === n).length > 1 ? " \xD7" + grp[r].filter((x) => x === n).length : "")).join(", ")).join("; ");
+      throw new Error(t("allFail") + (sum ? " \u2014 " + sum : ""));
     });
+  }
+  function freeRace(chain, onDelta, signal, why, hedgeMs) {
+    const t0 = Date.now();
+    const avail = chain.filter((c) => (COOL[c.id] || 0) <= t0);
+    if (!avail.length) return Promise.resolve(null);
+    return new Promise((resolve, reject) => {
+      let winner = null, done = false, next = 0, running = 0, lastErr = null, timer = null;
+      const ctls = [];
+      const finish = (fn, v) => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        ctls.forEach((c) => {
+          try {
+            c.abort();
+          } catch (e) {
+          }
+        });
+        fn(v);
+      };
+      if (signal) {
+        if (signal.aborted) {
+          reject(new DOMException("aborted", "AbortError"));
+          return;
+        }
+        signal.addEventListener("abort", () => finish(reject, new DOMException("aborted", "AbortError")));
+      }
+      const launch = () => {
+        if (done || winner !== null) return;
+        if (next >= avail.length) {
+          if (running === 0) finish(reject, lastErr || new Error("no provider"));
+          return;
+        }
+        const c = avail[next++];
+        const ctl = new AbortController();
+        ctls.push(ctl);
+        running++;
+        const od = (d, full) => {
+          if (winner === null) {
+            winner = c.id;
+            ctls.forEach((x) => {
+              if (x !== ctl) try {
+                x.abort();
+              } catch (e) {
+              }
+            });
+          }
+          if (winner === c.id) onDelta(d, full);
+        };
+        c.f(od, ctl.signal).then((text) => {
+          running--;
+          if (done) return;
+          if (winner === null) winner = c.id;
+          if (winner === c.id) {
+            delete COOL[c.id];
+            finish(resolve, { text, engine: c.n });
+          }
+        }).catch((err) => {
+          running--;
+          if (done) return;
+          if (winner === c.id) {
+            why[c.n] = errShort(err);
+            finish(reject, err);
+            return;
+          }
+          if (err && err.name === "AbortError") return;
+          lastErr = err;
+          why[c.n] = errShort(err);
+          console.warn(c.n, err.message);
+          coolOff(c, err);
+          launch();
+        });
+        clearTimeout(timer);
+        timer = setTimeout(launch, hedgeMs);
+      };
+      launch();
+    });
+  }
+  function coolOff(c, err) {
+    const sec = err.status === 429 || err.status === 503 || err.status === 402 ? Math.max(err.retry || 0, err.status === 402 ? 3600 : err.status === 429 && c.id.startsWith("ovh") ? 60 : 20) : err.status === 0 || err.status >= 500 ? 15 : 0;
+    if (sec) COOL[c.id] = Date.now() + sec * 1e3;
+  }
+  const COOL = {};
+  function errShort(e) {
+    const m = String(e && e.message || e);
+    if (e && e.status === 429) return "limit (429)";
+    if (e && e.status === 503) return "busy (503)";
+    if (e && e.status === 402) return "quota used up";
+    if (e && e.status === 401) return "auth";
+    if (e && e.status >= 500) return "server " + e.status;
+    if (/timeout/i.test(m)) return "timeout";
+    if (/empty reply/i.test(m)) return "empty reply";
+    if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return "network/blocked";
+    return m.slice(0, 50);
   }
   const IMG_RE = /^\s*(\/img|\/obraz|\/image|narysuj|namaluj|wygeneruj (?:obraz|zdjęcie|grafikę)|stwórz (?:obraz|grafikę)|draw|paint|generate (?:an? )?image(?: of)?|image:|obraz:|нарисуй|намалюй|zeichne|male|dibuja|pinta)\b[:\s]*/i;
   function imgUrl(prompt2, seed) {
     return `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt2)}?width=1024&height=1024&nologo=true&seed=${seed}&referrer=dbot`;
   }
-  function loadImage(url, signal) {
+  let imgEngine = "Pollinations image";
+  function ovhImage(prompt2, signal) {
     return __async(this, null, function* () {
-      for (let a = 0; a < 4; a++) {
-        try {
-          const r = yield fetch(url, { signal });
-          if (r.ok && (r.headers.get("content-type") || "").startsWith("image/")) {
-            return URL.createObjectURL(yield r.blob());
+      const r = yield fetch("https://stable-diffusion-xl.endpoints.kepler.ai.cloud.ovh.net/api/text2image", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prompt: prompt2.slice(0, 400), negative_prompt: "text, watermark, blurry, low quality" }), signal });
+      if (!r.ok) throw new Error("ovh " + r.status);
+      const b = yield r.blob();
+      if (!(b.type || "").startsWith("image/")) throw new Error("ovh type");
+      return URL.createObjectURL(b);
+    });
+  }
+  function loadImage(url, signal, prompt2, onWait) {
+    return __async(this, null, function* () {
+      prompt2 = prompt2 || decodeURIComponent((String(url).match(/prompt\/([^?]+)/) || [])[1] || "");
+      imgEngine = "Pollinations image";
+      const why = [];
+      const variants = [url, url + "&model=turbo", url.replace(/seed=\d+/, "seed=" + Math.floor(Math.random() * 1e9)) + "&model=flux"];
+      for (let round = 0; round < 6; round++) {
+        for (let i = 0; i < variants.length; i++) {
+          try {
+            const r = yield fetch(variants[i], { signal });
+            if (r.ok && (r.headers.get("content-type") || "").startsWith("image/")) {
+              return URL.createObjectURL(yield r.blob());
+            }
+            const txt = yield r.text().catch(() => "");
+            why.push("Pollinations " + r.status);
+            const m = txt.match(/Retry after (\d+)/i);
+            if (m && +m[1] > 20) break;
+          } catch (e) {
+            if (e.name === "AbortError") throw e;
+            why.push("Pollinations network");
           }
-          const txt = yield r.text().catch(() => "");
-          const m = txt.match(/Retry after (\d+)/i);
-          yield sleep(((m ? +m[1] : 8) + 1) * 1e3, signal);
+        }
+        try {
+          if (onWait) onWait(t("imgBusy"));
+          const u = yield ovhImage(prompt2, signal);
+          imgEngine = "OVH \xB7 Stable Diffusion XL";
+          return u;
         } catch (e) {
           if (e.name === "AbortError") throw e;
-          yield sleep(4e3, signal);
+          why.push(String(e.message).slice(0, 30));
+        }
+        if (round < 5) {
+          const w = Math.min(10 + round * 10, 32) + Math.floor(Math.random() * 5);
+          for (let k = w; k > 0; k--) {
+            if (onWait) onWait(t("imgBusy") + " " + k + "s");
+            yield sleep(1e3, signal);
+          }
         }
       }
-      throw new Error("img");
+      throw new Error(t("imgFail2") + " (" + [...new Set(why)].join(", ") + ")");
     });
   }
   function copyText(s) {
@@ -1734,11 +1958,11 @@ Stay in this persona, but keep following the LANGUAGE, THINKING and SAFETY rules
     artLang = lang || "html";
     $("#artCode").value = code;
     openPanel("pArt");
-    $("#artFrame").srcdoc = wrapCode(code, artLang);
+    $("#artFrame").srcdoc = withShim(wrapCode(code, artLang));
   }
   $("#artRun").onclick = () => {
     artCode = $("#artCode").value;
-    $("#artFrame").srcdoc = wrapCode(artCode, artLang);
+    $("#artFrame").srcdoc = withShim(wrapCode(artCode, artLang));
   };
   $("#artCopy").onclick = () => copyText($("#artCode").value);
   $("#artDl").onclick = () => downloadText("dbot-artifact.html", wrapCode($("#artCode").value, artLang), "text/html");
@@ -1893,9 +2117,9 @@ Stay in this persona, but keep following the LANGUAGE, THINKING and SAFETY rules
           return;
         }
       }
-      if (!atts.length && (/^[\d\s+\-*/().,^%×÷√=]+$/.test(text) && /\d\s*[-+*/×÷^%]/.test(text) || /^(oblicz|policz|calc|calculate|посчитай|порахуй|berechne|calcula)\b/i.test(text) && findMath(text))) {
+      if (!atts.length && (/^[\d\s+\-*/().,^%×÷√=]+$/.test(text) && /\d\s*[-+*/×÷^%]/.test(text) || /^(oblicz|policz|calc|calculate|посчитай|порахуй|berechne|calcula)\b/i.test(text) && calcCmd(text))) {
         try {
-          const ex = findMath(text) || { expr: text, val: calc(text) };
+          const ex = calcCmd(text) || findMath(text) || { expr: text, val: calc(text) };
           addMsg({ role: "assistant", text: "\u{1F9EE} `" + ex.expr.replace(/=\s*$/, "") + "` = **" + ex.val.toLocaleString(LOC[lang] || "pl-PL", { maximumFractionDigits: 10 }) + "**", lang, engine: "calculator" });
         } catch (e) {
           addMsg({ role: "assistant", text: t("calcErr"), lang, engine: "calculator" });
@@ -1943,12 +2167,13 @@ ${a.text}
           el2.querySelector(".b").innerHTML = '<span class="typing">' + esc(t("imgGen")) + "</span>";
           status(t("imgGen"));
           try {
-            m2.blob = yield loadImage(url, abortC.signal);
+            m2.blob = yield loadImage(url, abortC.signal, prompt2, (s) => status(s));
+            m2.engine = imgEngine;
             el2 = updMsg(m2, el2);
           } catch (e) {
             if (e.name === "AbortError") throw e;
             m2.img = null;
-            m2.text = t("imgFail");
+            m2.text = "\u26A0\uFE0F " + (e.message || t("imgFail"));
             el2 = updMsg(m2, el2);
           }
           delete m2.blob;
@@ -1961,7 +2186,7 @@ ${a.text}
         const mth = findMath(text);
         if (mth) ctx += `CALCULATOR TOOL: ${mth.expr} = ${mth.val}
 `;
-        if (text && needsSearch(text)) {
+        if (text && needsSearch(text) && !(S.settings.web !== "always" && (/^b[246]$/.test(S.brainMode || "") || /^\s*(przet[łl]umacz|translate|переведи|übersetze|traduce|napisz funkcj|write a function)/i.test(text)))) {
           status(t("searching"));
           try {
             const r = yield webSearch(text, lang);
@@ -2551,7 +2776,7 @@ ${r.text.slice(0, 6e3)}`;
     return [...want].filter((i) => !have.has(i)).slice(0, 40);
   }
   function gInsHtml(h, chunk) {
-    const re = [/<script[^>]+src=["']db\.js["']/i, /<script[^>]+src=["']app\.js["']/i, /<\/body>/i];
+    const re = [/<script[^>]+src=["'](?:\.\/)?db\.js["']/i, /<script[^>]+src=["'](?:\.\/)?app\.js["']/i, /<\/body>/i];
     for (const r of re) if (r.test(h)) return h.replace(r, (m) => chunk + "\n" + m);
     return h + chunk;
   }
@@ -2596,23 +2821,24 @@ UI text language: ${LNAME[lang] || "Polish"}. Output ONLY the file markers and c
   function bundle(files) {
     let h = files["index.html"] || "<!doctype html><html><body></body></html>";
     const css = files["style.css"] || "", js = files["app.js"] || "";
-    h = h.replace(/<link[^>]+href=["']style\.css["'][^>]*>/i, () => "<style>\n" + css + "\n</style>");
+    h = h.replace(/<link[^>]+href=["'](?:\.\/)?style\.css["'][^>]*>/i, () => "<style>\n" + css + "\n</style>");
     if (!/<style>/i.test(h) && css) h = h.replace(/<\/head>/i, () => "<style>\n" + css + "\n</style></head>");
     {
-      const tag = /<script[^>]+src=["']app\.js["'][^>]*>\s*<\/script>/i;
+      const tag = /<script[^>]+src=["'](?:\.\/)?app\.js["'][^>]*>\s*<\/script>/i;
       const m = h.match(tag), b = h.search(/<body/i);
       if (m && b > 0 && h.indexOf(m[0]) < b && !/type=["']module/i.test(m[0]) && /<\/body>/i.test(h)) {
         h = h.replace(m[0], "");
         h = h.replace(/<\/body>(?![\s\S]*<\/body>)/i, () => m[0] + "</body>");
       }
     }
-    const hasDb = /src=["']db\.js["']/i.test(h);
-    h = h.replace(/<script[^>]+src=["']db\.js["'][^>]*>\s*<\/script>/i, () => "<script>\n" + DBJS + "\n<\/script>");
-    if (/src=["']app\.js["']/i.test(h)) h = h.replace(/<script[^>]+src=["']app\.js["'][^>]*>\s*<\/script>/i, () => (hasDb ? "" : "<script>\n" + DBJS + "\n<\/script>") + "<script>\n" + js + "\n<\/script>");
+    const hasDb = /src=["'](?:\.\/)?db\.js["']/i.test(h);
+    h = h.replace(/<script[^>]+src=["'](?:\.\/)?db\.js["'][^>]*>\s*<\/script>/i, () => "<script>\n" + DBJS + "\n<\/script>");
+    if (/src=["'](?:\.\/)?app\.js["']/i.test(h)) h = h.replace(/<script[^>]+src=["'](?:\.\/)?app\.js["'][^>]*>\s*<\/script>/i, () => (hasDb ? "" : "<script>\n" + DBJS + "\n<\/script>") + "<script>\n" + js + "\n<\/script>");
     else if (js) h = h.replace(/<\/body>/i, () => (hasDb ? "" : "<script>\n" + DBJS + "\n<\/script>") + "<script>\n" + js + "\n<\/script></body>");
     Object.keys(files).filter((n) => /\.js$/.test(n) && !["app.js", "db.js"].includes(n)).forEach((n) => {
       h = h.replace(new RegExp(`<script[^>]+src=["']` + n.replace(".", "\\.") + `["'][^>]*>\\s*<\/script>`, "i"), () => "<script>\n" + files[n] + "\n<\/script>");
     });
+    h = h.replace(/<script[^>]+src=["'](?!https?:|data:|blob:|\/\/)[^"']+["'][^>]*>\s*<\/script>/gi, "<!-- missing local script removed -->");
     return h;
   }
   function curHtml() {
@@ -2642,11 +2868,38 @@ UI text language: ${LNAME[lang] || "Polish"}. Output ONLY the file markers and c
       return { text: code, engine: r.engine };
     });
   }
+  function gStubIds(h) {
+    try {
+      const have = new Set((h.match(/\bid\s*=\s*["']([\w-]+)["']/g) || []).map((x) => x.replace(/^[^"']*["']/, "").slice(0, -1)));
+      let js = "";
+      h.replace(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi, (m2, c) => {
+        js += c + "\n";
+        return m2;
+      });
+      (js.match(/\.id\s*=\s*["']([\w-]+)/g) || []).forEach((x) => have.add(x.replace(/^[^"']*["']/, "")));
+      const dollar = /(?:const|let|var)\s+(\$\w*)\s*=\s*\(?\s*\w+\s*\)?\s*=>\s*document\.getElementById/.exec(js);
+      const want = /* @__PURE__ */ new Set();
+      let m;
+      const re1 = /getElementById\(\s*["']([\w-]+)["']\s*\)/g;
+      while (m = re1.exec(js)) want.add(m[1]);
+      if (dollar) {
+        const nm = dollar[1].replace(/\$/g, "\\$");
+        const re2 = new RegExp(nm + `\\(\\s*["']([\\w-]+)["']\\s*\\)`, "g");
+        while (m = re2.exec(js)) want.add(m[1]);
+      }
+      const miss = [...want].filter((i) => !have.has(i)).slice(0, 30);
+      if (!miss.length) return h;
+      return gInsHtml(h, '<div class="gg-added" style="display:none">' + miss.map((i) => '<div id="' + i + '"></div>').join("") + "</div>");
+    } catch (e) {
+      return h;
+    }
+  }
   function gGenerate(messages, progEl) {
     return __async(this, null, function* () {
       const { text, engine } = yield gLLM(messages, progEl, "single");
-      const html = extractHtml(text);
+      let html = extractHtml(text);
       if (!/<(body|div|canvas|script|main|section)/i.test(html)) throw new Error("No HTML in reply: " + text.slice(0, 160));
+      html = gStubIds(html);
       return { html, engine };
     });
   }
@@ -2657,7 +2910,7 @@ UI text language: ${LNAME[lang] || "Polish"}. Output ONLY the file markers and c
       const pr = yield runLLM([{ role: "system", content: GP_SYS(lang) }, { role: "user", content: desc }], null, gAbort.signal, { onWait: (s) => progEl.textContent = s, rounds: 7 });
       let plan;
       try {
-        plan = JSON.parse(pr.text.slice(pr.text.indexOf("{"), pr.text.lastIndexOf("}") + 1));
+        plan = lenientJson(pr.text, ["name", "summary"]);
       } catch (e) {
         plan = { name: desc.slice(0, 30), summary: desc, pages: [], features: [], entities: [] };
       }
@@ -2686,7 +2939,7 @@ USER REQUEST: ${desc}`;
         progEl.textContent = "\u2699\uFE0F app.js\u2026";
         const r = yield gLLM([{ role: "system", content: GM_SYS(lang) }, { role: "user", content: spec + "\n\nindex.html:\n" + cutMid(files["index.html"] || "", 7e3) + "\n\nWrite ONLY the complete app.js for this index.html (all logic, use DB for data). No marker, no fences." }], progEl, "js");
         files["app.js"] = r.text.replace(/^[\s\S]*?=== FILE:\s*app\.js[^\n]*\n/, "").replace(/^\s*```\w*\n?/, "").replace(/\n?```\s*$/, "").trim();
-        if (!/src=["']app\.js["']/i.test(files["index.html"])) files["index.html"] = files["index.html"].replace(/<\/body>/i, '<script src="db.js"><\/script><script src="app.js"><\/script></body>');
+        if (!/src=["'](?:\.\/)?app\.js["']/i.test(files["index.html"])) files["index.html"] = files["index.html"].replace(/<\/body>/i, '<script src="db.js"><\/script><script src="app.js"><\/script></body>');
       }
       if (files["app.js"] && jsErr(files["app.js"])) {
         const err = jsErr(files["app.js"]);
@@ -2713,7 +2966,7 @@ USER REQUEST: ${desc}`;
         if (still.length) files["index.html"] = gInsHtml(files["index.html"], '<div class="gg-added" hidden>' + still.map((i) => '<div id="' + i + '"></div>').join("") + "</div>");
       }
       {
-        const h = files["index.html"], b = h.search(/<body/i), a = h.search(/<script[^>]+src=["']app\.js/i);
+        const h = files["index.html"], b = h.search(/<body/i), a = h.search(/<script[^>]+src=["'](?:\.\/)?app\.js/i);
         if (b > 0 && a >= 0 && a < b) files["index.html"] = h.replace(/<script(?![^>]*defer)([^>]+src=["'](?:db|app)\.js["'])/gi, "<script defer$1");
       }
       files["db.js"] = DBJS;
@@ -2734,7 +2987,7 @@ USER REQUEST: ${desc}`;
     $("#gFileSel").innerHTML = names.map((n) => `<option${n === gFile ? " selected" : ""}>${esc(n)}</option>`).join("");
     $("#gCode").value = gCur.files[gFile] || "";
     $("#gVer").innerHTML = (gCur.versions || []).map((v, i) => `<option value="${i}"${i === gCur.versions.length - 1 ? " selected" : ""}>v${i + 1} \xB7 ${new Date(v.ts).toLocaleTimeString(LOC[S.lang], { hour: "2-digit", minute: "2-digit" })} ${esc((v.note || "").slice(0, 24))}</option>`).join("");
-    $("#gFrame").srcdoc = curHtml();
+    $("#gFrame").srcdoc = withShim(curHtml());
     gTab("app");
   }
   function gShowApp(htmlOrFiles, name, id, versions) {
@@ -2753,7 +3006,7 @@ USER REQUEST: ${desc}`;
     if (v) {
       gCur.files = JSON.parse(JSON.stringify(v.files));
       $("#gCode").value = gCur.files[gFile] || "";
-      $("#gFrame").srcdoc = curHtml();
+      $("#gFrame").srcdoc = withShim(curHtml());
     }
   };
   $("#gUndo").onclick = () => {
@@ -2887,13 +3140,13 @@ ${c}`).join("\n");
     c.style.display = show ? "block" : "none";
     if (!show && gCur) {
       gCur.files[gFile] = c.value;
-      $("#gFrame").srcdoc = curHtml();
+      $("#gFrame").srcdoc = withShim(curHtml());
     }
   };
   $("#gCode").onchange = () => {
     if (gCur) {
       gCur.files[gFile] = $("#gCode").value;
-      $("#gFrame").srcdoc = curHtml();
+      $("#gFrame").srcdoc = withShim(curHtml());
     }
   };
   const safeName = (n) => (n || "app").replace(/[^\w\-ąćęłńóśźż]+/gi, "-").slice(0, 40);
@@ -2997,9 +3250,15 @@ Open index.html in a browser. Single-file version: ${safeName(gCur.name)}-single
     const P = $("#gBotProg");
     $("#gMakeBot").disabled = true;
     try {
-      const r = yield runLLM([{ role: "system", content: B_SYS(S.lang) }, { role: "user", content: "Create this bot: " + d }], (x, full) => P.textContent = "\u2026 " + full.length, null, { onWait: (s2) => P.textContent = s2, rounds: 7 });
-      const s = r.text;
-      const j = JSON.parse(s.slice(s.indexOf("{"), s.lastIndexOf("}") + 1));
+      const r = yield runLLM([{ role: "system", content: B_SYS(S.lang) }, { role: "user", content: "Create this bot: " + d }], (x, full) => P.textContent = "\u2026 " + full.length, null, { onWait: (s) => P.textContent = s, rounds: 7 });
+      let j;
+      try {
+        j = lenientJson(r.text, ["name", "emoji", "prompt", "greeting"]);
+      } catch (pe) {
+        P.textContent = "\u21BB JSON\u2026";
+        const r2 = yield runLLM([{ role: "system", content: B_SYS(S.lang) }, { role: "user", content: "Create this bot: " + d + "\nReturn ONE valid JSON object on a single line, escape newlines inside strings as \\n." }], null, null, { onWait: (s) => P.textContent = s, rounds: 5 });
+        j = lenientJson(r2.text, ["name", "emoji", "prompt", "greeting"]);
+      }
       $("#gBotOut").style.display = "block";
       $("#gBotName").value = j.name || "Bot";
       $("#gBotEmoji").value = j.emoji || "\u{1F916}";
@@ -3214,9 +3473,15 @@ ${fmt}`;
         const c2 = brainCfg(b.id);
         return (c2.engine === "default" ? engineName() : c2.engine) === "free";
       };
-      yield Promise.all([Promise.all(sel.filter((b) => !isFree(b)).map(one)), (() => __async(this, null, function* () {
-        for (const b of sel.filter(isFree)) yield one(b);
-      }))()]);
+      const fq = sel.filter(isFree).slice();
+      const worker = () => __async(this, null, function* () {
+        while (fq.length) {
+          const b = fq.shift();
+          yield one(b);
+          if (fq.length) yield sleep(400 + Math.random() * 600, signal);
+        }
+      });
+      yield Promise.all([Promise.all(sel.filter((b) => !isFree(b)).map(one)), ...[0, 1, 2].map(() => worker())]);
       res.sort((a, b) => a.id - b.id);
       const c = brainCfg(7);
       const merged = res.map((r2) => `### ${r2.e} ${r2.name}
@@ -3311,16 +3576,24 @@ ${merged}`, images: cu.images }], (d, full) => onProg(full), signal, { engine: c
     return a;
   })();
   let agShown = 60;
+  const AG_SYN = { kod: "programowanie code python javascript aplikacje", kodowanie: "programowanie code", programista: "programowanie code", programowanie: "programowanie code", muzyka: "dj muzyka produkcja audio music", dj: "dj muzyka music", beat: "produkcja audio dj", grafika: "design wizualizacje vj ui", wizualizacje: "wizualizacje vj design", sprzeda\u017C: "marketing biznes", reklama: "marketing social", biznes: "biznes finanse marketing", j\u0119zyk: "j\u0119zyki pisanie language", jezyk: "j\u0119zyki pisanie language", nauka: "research edukacja", zdrowie: "fitness zdrowy", gotowanie: "kuchnia", podr\u00F3\u017C: "podr\xF3\u017Ce", gry: "gry rozrywka", prawo: "prawo", pieni\u0105dze: "finanse biznes", pisanie: "pisanie j\u0119zyki", tekst: "pisanie j\u0119zyki", code: "kod programowanie programming", music: "muzyka dj produkcja", design: "design wizualizacje ui", writing: "pisanie j\u0119zyki", health: "fitness zdrowy", cooking: "kuchnia", travel: "podr\xF3\u017Ce", games: "gry rozrywka", law: "prawo", learning: "edukacja nauka" };
+  const agNorm = (x) => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l");
   function agFilter() {
-    const q = ($("#agSearch").value || "").toLowerCase().trim();
+    const q = agNorm($("#agSearch").value).trim();
     const cat = $("#agCat").value;
-    return AGENTS.filter((a) => (!cat || a.cat === cat) && (!q || (a.name + " " + a.nameEn + " " + a.prompt).toLowerCase().includes(q)));
+    const toks = q.split(/[\s,·+]+/).filter(Boolean);
+    return AGENTS.filter((a) => {
+      if (cat && a.cat !== cat) return false;
+      if (!toks.length) return true;
+      const hay = a._h || (a._h = agNorm([a.name, a.nameEn, a.cat, a.catEn, a.prompt, a.tools.join(" ")].join(" ")));
+      return toks.every((w) => hay.includes(w) || (AG_SYN[w] || "").split(" ").some((x) => x && hay.includes(agNorm(x))));
+    });
   }
   function agRender() {
     const sel = $("#agCat");
     if (!sel.options.length) sel.innerHTML = '<option value="">Wszystkie kategorie</option>' + AG_CATS.map((c) => `<option value="${esc(c[1])}">${c[0]} ${esc(c[1])}</option>`).join("");
     const list = agFilter();
-    $("#agCount").textContent = `${AGENTS.length} agent\xF3w \xB7 ${AG_CATS.length} kategorii \xD7 ${AG_ROLES.length} r\xF3l \xB7 pasuje: ${list.length}`;
+    $("#agCount").textContent = `${AGENTS.length} agent\xF3w \xB7 ${AG_CATS.length} kategorii \xD7 ${AG_ROLES.length} r\xF3l \xB7 pasuje: ${list.length}` + (list.length ? "" : " \u2014 " + t("noAgent"));
     const L = $("#agList");
     L.innerHTML = "";
     list.slice(0, agShown).forEach((a) => {
@@ -3336,7 +3609,9 @@ ${merged}`, images: cu.images }], (d, full) => onProg(full), signal, { engine: c
       L.appendChild(d);
     });
     $("#agMore").style.display = list.length > agShown ? "inline-block" : "none";
-    $("#agMore").textContent = `+ ${Math.min(60, list.length - agShown)} \u2026`;
+    $("#agAll").style.display = list.length > agShown ? "inline-block" : "none";
+    $("#agAll").textContent = "\u{1F4C2} " + (S.lang === "pl" ? "Poka\u017C wszystkie " : "Show all ") + list.length;
+    if (list.length > agShown) $("#agMore").textContent = `+ ${Math.min(60, list.length - agShown)} \u2026`;
   }
   $("#agSearch").oninput = () => {
     agShown = 60;
@@ -3348,6 +3623,10 @@ ${merged}`, images: cu.images }], (d, full) => onProg(full), signal, { engine: c
   };
   $("#agMore").onclick = () => {
     agShown += 60;
+    agRender();
+  };
+  $("#agAll").onclick = () => {
+    agShown = 9999;
     agRender();
   };
   $("#cAgents").onclick = () => openPanel("pAgents");
@@ -3369,10 +3648,23 @@ ${merged}`, images: cu.images }], (d, full) => onProg(full), signal, { engine: c
     const free = engineName() === "free";
     const run = () => runLLM(messages, null, signal, { onWait: (s) => auLog(slot, "\u23F3 " + s, true), rounds: 7 });
     if (!free) return run();
-    const p = auQueue.then(run, run);
-    auQueue = p.catch(() => {
+    return auSlotRun(run);
+  }
+  let auAct = 0;
+  const auWait = [];
+  function auSlotRun(run) {
+    return new Promise((res, rej) => {
+      const go = () => {
+        auAct++;
+        run().then(res, rej).finally(() => {
+          auAct--;
+          const n = auWait.shift();
+          if (n) n();
+        });
+      };
+      if (auAct < 3) go();
+      else auWait.push(go);
     });
-    return p;
   }
   function runSandbox(code, ms) {
     return new Promise((res) => {
@@ -3430,7 +3722,7 @@ RULES: be efficient (avoid repeating the same tool call), verify facts and numbe
           d--;
           if (d === 0) {
             try {
-              return JSON.parse(s.slice(st, i + 1));
+              return lenientJson(s.slice(st, i + 1));
             } catch (err) {
               break;
             }
@@ -3460,6 +3752,10 @@ RULES: be efficient (avoid repeating the same tool call), verify facts and numbe
       const x = st.input;
       if (st.tool === "plan") return "Plan noted.";
       if (st.tool === "web_search") {
+        slot.qs = slot.qs || [];
+        const qn = String(x).toLowerCase().replace(/\W+/g, " ").trim();
+        if (slot.qs.filter((q) => q === qn).length >= 1 || slot.qs.length >= 4) return "NOTE: " + (slot.qs.length >= 4 ? "search limit (4) reached" : "this query was already searched") + " \u2014 use the earlier results, calculate/run code, or call finish.";
+        slot.qs.push(qn);
         const r = yield webSearch(x, detectLang(x, S.lang));
         return r.text ? r.text.slice(0, 3500) : "No results.";
       }
@@ -3502,6 +3798,7 @@ RULES: be efficient (avoid repeating the same tool call), verify facts and numbe
     return __async(this, null, function* () {
       slot.status = "run";
       slot.steps = [];
+      slot.qs = [];
       slot.result = "";
       slot.paused = false;
       slot.abort = new AbortController();
