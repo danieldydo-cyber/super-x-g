@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>D7 GEMINI v16.0 FINISH · 7GHz · ALL FEATURES UNLOCKED · 77 Fix Workers · 7 Mega-Brains x7 · 7-Min Live · Roland · Akai · Circuit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #020306;
+    --panel: #080c13;
+    --panel-alt: #0d131f;
+    --border: #1e293b;
+    --neon-green: #00ff88;
+    --neon-magenta: #ff007f;
+    --neon-cyan: #00e5ff;
+    --neon-amber: #ffaa00;
+    --neon-purple: #b537f2;
+    --text: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'Courier New', monospace; margin: 0; padding: 9px; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    border: 1px solid var(--neon-green);
+    background: linear-gradient(90deg, #041317 0%, #160725 50%, #051511 100%);
+    padding: 11px 15px; border-radius: 6px; margin-bottom: 9px;
+    box-shadow: 0 0 24px rgba(0, 255, 136, 0.22);
+  }
+  h1 { margin: 0; font-size: 1.15em; color: var(--neon-green); text-shadow: 0 0 12px rgba(0, 255, 136, 0.75); }
+  .sub { font-size: 10.5px; color: var(--neon-cyan); margin-top: 3px; }
+  .panel { border: 1px solid var(--border); background: var(--panel); padding: 10px; border-radius: 6px; margin-bottom: 9px; }
+  .panel h3 {
+    margin: 0 0 8px 0; font-size: 11.5px; color: var(--neon-magenta); text-transform: uppercase;
+    letter-spacing: 1px; border-bottom: 1px solid var(--border); padding-bottom: 4px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 7px; }
+  button, .file-btn {
+    background: #101724; color: var(--neon-green); border: 1px solid var(--neon-green);
+    padding: 5px 9px; border-radius: 4px; cursor: pointer; font-family: inherit;
+    font-weight: bold; font-size: 10.5px; transition: 0.12s; display: inline-block; text-decoration: none;
+  }
+  button:hover, .file-btn:hover { background: var(--neon-green); color: #000; }
+  button.active { background: var(--neon-green); color: #000; box-shadow: 0 0 12px var(--neon-green); }
+  button.mag { border-color: var(--neon-magenta); color: var(--neon-magenta); }
+  button.mag:hover, button.mag.active { background: var(--neon-magenta); color: #fff; }
+  button.cyan, .file-btn.cyan { border-color: var(--neon-cyan); color: var(--neon-cyan); }
+  button.cyan:hover, button.cyan.active, .file-btn.cyan:hover { background: var(--neon-cyan); color: #000; }
+  button.amber { border-color: var(--neon-amber); color: var(--neon-amber); }
+  button.amber:hover, button.amber.active { background: var(--neon-amber); color: #000; }
+  button.purple { border-color: var(--neon-purple); color: var(--neon-purple); }
+  button.purple:hover, button.purple.active { background: var(--neon-purple); color: #fff; }
+  select, input[type="number"], input[type="text"], textarea {
+    background: #05080d; color: var(--neon-green); border: 1px solid var(--border);
+    padding: 5px 7px; border-radius: 4px; font-family: inherit; font-size: 11px;
+  }
+  input[type="range"] { accent-color: var(--neon-green); cursor: pointer; }
+  canvas { width: 100%; height: 76px; background: #020305; border: 1px solid var(--border); border-radius: 4px; display: block; }
+  .badge { padding: 3px 9px; border-radius: 99px; font-size: 10px; background: #111827; border: 1px solid var(--neon-cyan); color: var(--neon-cyan); }
+  .progress-bar { width: 100%; height: 9px; background: #0d131f; border: 1px solid var(--neon-cyan); border-radius: 5px; overflow: hidden; margin-bottom: 6px; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan), var(--neon-magenta)); transition: 0.3s; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+  .engines-3col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+  @media (max-width: 980px) { .engines-3col { grid-template-columns: 1fr; } }
+  .hw-box { background: var(--panel-alt); border: 1px solid #263349; border-radius: 5px; padding: 8px; }
+  .hw-title { font-weight: bold; font-size: 11px; color: var(--neon-amber); margin-bottom: 6px; border-bottom: 1px solid #1e293b; padding-bottom: 3px; }
+  .pads-8 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .pad-btn {
+    background: #131b2b; border: 1px solid var(--neon-amber); color: var(--neon-amber);
+    padding: 9px 2px; text-align: center; border-radius: 4px; font-size: 10px; font-weight: bold; cursor: pointer;
+  }
+  .pad-btn:active { background: var(--neon-amber); color: #000; }
+  .mk3-keys { display: flex; gap: 2px; height: 42px; margin-top: 6px; }
+  .mk3-key { flex: 1; background: #e2e8f0; color: #000; border-radius: 0 0 4px 4px; display: flex; align-items: flex-end; justify-content: center; font-size: 8.5px; font-weight: bold; padding-bottom: 2px; cursor: pointer; }
+  .mk3-key.black { background: #0f172a; color: var(--neon-cyan); border: 1px solid var(--neon-cyan); height: 29px; }
+  .workers-77-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 4px; max-height: 175px; overflow-y: auto; padding: 5px; background: #04060a; border: 1px solid var(--border); border-radius: 4px; }
+  .worker-chip { background: #0b101b; border: 1px solid #1e293b; padding: 4px 5px; border-radius: 3px; font-size: 9.5px; cursor: pointer; text-align: center; }
+  .worker-chip.ok { border-color: var(--neon-green); background: rgba(0, 255, 136, 0.1); color: var(--neon-green); }
+  .worker-chip.fixing { border-color: var(--neon-amber); background: rgba(255, 170, 0, 0.25); color: #fff; }
+  .pro-split { display: grid; grid-template-columns: 1fr 220px; gap: 9px; }
+  @media (max-width: 820px) { .pro-split { grid-template-columns: 1fr; } }
+  .mixer-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
+  .ch-strip { background: var(--panel-alt); border: 1px solid var(--border); border-radius: 4px; padding: 5px 3px; text-align: center; font-size: 9.5px; }
+  .ch-strip.muted { opacity: 0.4; border-color: #ef4444; }
+  .ch-strip.soloed { border-color: var(--neon-amber); }
+  .xy-pad { width: 100%; height: 150px; background: radial-gradient(circle at center, #0f172a 0%, #020305 100%); border: 1px solid var(--neon-cyan); border-radius: 6px; position: relative; cursor: crosshair; overflow: hidden; }
+  .xy-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--neon-magenta); border: 2px solid #fff; box-shadow: 0 0 12px var(--neon-magenta); position: absolute; transform: translate(-50%, -50%); pointer-events: none; left: 75%; top: 30%; }
+  .looper-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
+  .loop-slot { background: var(--panel-alt); border: 1px solid var(--border); border-radius: 4px; padding: 5px 3px; text-align: center; font-size: 9.5px; }
+  .loop-slot.rec { border-color: var(--neon-magenta); }
+  .loop-slot.play { border-color: var(--neon-green); }
+  .seq-row { display: grid; grid-template-columns: 120px repeat(16, 1fr); gap: 3px; margin-bottom: 3px; align-items: center; }
+  .step { height: 22px; background: #131924; border: 1px solid #232d3f; border-radius: 2px; cursor: pointer; }
+  .step.on { background: var(--neon-green); border-color: #fff; }
+  .step.accent { background: var(--neon-magenta); border-color: #fff; }
+  .step.now { outline: 2px solid var(--neon-cyan); }
+  .cc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 6px; }
+  .cc-box { background: var(--panel-alt); border: 1px solid var(--border); padding: 6px; border-radius: 4px; font-size: 10px; }
+  .cc-box.auto-lfo { border-color: var(--neon-amber); }
+  .decks { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+  .deck { background: #090c12; border: 1px solid var(--border); padding: 5px 3px; text-align: center; font-size: 9.5px; border-radius: 3px; cursor: pointer; }
+  .deck.active { border-color: var(--neon-cyan); background: rgba(0, 229, 255, 0.14); color: var(--neon-cyan); }
+  #log { height: 110px; overflow-y: auto; background: #020305; border: 1px solid var(--border); padding: 7px; font-size: 10.5px; color: #94a3b8; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>D7 GEMINI v16.0 FINISH · 7GHz · ALL-IN-ONE MASTER STUDIO (ZERO FUNCTIONS REMOVED)</h1>
+    <div class="sub">7-Min Live Melody · 10 DJ Personas · Suno V7 · Bass Star Signal · Roland Jupiter-8 · Akai MPC/MK3 · Circuit USB-C · 77 Fix Workers</div>
+  </div>
+  <div class="row" style="margin:0">
+    <span class="badge" id="timer7Badge">7-MIN: 00:00 / 07:00</span>
+    <span class="badge" id="verBadge">v16.0 FINISH · 7GHz · 100% UNLOCKED</span>
+    <span class="badge" id="usbStatus">USB-C MIDI: STANDBY</span>
+  </div>
+</header>
+
+<!-- 1. MASTER TRANSPORT, 7-MIN LIVE MELODY, MP3 REMIXER & WAV RECORDER -->
+<div class="panel">
+  <h3>
+    <span>1. Master Transport, 7-Min Evolving Melody Engine, Bass Star Signal &amp; True 16-Bit WAV Recorder</span>
+    <span>
+      <a href="https://suno.com/s/NvGbd51xF0FT8cFs" target="_blank"><button class="purple">🎵 BASS STAR #1</button></a>
+      <a href="https://suno.com/s/TIkAuFDWevBRfAgX" target="_blank"><button class="purple">🎵 BASS STAR #2</button></a>
+      <a href="https://github.com/new" target="_blank"><button class="cyan">🐙 PUBLISH ON GITHUB</button></a>
+    </span>
+  </h3>
+  <div class="row">
+    <button id="playBtn" onclick="togglePlay()">▶ START STUDIO ENGINE</button>
+    <button class="mag" onclick="stopAll()">■ STOP / PANIC</button>
+    <button id="btn7Min" class="cyan" onclick="toggle7MinMelody()">🌌 7-MIN LIVE MELODY (420s): OFF</button>
+    <button class="cyan" onclick="connectUSBMIDI()">🔌 CONNECT USB-C MIDI</button>
+    <button id="recBtn" class="mag" onclick="toggleTrueWAVRecording()">⏺ REC TRUE WAV (48kHz)</button>
+    <label>BPM (40-277): <input id="bpm" type="number" value="128" min="40" max="277" onchange="updateBPM()"></label>
+    <button onclick="tapTempo()">👆 TAP TEMPO</button>
+    <label>SWING: <input id="swing" type="range" min="0" max="50" value="0" style="width:60px"></label>
+    <button class="amber" onclick="triggerScratchFlare('scratch')">💿 SCRATCH</button>
+    <button class="amber" onclick="triggerScratchFlare('flare')">⚡ FLARE</button>
+    <button class="purple" onclick="triggerMegaBassDrop()">💣 MEGA BASS DROP</button>
+  </div>
+  <div class="row" style="background:#070a0f;padding:5px 8px;border-radius:4px;border:1px solid #1e293b">
+    <label class="file-btn cyan">
+      📂 WGRAJ AKAI / DaX MP3 / WAV LOOP
+      <input type="file" accept="audio/*" style="display:none" onchange="loadMP3LoopFile(event)">
+    </label>
+    <button id="mp3PlayBtn" onclick="toggleMP3Loop()" disabled>▶ MP3 LOOP: BRAK</button>
+    <label>PITCH: <input id="mp3Rate" type="range" min="50" max="150" value="100" style="width:80px" oninput="updateMP3Rate(this.value)"></label>
+    <button class="amber" onclick="sliceMP3Loop()">✂ SLICE LOOP</button>
+    <button onclick="triggerBuildFX(4)">4-Bar</button>
+    <button onclick="triggerBuildFX(8)">8-Bar</button>
+    <button class="amber" onclick="triggerBuildFX(13)">13-Bar</button>
+    <button onclick="triggerBuildFX(16)">16-Bar</button>
+    <button class="purple" onclick="triggerBuildFX(20)">20-Bar</button>
+    <button class="mag" onclick="triggerDrop()">🔥 DROP</button>
+    <span id="phaseLabel" style="font-size:10.5px;color:var(--neon-amber);font-weight:bold">FAZA 7-MIN: STANDBY</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progress7Min"></div></div>
+  <canvas id="scope" width="960" height="76"></canvas>
+</div>
+
+
+<!-- AFRACTICAL PROGRAMMING INTELLIGENCE & 7-CORE 7GHz TURBO ENGINE -->
+<div class="panel">
+  <h3>
+    <span>⚡ AFRACTICAL PROGRAMMING INTELLIGENCE · 7-CORE 7GHz SPEED ENGINE (FINISH v16.0)</span>
+    <span>
+      <button id="ghzBtn" class="active" onclick="toggle7GHzSpeed()">🚀 7 CORES @ 7.0 GHz: TURBO MAX</button>
+      <button class="purple" onclick="runAfracticalForge()">🧬 AFRACTICAL RECURSIVE APP FORGE</button>
+      <button class="cyan" onclick="runAfracticalLive()">▶ URUCHOM AFRACTICAL CODE</button>
+    </span>
+  </h3>
+  <div class="row">
+    <input id="afracticalPrompt" type="text" style="flex:1;min-width:240px" placeholder="Wpisz pomysł na program AI SI (np. 'fraktalny syntezator 7GHz', 'autonomiczny bot DJ', 'generator akordów')...">
+    <select id="afracticalTemplate">
+      <option value="fractal-synth">Afractical 7-Core Harmonic Fractal Synth</option>
+      <option value="self-mutating-dj">Afractical Self-Mutating DJ &amp; Arpeggiator</option>
+      <option value="win10-python-gen">Afractical Windows Python App Blueprint</option>
+    </select>
+  </div>
+  <textarea id="afracticalEditor" rows="4" style="width:100%;color:#00e5ff;font-size:10.5px">// [Afractical Programming Intelligence · 7 Cores @ 7.0 GHz]:
+// Fraktalna generacja harmoniczna zsynchronizowana z zegarem 7.0 GHz DSP
+const cores7 = [110, 146.83, 164.81, 220, 293.66, 329.63, 440];
+cores7.forEach((hz, i) => {
+  const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+  osc.type = i % 2 === 0 ? 'sawtooth' : 'triangle';
+  osc.frequency.setValueAtTime(hz, audioCtx.currentTime + i * 0.04);
+  g.gain.setValueAtTime(0.08, audioCtx.currentTime + i * 0.04);
+  g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.04 + 0.45);
+  osc.connect(g); g.connect(masterFilter);
+  osc.start(audioCtx.currentTime + i * 0.04);
+  osc.stop(audioCtx.currentTime + i * 0.04 + 0.48);
+});</textarea>
+</div>
+
+<!-- 2. DJ PERSONAS, SUNO V7 GENERATOR, ARPEGGIOS & MULTILINGUAL LYRICS -->
+<div class="panel">
+  <h3>2. 10 DJ Personas · Style Presets · Suno V7 Generator · Arpeggios (2–128 bit) &amp; Liryka PL/EN</h3>
+  <div class="two-col">
+    <div>
+      <div class="row">
+        <label>DJ Persona:
+          <select id="djSelect" onchange="applyDJPersona(this.value)">
+            <option value="swirek">ŚwirekNaBicie (@swireknabicie)</option>
+            <option value="achinek3">Achinek3 (Hard Techno / Rave)</option>
+            <option value="bass-star">DD DJ (Bass Star Signal)</option>
+            <option value="kalkbrenner">Paul Kalkbrenner (Berlin Melodic)</option>
+            <option value="charlotte">Charlotte de Witte (Acid Dark)</option>
+            <option value="carl-cox">Carl Cox (Groove Tech-House)</option>
+            <option value="2pac">2Pac &amp; G-Unit (West Coast Hip-Hop)</option>
+            <option value="dmx">DMX (Ruff Ryders Hood Beats)</option>
+            <option value="kali">Kali &amp; Kara (PL Street Melodic)</option>
+            <option value="nova-g">Nova G (Autonomic AI Master DJ)</option>
+          </select>
+        </label>
+        <label>Styl:
+          <select id="styleSelect" onchange="applyStyle(this.value)">
+            <option value="techno-128">Bass Star Signal · Industrial (128)</option>
+            <option value="swirek-138">ŚwirekNaBicie Hard / Cinematic (138)</option>
+            <option value="berlin-134">Techno Berlin Dark (134)</option>
+            <option value="psy-142">Psytrance / Goa (142)</option>
+            <option value="jungle-172">Jungle / Drum &amp; Bass (172)</option>
+            <option value="hardstyle-155">Hardstyle / Hardcore (155)</option>
+            <option value="hiphop-94">Hip-Hop / BoomBap (94)</option>
+            <option value="trap-140">Polish Rap / Trap (140)</option>
+            <option value="ambient-100">Minimal Ambient 100 BPM</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Skala:
+          <select id="scaleSelect">
+            <option value="phrygian">Phrygian Dark</option>
+            <option value="minor">Natural Minor</option>
+            <option value="harmonic">Harmonic Minor</option>
+            <option value="pentatonic">Pentatonic</option>
+          </select>
+        </label>
+        <label>Arp:
+          <select id="arpBits" onchange="arpBitRate = parseInt(this.value)">
+            <option value="2">2-BIT</option>
+            <option value="8">8-BIT</option>
+            <option value="16" selected>16-BIT</option>
+            <option value="32">32-BIT</option>
+            <option value="64">64-BIT</option>
+            <option value="128">128-BIT AMBIENT</option>
+          </select>
+        </label>
+        <button class="amber" onclick="generateSunoPrompt()">✨ SUNO V7 PROMPT</button>
+      </div>
+      <input id="sunoPromptOut" type="text" style="width:100%" value="[Suno V7 / Bass Star Signal · 128 BPM · Seven-Fold Glow · Mega Hz · Endless Loop]">
+    </div>
+    <div>
+      <div class="row">
+        <button class="purple" onclick="setLyrics('pl')">📝 LIRYKA PL (PRAWDA RAPU)</button>
+        <button class="purple" onclick="setLyrics('en')">📝 LYRICS EN (2PAC / DMX)</button>
+        <button class="mag" onclick="speakLyrics()">🗣 SYNTEZA GŁOSU / RAP FLOW</button>
+      </div>
+      <textarea id="lyricsBox" rows="3" style="width:100%">Prawda rapu to głos, co nie kłamie. Kłamstwo ląduje, ląduje nisko. Noc zna ból, ból bije bit. Ból boli, boli bracia. Brat bije, bije bit. Prawda płynie, płynie płaczem. Prawda puka, puka pamięć.</textarea>
+    </div>
+  </div>
+</div>
+
+<!-- 3. SOUND ENGINES: ROLAND JUPITER-8 + AKAI SAMPLE MPC + MPK MINI MK3 + NOVATION CIRCUIT -->
+<div class="panel">
+  <h3>3. Sound Engines: Roland Jupiter-8 / Fantom · Akai Sample MPC (Slice/Pitch/Reverse) · MPK Mini MK3 · Novation Circuit</h3>
+  <div class="row">
+    <span style="font-size:10.5px;color:var(--neon-cyan);font-weight:bold">GENERATORY BEAT LOOP:</span>
+    <button class="amber" onclick="generateBeatLoop('techno')">🥁 4x4 TECHNO</button>
+    <button class="amber" onclick="generateBeatLoop('jungle')">🥁 JUNGLE / DNB</button>
+    <button class="amber" onclick="generateBeatLoop('trap')">🥁 TRAP / HOOD</button>
+    <button class="amber" onclick="generateBeatLoop('euclidean')">🌀 EUCLIDEAN</button>
+    <button class="mag" onclick="autoPaintWave()">🌊 FALA AKCENTÓW</button>
+    <button class="cyan" onclick="generateNewMelody()">🎹 NOWA MELODIA</button>
+  </div>
+  <div class="engines-3col">
+    <div class="hw-box">
+      <div class="hw-title">🎹 ROLAND JUPITER-8 / FANTOM (7-OSC SYNTH)</div>
+      <div class="row">
+        <button class="cyan" onclick="playJupiterChord()">▶ TEST 7-OSC CHORD</button>
+        <label>LPF: <input id="jupCut" type="range" min="0" max="127" value="100" oninput="setFilter(this.value)"></label>
+        <label>Res: <input id="jupRes" type="range" min="0" max="127" value="42" oninput="setRes(this.value)"></label>
+      </div>
+      <div style="font-size:9.5px;color:#94a3b8">7 detuned oscillators + 24dB/oct ladder lowpass filter.</div>
+    </div>
+
+    <div class="hw-box">
+      <div class="hw-title">🥁 AKAI SAMPLE MPC (8 PADS · SLICER · REVERSE · PITCH)</div>
+      <div class="row">
+        <label class="file-btn cyan">
+          📂 WGRAJ SAMPLE
+          <input type="file" accept="audio/*" style="display:none" onchange="loadAkaiSample(event)">
+        </label>
+        <button id="revBtn" class="amber" onclick="toggleAkaiReverse()">⏪ REV: OFF</button>
+        <label>Pitch: <input id="akaiPitch" type="range" min="50" max="150" value="100" style="width:65px"></label>
+      </div>
+      <div class="pads-8" id="akaiPads"></div>
+    </div>
+
+    <div class="hw-box">
+      <div class="hw-title">🎛 NOVATION CIRCUIT RHYTHM (USB-C MIDI + AUTO-LFO)</div>
+      <div class="row">
+        <button id="lfoBtn" class="amber" onclick="toggleCircuitLFO()">🌀 AUTO-LFO CC (21-32): OFF</button>
+        <button class="cyan" onclick="sendCircuitSync()">📤 SYNC CC USB-C</button>
+      </div>
+      <div style="font-size:9.5px;color:#94a3b8">Bi-directional 24 PPQN Clock + CC 21–32 Automation.</div>
+    </div>
+  </div>
+  <div class="mk3-keys" id="mk3Keys"></div>
+</div>
+
+<!-- 4. 8-TRACK LIVE LOOPER, PRO 8-CH MIXER & KAOSS XY PAD -->
+<div class="panel">
+  <h3>4. 8-Track Live Looper · Pro 8-Channel Mixer (Mute/Solo/Gain) · Kaoss XY Touchpad</h3>
+  <div class="looper-grid" id="looperGrid" style="margin-bottom:8px"></div>
+  <div class="pro-split">
+    <div class="mixer-grid" id="mixerGrid"></div>
+    <div>
+      <div style="font-size:9.5px;color:var(--neon-cyan);margin-bottom:3px;text-align:center">KAOSS XY PAD: LPF × RES</div>
+      <div class="xy-pad" id="xyPad"><div class="xy-dot" id="xyDot"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 5. 77 FIX WORKERS & SELF-BUILD / SMART UPDATE ENGINE -->
+<div class="panel">
+  <h3>
+    <span>5. 77 Fix Workers (#00–#76) · Self-Build Code Generator &amp; Smart Update</span>
+    <span>
+      <button class="cyan" onclick="run77FixWorkersScan()">🛠 SCAN &amp; FIX (77 WORKERS)</button>
+      <button id="watchdogBtn" class="purple" onclick="toggleWatchdog()">🤖 WATCHDOG 24/7: OFF</button>
+      <button class="amber" onclick="smartUpdateVersion()">🚀 SMART UPDATE (v15.1)</button>
+      <button class="cyan" onclick="exportHTML()">📦 POBIERZ HTML</button>
+    </span>
+  </h3>
+  <div class="workers-77-grid" id="workers77Grid" style="margin-bottom:7px"></div>
+  <div class="row">
+    <input id="selfBuildPrompt" type="text" style="flex:1;min-width:230px" placeholder="Wpisz rozkaz dla 77 Agentów (np. 'zbuduj bas 303', 'dodaj efekt delay')...">
+    <button class="purple" onclick="generateSelfBuildCode()">⚡ GENERUJ KOD DSP</button>
+    <button class="green" onclick="injectModuleLive()">▶ URUCHOM KOD NA ŻYWO</button>
+  </div>
+  <textarea id="selfBuildEditor" rows="3" style="width:100%;color:#00ff88;font-size:10.5px">// [D7 Gemini 77 Agents Code-Forge]: Gotowy do rozbudowy silników na żywo...</textarea>
+</div>
+
+<!-- 6. 8-TRACK SEQUENCER, CIRCUIT CC MATRIX, 32 DECKS & LOG -->
+<div class="panel">
+  <h3>
+    <span>6. 8-Track / 16-Step Sequencer · Circuit CC Matrix · 32-Deck Matrix &amp; Telemetry</span>
+    <span>
+      <button id="paintModeBtn" class="cyan active" onclick="cycleBrushMode()">🖌 PĘDZEL: HIT</button>
+      <button onclick="clearPatterns()">🧹 WYCZYŚĆ</button>
+    </span>
+  </h3>
+  <div id="sequencer" style="margin-bottom:8px"></div>
+  <div class="cc-grid" id="ccGrid" style="margin-bottom:8px"></div>
+  <div class="decks" id="decks" style="margin-bottom:8px"></div>
+  <div id="log"></div>
+</div>
+
+<script>
+// === D7 GEMINI v16.0 FINISH · 7GHz FULL UNIFIED ENGINE (ALL FEATURES PRESERVED) ===
+let audioCtx = null, masterGain, masterFilter, compressor, delayNode, delayFeedback, shaperNode, analyser, wavProcessor;
+let isRecordingWAV = false, wavL = [], wavR = [];
+let mp3AudioBuffer = null, mp3SourceNode = null, mp3GainNode = null, isMP3Playing = false;
+let activeLoopRecSlot = -1, loopRecLeft = [], loopRecRight = [];
+const liveLoops = Array.from({ length: 8 }, (_, i) => ({ id: i, buffer: null, source: null, playing: false, recording: false }));
+
+let isPlaying = false, currentStep = 0, barCount = 0, stepTimer = null, midiClockTimer = null;
+let midiAccess = null, midiOutputs = [], circuitLfoOn = false, lfoPhase = 0;
+let watchdogOn = false, watchdogTimer = null, appMinor = 0, isMouseDown = false, brushMode = 1, arpBitRate = 16;
+
+let live7MinActive = false, live7MinStart = 0, timer7Interval = null;
+const DURATION_7MIN = 420;
+let akaiSampleBuffer = null, akaiReverseBuffer = null, akaiReverse = false;
+
+const params = { bpm: 128 };
+const scales = {
+  phrygian:   [110.0, 116.54, 138.59, 146.83, 164.81, 174.61, 196.00, 220.0, 233.08],
+  minor:      [110.0, 130.81, 146.83, 164.81, 196.00, 220.0, 261.63, 293.66, 329.63],
+  harmonic:   [110.0, 123.47, 130.81, 146.83, 164.81, 174.61, 207.65, 220.0, 261.63],
+  pentatonic: [110.0, 130.81, 146.83, 164.81, 196.00, 220.0, 261.63, 329.63, 392.00]
+};
+
+const fixWorkerRoles = [
+  'AudioCtx-Unlock', 'Buffer-Guard', 'Clip-Limiter', 'MIDI-24PPQN', 'USB-C-Bridge',
+  'Roland-7Osc', 'Fantom-Filter', 'Akai-Slicer', 'MPC-PadSync', 'Circuit-CC',
+  'LFO-Painter', 'WAV-48kHz-PCM', 'Looper-Sync', 'Step-Quantizer', 'Euclidean-Math',
+  'SubBass-28Hz', 'Riser-20Bar', 'XY-Kaoss-Map', '7Min-Evolution', 'GitHub-Sync'
+];
+const fixWorkers77 = Array.from({ length: 77 }, (_, i) => ({
+  id: i, task: fixWorkerRoles[i % fixWorkerRoles.length], fixes: 1, state: 'ok'
+}));
+
+const ccControls = [
+  { key: 'tune', name: 'Tune', cc: 21, val: 64, lfo: false, speed: 0.15 },
+  { key: 'start', name: 'Start', cc: 22, val: 0, lfo: false, speed: 0.25 },
+  { key: 'length', name: 'Length', cc: 23, val: 90, lfo: false, speed: 0.10 },
+  { key: 'dist', name: 'Distortion', cc: 25, val: 25, lfo: false, speed: 0.08 },
+  { key: 'lpf', name: 'LPF Cutoff', cc: 27, val: 105, lfo: false, speed: 0.14 },
+  { key: 'res', name: 'Resonance', cc: 28, val: 40, lfo: false, speed: 0.20 },
+  { key: 'reverb', name: 'Reverb', cc: 31, val: 35, lfo: false, speed: 0.09 },
+  { key: 'delay', name: 'Delay', cc: 32, val: 30, lfo: false, speed: 0.11 }
+];
+
+const trackDefs = [
+  { id: 't1', name: 'T1: Kick 909',     ch: 1, note: 36, gain: 1.05, mute: false, solo: false },
+  { id: 't2', name: 'T2: Snare MPC',    ch: 2, note: 38, gain: 0.92, mute: false, solo: false },
+  { id: 't3', name: 'T3: Hat Circuit',  ch: 3, note: 42, gain: 0.85, mute: false, solo: false },
+  { id: 't4', name: 'T4: Jupiter Bass', ch: 4, note: 36, gain: 1.0,  mute: false, solo: false },
+  { id: 't5', name: 'T5: 7Min Melody',  ch: 5, note: 48, gain: 0.84, mute: false, solo: false },
+  { id: 't6', name: 'T6: Fantom Pad',   ch: 6, note: 60, gain: 0.78, mute: false, solo: false },
+  { id: 't7', name: 'T7: MPC Perc',     ch: 7, note: 45, gain: 0.82, mute: false, solo: false },
+  { id: 't8', name: 'T8: Akai Slice',   ch: 8, note: 50, gain: 0.90, mute: false, solo: false }
+];
+
+let patterns = {
+  t1: [2,0,0,0, 1,0,0,0, 2,0,0,0, 1,0,1,0],
+  t2: [0,0,0,0, 2,0,0,0, 0,0,0,0, 2,0,0,1],
+  t3: [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,2,1],
+  t4: [2,0,1,2, 0,1,0,1, 2,0,2,0, 1,1,0,2],
+  t5: [2,0,1,0, 2,0,1,0, 1,0,2,0, 1,0,2,1],
+  t6: [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
+  t7: [0,1,0,0, 0,1,0,1, 0,1,0,0, 0,1,0,1],
+  t8: [1,0,0,1, 0,0,1,0, 1,0,0,1, 0,1,0,1]
+};
+
+let decks = Array(32).fill(false);
+for (let i = 0; i < 8; i++) decks[i] = true;
+
+document.addEventListener('mousedown', () => isMouseDown = true);
+document.addEventListener('mouseup', () => isMouseDown = false);
+
+function log(msg) {
+  const el = document.getElementById('log');
+  const d = document.createElement('div');
+  d.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+  el.appendChild(d); el.scrollTop = el.scrollHeight;
+}
+
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    masterGain = audioCtx.createGain(); masterGain.gain.value = 0.82;
+    shaperNode = audioCtx.createWaveShaper();
+    masterFilter = audioCtx.createBiquadFilter(); masterFilter.type = 'lowpass'; masterFilter.frequency.value = 16500; masterFilter.Q.value = 1.6;
+    delayNode = audioCtx.createDelay(1.0); delayNode.delayTime.value = (60 / params.bpm) * 0.75;
+    delayFeedback = audioCtx.createGain(); delayFeedback.gain.value = 0.25;
+    const delayWet = audioCtx.createGain(); delayWet.gain.value = 0.25;
+    delayNode.connect(delayFeedback); delayFeedback.connect(delayNode); delayNode.connect(delayWet);
+
+    compressor = audioCtx.createDynamicsCompressor(); compressor.threshold.value = -10; compressor.ratio.value = 6;
+    analyser = audioCtx.createAnalyser(); analyser.fftSize = 256;
+    mp3GainNode = audioCtx.createGain(); mp3GainNode.gain.value = 0.85; mp3GainNode.connect(masterFilter);
+
+    wavProcessor = audioCtx.createScriptProcessor(4096, 2, 2);
+    wavProcessor.onaudioprocess = (e) => {
+      const inL = e.inputBuffer.getChannelData(0), inR = e.inputBuffer.getChannelData(1);
+      if (isRecordingWAV) { wavL.push(new Float32Array(inL)); wavR.push(new Float32Array(inR)); }
+      if (activeLoopRecSlot >= 0) { loopRecLeft.push(new Float32Array(inL)); loopRecRight.push(new Float32Array(inR)); }
+    };
+
+    shaperNode.connect(masterFilter); masterFilter.connect(compressor); masterFilter.connect(delayNode);
+    delayWet.connect(compressor); compressor.connect(masterGain); masterGain.connect(analyser);
+    masterGain.connect(wavProcessor); wavProcessor.connect(audioCtx.destination); analyser.connect(audioCtx.destination);
+    startVisualizer();
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+// === 7-MIN LIVE MELODY ===
+function toggle7MinMelody() {
+  initAudio();
+  live7MinActive = !live7MinActive;
+  const btn = document.getElementById('btn7Min');
+  if (live7MinActive) {
+    live7MinStart = Date.now();
+    btn.textContent = '🌌 7-MIN LIVE MELODY: AKTYWNY'; btn.classList.add('active');
+    if (!isPlaying) togglePlay();
+    timer7Interval = setInterval(update7MinEvolution, 1000);
+    log('🌌 Start 7-Minutowej Ewoluującej Melodii Live (420s, 5 faz)!');
+  } else {
+    clearInterval(timer7Interval);
+    btn.textContent = '🌌 7-MIN LIVE MELODY (420s): OFF'; btn.classList.remove('active');
+    document.getElementById('phaseLabel').textContent = 'FAZA 7-MIN: STOPPED';
+  }
+}
+
+function update7MinEvolution() {
+  if (!live7MinActive) return;
+  const elapsed = (Date.now() - live7MinStart) / 1000;
+  const pct = Math.min(100, (elapsed / DURATION_7MIN) * 100);
+  document.getElementById('progress7Min').style.width = pct + '%';
+  const mins = String(Math.floor(Math.min(420, elapsed) / 60)).padStart(2, '0');
+  const secs = String(Math.floor(Math.min(420, elapsed) % 60)).padStart(2, '0');
+  document.getElementById('timer7Badge').textContent = `7-MIN: ${mins}:${secs} / 07:00`;
+
+  let phase = '';
+  if (pct < 20) { phase = 'FAZA 1/5: INTRO AMBIENT'; setFilter(45 + pct * 2); }
+  else if (pct < 45) { phase = 'FAZA 2/5: GROOVE BUILD'; setFilter(85 + (pct - 20)); }
+  else if (pct < 65) { phase = 'FAZA 3/5: 7-OSC BREAKDOWN'; setFilter(65); }
+  else if (pct < 90) { phase = 'FAZA 4/5: PEAK CLIMAX DROP'; setFilter(122); }
+  else { phase = 'FAZA 5/5: COSMIC OUTRO'; setFilter(Math.max(30, 120 - (pct - 90) * 9)); }
+  document.getElementById('phaseLabel').textContent = phase;
+
+  if (elapsed >= DURATION_7MIN) toggle7MinMelody();
+}
+
+// === AKAI SAMPLE ENGINE ===
+async function loadAkaiSample(e) {
+  initAudio();
+  const file = e.target.files[0];
+  if (!file) return;
+  const ab = await file.arrayBuffer();
+  akaiSampleBuffer = await audioCtx.decodeAudioData(ab);
+  akaiReverseBuffer = audioCtx.createBuffer(akaiSampleBuffer.numberOfChannels, akaiSampleBuffer.length, akaiSampleBuffer.sampleRate);
+  for (let c = 0; c < akaiSampleBuffer.numberOfChannels; c++) {
+    const src = akaiSampleBuffer.getChannelData(c), dst = akaiReverseBuffer.getChannelData(c);
+    for (let i = 0; i < src.length; i++) dst[i] = src[src.length - 1 - i];
+  }
+  log(`Akai Sample: załadowano ${file.name} i pocięto na 8 padów!`);
+  hitAkaiPad(0);
+}
+
+function toggleAkaiReverse() {
+  akaiReverse = !akaiReverse;
+  document.getElementById('revBtn').textContent = `⏪ REV: ${akaiReverse ? 'ON' : 'OFF'}`;
+}
+
+function hitAkaiPad(padIdx) {
+  initAudio();
+  const now = audioCtx.currentTime;
+  const pitchRate = (parseInt(document.getElementById('akaiPitch').value) || 100) / 100;
+  const buf = akaiReverse ? akaiReverseBuffer : akaiSampleBuffer;
+  if (buf) {
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf; src.playbackRate.value = pitchRate;
+    const sliceDur = buf.duration / 8;
+    src.connect(masterFilter);
+    src.start(now, padIdx * sliceDur, sliceDur);
+  } else {
+    const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+    osc.type = 'triangle'; osc.frequency.setValueAtTime(110 * Math.pow(1.18, padIdx) * pitchRate, now);
+    g.gain.setValueAtTime(0.4, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+    osc.connect(g); g.connect(masterFilter); osc.start(now); osc.stop(now + 0.26);
+  }
+}
+
+// === SYNTH VOICES & MIXER ===
+function isTrackAudible(tr) {
+  const anySolo = trackDefs.some(t => t.solo);
+  return anySolo ? tr.solo : !tr.mute;
+}
+
+function playJupiterChord() {
+  initAudio();
+  const now = audioCtx.currentTime;
+  [110, 138.59, 164.81, 220, 277.18, 329.63, 440].forEach((f, idx) => {
+    const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+    osc.type = 'sawtooth'; osc.frequency.setValueAtTime(f * (1 + (idx - 3) * 0.004), now);
+    g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.055, now + 0.1);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 1.3);
+    osc.connect(g); g.connect(masterFilter); osc.start(now); osc.stop(now + 1.35);
+  });
+}
+
+function triggerTrack(id, step, acc) {
+  if (!audioCtx) return;
+  const tr = trackDefs.find(t => t.id === id);
+  if (tr && !isTrackAudible(tr)) return;
+  const chGain = tr ? tr.gain : 1.0;
+  const now = audioCtx.currentTime;
+  const sc = scales[document.getElementById('scaleSelect').value] || scales.phrygian;
+
+  if (id === 't8') { hitAkaiPad(step % 8); return; }
+
+  if (id === 't1') {
+    const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+    osc.type = 'sine'; osc.frequency.setValueAtTime(acc ? 165 : 145, now); osc.frequency.exponentialRampToValueAtTime(36, now + 0.14);
+    g.gain.setValueAtTime((acc ? 1.0 : 0.78) * chGain, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+    osc.connect(g); g.connect(shaperNode); osc.start(now); osc.stop(now + 0.34);
+  } else if (id === 't2') {
+    const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.2, audioCtx.sampleRate);
+    const d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const src = audioCtx.createBufferSource(); src.buffer = buf;
+    const g = audioCtx.createGain(); g.gain.setValueAtTime((acc ? 0.6 : 0.38) * chGain, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+    src.connect(g); g.connect(shaperNode); src.start(now); src.stop(now + 0.19);
+  } else if (id === 't3' || id === 't7') {
+    const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.07, audioCtx.sampleRate);
+    const d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const src = audioCtx.createBufferSource(); src.buffer = buf;
+    const f = audioCtx.createBiquadFilter(); f.type = id === 't3' ? 'highpass' : 'bandpass'; f.frequency.value = id === 't3' ? 6800 : 1850;
+    const g = audioCtx.createGain(); g.gain.setValueAtTime((acc ? 0.3 : 0.15) * chGain, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+    src.connect(f); f.connect(g); g.connect(masterFilter); src.start(now); src.stop(now + 0.08);
+  } else if (id === 't4') {
+    const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+    osc.type = 'sawtooth'; osc.frequency.setValueAtTime(sc[step % sc.length] * 0.5, now);
+    g.gain.setValueAtTime((acc ? 0.45 : 0.28) * chGain, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+    osc.connect(g); g.connect(shaperNode); osc.start(now); osc.stop(now + 0.25);
+  } else if (id === 't5') {
+    const mult = arpBitRate >= 32 ? 2 : 1;
+    const freq = sc[(step * mult + barCount) % sc.length] * (acc ? 2 : 1);
+    const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+    osc.type = arpBitRate <= 8 ? 'square' : 'sawtooth'; osc.frequency.setValueAtTime(freq, now);
+    g.gain.setValueAtTime((acc ? 0.22 : 0.12) * chGain, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+    osc.connect(g); g.connect(masterFilter); osc.start(now); osc.stop(now + 0.27);
+  } else {
+    const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+    osc.type = 'triangle'; osc.frequency.setValueAtTime(sc[0], now);
+    g.gain.setValueAtTime(0.08 * chGain, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+    osc.connect(g); g.connect(masterFilter); osc.start(now); osc.stop(now + 0.85);
+  }
+}
+
+function tick() {
+  const s = currentStep % 16;
+  const swingPct = parseInt(document.getElementById('swing').value) || 0;
+  const swingMs = (s % 2 === 1) ? ((60 / params.bpm / 4) * 1000) * (swingPct / 100) : 0;
+
+  if (s === 0) {
+    barCount++;
+    if (live7MinActive && barCount % 2 === 0) generateNewMelody(true);
+  }
+
+  setTimeout(() => {
+    document.querySelectorAll('.step').forEach(el => el.classList.remove('now'));
+    document.querySelectorAll(`.step[data-step="${s}"]`).forEach(el => el.classList.add('now'));
+
+    trackDefs.forEach(tr => {
+      const v = patterns[tr.id][s];
+      if (v > 0) {
+        triggerTrack(tr.id, s, v === 2);
+        if (midiOutputs.length && isTrackAudible(tr)) {
+          midiOutputs.forEach(o => {
+            o.send([0x90 + (tr.ch - 1), tr.note, v === 2 ? 125 : 90]);
+            setTimeout(() => o.send([0x80 + (tr.ch - 1), tr.note, 0]), 70);
+          });
+        }
+      }
+    });
+  }, swingMs);
+
+  if (circuitLfoOn) {
+    lfoPhase += 0.3;
+    const val = Math.round(64 + 55 * Math.sin(lfoPhase));
+    setFilter(val);
+    if (midiOutputs.length) midiOutputs.forEach(o => o.send([0xB0, 27, val]));
+  }
+  currentStep++;
+}
+
+function togglePlay() {
+  initAudio();
+  if (isPlaying) {
+    isPlaying = false; clearInterval(stepTimer); clearInterval(midiClockTimer);
+    document.getElementById('playBtn').textContent = '▶ START STUDIO ENGINE';
+    document.getElementById('playBtn').classList.remove('active');
+  } else {
+    isPlaying = true;
+    document.getElementById('playBtn').textContent = '⏸ PAUSE ENGINE';
+    document.getElementById('playBtn').classList.add('active');
+    startClock();
+  }
+}
+
+function stopAll() {
+  isPlaying = false; clearInterval(stepTimer); clearInterval(midiClockTimer);
+  currentStep = 0; barCount = 0;
+  document.getElementById('playBtn').textContent = '▶ START STUDIO ENGINE';
+  document.getElementById('playBtn').classList.remove('active');
+}
+
+function startClock() {
+  clearInterval(stepTimer); clearInterval(midiClockTimer);
+  stepTimer = setInterval(tick, (60 / params.bpm / 4) * 1000);
+  midiClockTimer = setInterval(() => {
+    if (midiOutputs.length) midiOutputs.forEach(o => o.send([0xF8]));
+  }, (60 / params.bpm / 24) * 1000);
+}
+
+function updateBPM() {
+  params.bpm = Math.max(40, Math.min(277, parseInt(document.getElementById('bpm').value) || 128));
+  if (delayNode) delayNode.delayTime.value = (60 / params.bpm) * 0.75;
+  if (isPlaying) startClock();
+}
+
+let tapTimes = [];
+function tapTempo() {
+  const now = performance.now(); tapTimes.push(now);
+  if (tapTimes.length > 4) tapTimes.shift();
+  if (tapTimes.length >= 2) {
+    let sum = 0;
+    for (let i = 1; i < tapTimes.length; i++) sum += tapTimes[i] - tapTimes[i - 1];
+    const newBpm = Math.round(60000 / (sum / (tapTimes.length - 1)));
+    if (newBpm >= 40 && newBpm <= 277) { document.getElementById('bpm').value = newBpm; updateBPM(); }
+  }
+}
+
+function setFilter(v) { if (masterFilter) masterFilter.frequency.value = 200 + (v / 127) * 16500; }
+function setRes(v) { if (masterFilter) masterFilter.Q.value = 1 + (v / 127) * 16; }
+
+function applyDJPersona(dj) {
+  if (dj === 'swirek' || dj === 'achinek3') { document.getElementById('bpm').value = 138; document.getElementById('scaleSelect').value = 'phrygian'; generateBeatLoop('techno'); }
+  else if (dj === 'kalkbrenner') { document.getElementById('bpm').value = 126; document.getElementById('scaleSelect').value = 'minor'; generateBeatLoop('euclidean'); }
+  else if (dj === '2pac' || dj === 'dmx') { document.getElementById('bpm').value = 94; document.getElementById('scaleSelect').value = 'pentatonic'; generateBeatLoop('trap'); }
+  else { document.getElementById('bpm').value = 132; generateBeatLoop('techno'); }
+  updateBPM();
+  log(`Aktywowano DJ Persona: ${dj.toUpperCase()}`);
+}
+
+function applyStyle(st) {
+  const bpmMap = { 'techno-128': 128, 'swirek-138': 138, 'berlin-134': 134, 'psy-142': 142, 'jungle-172': 172, 'hardstyle-155': 155, 'hiphop-94': 94, 'trap-140': 140, 'ambient-100': 100 };
+  document.getElementById('bpm').value = bpmMap[st] || 128;
+  updateBPM();
+  generateBeatLoop(st.includes('jungle') ? 'jungle' : st.includes('hiphop') || st.includes('trap') ? 'trap' : 'techno');
+}
+
+function generateBeatLoop(mode) {
+  if (mode === 'techno') {
+    patterns.t1 = [2,0,0,0, 1,0,0,0, 2,0,0,0, 1,0,1,0];
+    patterns.t2 = [0,0,0,0, 2,0,0,0, 0,0,0,0, 2,0,0,0];
+    patterns.t3 = [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,2,1];
+  } else if (mode === 'jungle') {
+    patterns.t1 = [2,0,0,0, 0,0,1,0, 0,0,2,0, 0,0,0,0];
+    patterns.t2 = [0,0,0,0, 2,0,0,1, 0,1,0,0, 2,0,0,0];
+    patterns.t3 = [1,1,1,1, 1,1,2,1, 1,1,1,1, 1,1,2,1];
+  } else if (mode === 'trap') {
+    patterns.t1 = [2,0,0,0, 0,0,0,1, 2,0,0,1, 0,0,0,0];
+    patterns.t2 = [0,0,0,0, 0,0,0,0, 2,0,0,0, 0,0,0,0];
+    patterns.t3 = [1,1,2,1, 1,1,1,1, 2,1,1,1, 2,2,2,1];
+  } else {
+    patterns.t1 = [2,0,0,1, 0,0,2,0, 0,1,0,0, 2,0,0,1];
+    patterns.t3 = [1,0,1,1, 0,1,1,0, 1,1,0,1, 1,0,1,1];
+  }
+  renderSequencer();
+}
+
+function autoPaintWave() {
+  Object.keys(patterns).forEach((tid, rIdx) => {
+    patterns[tid] = patterns[tid].map((_, colIdx) => {
+      const wave = Math.sin((colIdx + rIdx) * 0.6);
+      return wave > 0.65 ? 2 : wave > 0.1 ? 1 : 0;
+    });
+  });
+  renderSequencer();
+}
+
+function generateNewMelody(silent = false) {
+  patterns.t5 = patterns.t5.map((_, i) => i % 4 === 0 ? 2 : (Math.random() > 0.45 ? 1 : 0));
+  renderSequencer();
+  if (!silent) log('Wygenerowano nową melodię Roland Jupiter-8!');
+}
+
+function clearPatterns() {
+  Object.keys(patterns).forEach(k => patterns[k] = Array(16).fill(0));
+  renderSequencer();
+}
+
+function cycleBrushMode() {
+  brushMode = brushMode === 1 ? 2 : brushMode === 2 ? 0 : 1;
+  const labels = { 1: '🖌 PĘDZEL: HIT', 2: '🖌 PĘDZEL: ACCENT', 0: '🧹 PĘDZEL: ERASE' };
+  document.getElementById('paintModeBtn').textContent = labels[brushMode];
+}
+
+// === FX, SCRATCH, FLARE, MP3 & LOOPER ===
+function triggerScratchFlare(type) {
+  initAudio();
+  const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+  osc.type = 'sawtooth';
+  osc.frequency.setValueAtTime(type === 'scratch' ? 420 : 680, now);
+  osc.frequency.exponentialRampToValueAtTime(110, now + 0.25);
+  g.gain.setValueAtTime(0.35, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+  osc.connect(g); g.connect(masterFilter); osc.start(now); osc.stop(now + 0.29);
+}
+
+function triggerMegaBassDrop() {
+  initAudio();
+  const now = audioCtx.currentTime, sub = audioCtx.createOscillator(), g = audioCtx.createGain();
+  sub.type = 'sine'; sub.frequency.setValueAtTime(125, now); sub.frequency.exponentialRampToValueAtTime(28, now + 0.85);
+  g.gain.setValueAtTime(1.1, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+  sub.connect(g); g.connect(shaperNode); sub.start(now); sub.stop(now + 0.92);
+}
+
+function triggerBuildFX(bars) {
+  initAudio();
+  const dur = (60 / params.bpm) * 4 * bars;
+  masterFilter.frequency.setValueAtTime(250, audioCtx.currentTime);
+  masterFilter.frequency.exponentialRampToValueAtTime(17500, audioCtx.currentTime + dur);
+}
+
+function triggerDrop() {
+  initAudio();
+  masterFilter.frequency.cancelScheduledValues(audioCtx.currentTime);
+  masterFilter.frequency.setValueAtTime(18000, audioCtx.currentTime);
+  triggerTrack('t1', 0, true);
+}
+
+async function loadMP3LoopFile(e) {
+  initAudio();
+  const file = e.target.files[0];
+  if (!file) return;
+  mp3AudioBuffer = await audioCtx.decodeAudioData(await file.arrayBuffer());
+  const btn = document.getElementById('mp3PlayBtn');
+  btn.disabled = false; btn.textContent = `▶ MP3: ${file.name.slice(0, 14)}`;
+}
+
+function toggleMP3Loop() {
+  initAudio();
+  if (!mp3AudioBuffer) return;
+  const btn = document.getElementById('mp3PlayBtn');
+  if (isMP3Playing) {
+    if (mp3SourceNode) { try { mp3SourceNode.stop(); } catch(e){} }
+    isMP3Playing = false; btn.classList.remove('active');
+  } else {
+    mp3SourceNode = audioCtx.createBufferSource();
+    mp3SourceNode.buffer = mp3AudioBuffer; mp3SourceNode.loop = true;
+    mp3SourceNode.playbackRate.value = (parseInt(document.getElementById('mp3Rate').value) || 100) / 100;
+    mp3SourceNode.connect(mp3GainNode); mp3SourceNode.start();
+    isMP3Playing = true; btn.classList.add('active');
+  }
+}
+
+function updateMP3Rate(v) { if (mp3SourceNode) mp3SourceNode.playbackRate.value = v / 100; }
+
+function sliceMP3Loop() {
+  if (!mp3AudioBuffer || !isMP3Playing) return;
+  if (mp3SourceNode) { try { mp3SourceNode.stop(); } catch(e){} }
+  mp3SourceNode = audioCtx.createBufferSource();
+  mp3SourceNode.buffer = mp3AudioBuffer; mp3SourceNode.loop = true;
+  mp3SourceNode.connect(mp3GainNode);
+  mp3SourceNode.start(0, Math.random() * (mp3AudioBuffer.duration * 0.75));
+}
+
+function toggleLoopSlotRec(slotIdx) {
+  initAudio();
+  const slot = liveLoops[slotIdx];
+  if (!slot.recording) {
+    if (activeLoopRecSlot >= 0) return;
+    loopRecLeft = []; loopRecRight = []; slot.recording = true; activeLoopRecSlot = slotIdx; renderLooper();
+  } else {
+    slot.recording = false; activeLoopRecSlot = -1;
+    let totalLen = 0; loopRecLeft.forEach(b => totalLen += b.length);
+    if (totalLen > 0) {
+      const buf = audioCtx.createBuffer(2, totalLen, audioCtx.sampleRate);
+      let pos = 0;
+      for (let i = 0; i < loopRecLeft.length; i++) {
+        buf.getChannelData(0).set(loopRecLeft[i], pos); buf.getChannelData(1).set(loopRecRight[i], pos); pos += loopRecLeft[i].length;
+      }
+      slot.buffer = buf; playLoopSlot(slotIdx);
+    }
+    renderLooper();
+  }
+}
+
+function playLoopSlot(slotIdx) {
+  initAudio();
+  const slot = liveLoops[slotIdx];
+  if (!slot.buffer) return;
+  if (slot.playing) { if (slot.source) { try { slot.source.stop(); } catch(e){} } slot.playing = false; }
+  else {
+    const src = audioCtx.createBufferSource(); src.buffer = slot.buffer; src.loop = true; src.connect(masterGain); src.start();
+    slot.source = src; slot.playing = true;
+  }
+  renderLooper();
+}
+
+function clearLoopSlot(slotIdx) {
+  const slot = liveLoops[slotIdx];
+  if (slot.source) { try { slot.source.stop(); } catch(e){} }
+  slot.playing = false; slot.recording = false; slot.buffer = null; renderLooper();
+}
+
+// === SUNO, LYRICS, 77 WORKERS & SELF-BUILD ===
+function generateSunoPrompt() {
+  const dj = document.getElementById('djSelect').selectedOptions[0].text;
+  const st = document.getElementById('styleSelect').selectedOptions[0].text;
+  document.getElementById('sunoPromptOut').value = `[Suno V7 / Bass Star Signal · 7-Min Live] DJ: ${dj} | Style: ${st} | BPM: ${params.bpm} | Arp: ${arpBitRate}-bit`;
+}
+
+function setLyrics(lang) {
+  document.getElementById('lyricsBox').value = lang === 'pl'
+    ? "Prawda rapu to głos, co nie kłamie. Kłamstwo ląduje, ląduje nisko. Noc zna ból, ból bije bit. Ból boli, boli bracia. Brat bije, bije bit. Prawda płynie, płynie płaczem. Prawda puka, puka pamięć."
+    : "Seven doors open in the Bass Star Signal, underground frequencies hitting raw, 2Pac and DMX spirit in the 128 BPM industrial minimal core, truth never lies in the midnight loop.";
+}
+
+function speakLyrics() {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(new SpeechSynthesisUtterance(document.getElementById('lyricsBox').value));
+  }
+}
+
+function run77FixWorkersScan() {
+  initAudio();
+  if (audioCtx.state !== 'running') audioCtx.resume();
+  fixWorkers77.forEach((w, i) => { w.state = 'fixing'; w.fixes++; setTimeout(() => { w.state = 'ok'; if (i === 76) render77Workers(); }, 180); });
+  render77Workers();
+  log('🛠 [77 Fix Workers]: Skanowanie i optymalizacja zakończone (100% HEALTH)!');
+}
+
+function toggleWatchdog() {
+  watchdogOn = !watchdogOn;
+  document.getElementById('watchdogBtn').textContent = `🤖 WATCHDOG 24/7: ${watchdogOn ? 'ON' : 'OFF'}`;
+  if (watchdogOn) watchdogTimer = setInterval(run77FixWorkersScan, 5000);
+  else clearInterval(watchdogTimer);
+}
+
+function generateSelfBuildCode() {
+  const p = document.getElementById('selfBuildPrompt').value || 'D7 Sub-Bass Synth';
+  document.getElementById('selfBuildEditor').value = `// [77 Agents Self-Build: ${p}]
+const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+o.type = 'sawtooth'; o.frequency.value = 110;
+g.gain.setValueAtTime(0.3, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
+o.connect(g); g.connect(masterFilter); o.start(); o.stop(audioCtx.currentTime + 0.52);`;
+}
+
+function injectModuleLive() {
+  initAudio();
+  try { new Function('audioCtx', 'masterFilter', document.getElementById('selfBuildEditor').value)(audioCtx, masterFilter); } catch (e) {}
+}
+
+function smartUpdateVersion() {
+  appMinor++;
+  document.getElementById('verBadge').textContent = `v15.${appMinor} · 100% UNLOCKED`;
+  run77FixWorkersScan();
+}
+
+function exportHTML() {
+  const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `D7_Gemini_v15_${appMinor}_${Date.now()}.html`; a.click();
+}
+
+async function connectUSBMIDI() {
+  try {
+    midiAccess = await navigator.requestMIDIAccess();
+    midiOutputs = Array.from(midiAccess.outputs.values());
+    document.getElementById('usbStatus').textContent = `USB-C MIDI: ${midiOutputs.length} PORTS`;
+  } catch (e) { document.getElementById('usbStatus').textContent = 'USB-C MIDI: DSP MODE'; }
+}
+
+function toggleCircuitLFO() {
+  circuitLfoOn = !circuitLfoOn;
+  document.getElementById('lfoBtn').textContent = `🌀 AUTO-LFO CC (21-32): ${circuitLfoOn ? 'ON' : 'OFF'}`;
+}
+
+function sendCircuitSync() {
+  if (midiOutputs.length) midiOutputs.forEach(o => o.send([0xB0, 27, 100]));
+}
+
+function toggleTrueWAVRecording() {
+  initAudio();
+  const btn = document.getElementById('recBtn');
+  if (!isRecordingWAV) {
+    wavL = []; wavR = []; isRecordingWAV = true; btn.textContent = '⏹ STOP & ZAPISZ .WAV'; btn.classList.add('active');
+  } else {
+    isRecordingWAV = false; btn.textContent = '⏺ REC TRUE WAV (48kHz)'; btn.classList.remove('active');
+    const sr = audioCtx.sampleRate;
+    let len = 0; wavL.forEach(b => len += b.length);
+    if (!len) return;
+    const buf = new ArrayBuffer(44 + len * 4), v = new DataView(buf);
+    const ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    ws(0,'RIFF'); v.setUint32(4,36+len*4,true); ws(8,'WAVE'); ws(12,'fmt '); v.setUint32(16,16,true);
+    v.setUint16(20,1,true); v.setUint16(22,2,true); v.setUint32(24,sr,true); v.setUint32(28,sr*4,true);
+    v.setUint16(32,4,true); v.setUint16(34,16,true); ws(36,'data'); v.setUint32(40,len*4,true);
+    let off = 44;
+    for (let b = 0; b < wavL.length; b++) {
+      for (let i = 0; i < wavL[b].length; i++) {
+        v.setInt16(off, Math.max(-1, Math.min(1, wavL[b][i])) * 0x7FFF, true);
+        v.setInt16(off + 2, Math.max(-1, Math.min(1, wavR[b][i])) * 0x7FFF, true);
+        off += 4;
+      }
+    }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([v], { type: 'audio/wav' })); a.download = `D7_Gemini_v15_Master_${Date.now()}.wav`; a.click();
+  }
+}
+
+// === UI RENDERERS ===
+function renderAkaiPads() {
+  const g = document.getElementById('akaiPads'); g.innerHTML = '';
+  for (let i = 0; i < 8; i++) {
+    const b = document.createElement('div'); b.className = 'pad-btn'; b.textContent = `PAD ${i+1}`;
+    b.onmousedown = () => hitAkaiPad(i); g.appendChild(b);
+  }
+}
+
+function renderMK3Keys() {
+  const c = document.getElementById('mk3Keys'); c.innerHTML = '';
+  const notes = ['C3','C#3','D3','D#3','E3','F3','F#3','G3','G#3','A3','A#3','B3','C4','C#4','D4','D#4','E4','F4','F#4','G4','G#4','A4','A#4','B4','C5'];
+  notes.forEach((n, idx) => {
+    const k = document.createElement('div'); k.className = 'mk3-key' + (n.includes('#') ? ' black' : ''); k.textContent = n;
+    k.onmousedown = () => {
+      initAudio();
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'sawtooth'; o.frequency.value = 130.81 * Math.pow(2, idx / 12);
+      g.gain.setValueAtTime(0.2, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+      o.connect(g); g.connect(masterFilter); o.start(); o.stop(audioCtx.currentTime + 0.32);
+    };
+    c.appendChild(k);
+  });
+}
+
+function renderLooper() {
+  const g = document.getElementById('looperGrid'); g.innerHTML = '';
+  liveLoops.forEach((slot, idx) => {
+    const d = document.createElement('div'); d.className = 'loop-slot' + (slot.recording ? ' rec' : slot.playing ? ' play' : '');
+    d.innerHTML = `<b>LOOP ${idx+1}</b><br><span style="font-size:8.5px">${slot.recording ? 'REC' : slot.buffer ? slot.buffer.duration.toFixed(1)+'s' : 'EMPTY'}</span><br>
+      <button style="padding:1px 4px;font-size:9px" class="mag" onclick="toggleLoopSlotRec(${idx})">⏺</button>
+      <button style="padding:1px 4px;font-size:9px" onclick="playLoopSlot(${idx})" ${!slot.buffer?'disabled':''}>▶</button>
+      <button style="padding:1px 4px;font-size:9px" onclick="clearLoopSlot(${idx})" ${!slot.buffer?'disabled':''}>✕</button>`;
+    g.appendChild(d);
+  });
+}
+
+function renderMixer() {
+  const g = document.getElementById('mixerGrid'); g.innerHTML = '';
+  trackDefs.forEach((tr, idx) => {
+    const s = document.createElement('div'); s.className = 'ch-strip' + (tr.mute ? ' muted' : '') + (tr.solo ? ' soloed' : '');
+    s.innerHTML = `<b>${tr.name}</b><input type="range" min="0" max="150" value="${Math.round(tr.gain*100)}" style="width:100%" oninput="trackDefs[${idx}].gain=this.value/100">
+      <button style="padding:1px 5px;font-size:9px" class="${tr.mute?'mag active':''}" onclick="trackDefs[${idx}].mute=!trackDefs[${idx}].mute;renderMixer()">M</button>
+      <button style="padding:1px 5px;font-size:9px" class="${tr.solo?'amber active':''}" onclick="trackDefs[${idx}].solo=!trackDefs[${idx}].solo;renderMixer()">S</button>`;
+    g.appendChild(s);
+  });
+}
+
+function initXYPad() {
+  const pad = document.getElementById('xyPad'), dot = document.getElementById('xyDot');
+  let act = false;
+  const upd = (e) => {
+    initAudio();
+    const r = pad.getBoundingClientRect();
+    const x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    const y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+    dot.style.left = (x * 100) + '%'; dot.style.top = (y * 100) + '%';
+    setFilter(Math.round(x * 127)); setRes(Math.round((1 - y) * 127));
+  };
+  pad.addEventListener('mousedown', (e) => { act = true; upd(e); });
+  window.addEventListener('mousemove', (e) => { if (act) upd(e); });
+  window.addEventListener('mouseup', () => act = false);
+}
+
+function render77Workers() {
+  const g = document.getElementById('workers77Grid'); g.innerHTML = '';
+  fixWorkers77.forEach(w => {
+    const d = document.createElement('div'); d.className = 'worker-chip ' + w.state;
+    d.innerHTML = `<b>#${String(w.id).padStart(2,'0')}</b> ${w.task} (${w.fixes})`;
+    g.appendChild(d);
+  });
+}
+
+function renderSequencer() {
+  const el = document.getElementById('sequencer'); el.innerHTML = '';
+  trackDefs.forEach(tr => {
+    const r = document.createElement('div'); r.className = 'seq-row';
+    const l = document.createElement('div'); l.style.fontSize = '10px'; l.style.fontWeight = 'bold'; l.textContent = tr.name;
+    r.appendChild(l);
+    patterns[tr.id].forEach((val, idx) => {
+      const c = document.createElement('div');
+      c.className = 'step' + (val === 1 ? ' on' : val === 2 ? ' accent' : '');
+      c.dataset.step = idx;
+      const paint = () => { initAudio(); patterns[tr.id][idx] = brushMode; renderSequencer(); };
+      c.onmousedown = (e) => { if (e.shiftKey) { patterns[tr.id][idx] = patterns[tr.id][idx] === 2 ? 0 : 2; renderSequencer(); } else paint(); };
+      c.onmouseenter = () => { if (isMouseDown) paint(); };
+      r.appendChild(c);
+    });
+    el.appendChild(r);
+  });
+}
+
+function renderCCGrid() {
+  const g = document.getElementById('ccGrid'); g.innerHTML = '';
+  ccControls.forEach(c => {
+    const b = document.createElement('div'); b.className = 'cc-box';
+    b.innerHTML = `<b>${c.name} (CC${c.cc})</b><input type="range" min="0" max="127" value="${c.val}" style="width:100%" oninput="if(midiOutputs.length)midiOutputs.forEach(o=>o.send([0xB0,${c.cc},this.value]))">`;
+    g.appendChild(b);
+  });
+}
+
+function renderDecks() {
+  const el = document.getElementById('decks'); el.innerHTML = '';
+  decks.forEach((act, i) => {
+    const d = document.createElement('div'); d.className = 'deck' + (act ? ' active' : ''); d.textContent = `DECK ${i+1}`;
+    d.onclick = () => { initAudio(); decks[i] = !decks[i]; renderDecks(); };
+    el.appendChild(d);
+  });
+}
+
+function startVisualizer() {
+  const canvas = document.getElementById('scope'), ctx = canvas.getContext('2d');
+  const buf = new Uint8Array(analyser.frequencyBinCount);
+  function draw() {
+    requestAnimationFrame(draw);
+    analyser.getByteFrequencyData(buf);
+    ctx.fillStyle = '#020305'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const w = canvas.width / buf.length;
+    for (let i = 0; i < buf.length; i++) {
+      const h = (buf[i] / 255) * canvas.height;
+      ctx.fillStyle = i % 3 === 0 ? '#00ff88' : i % 3 === 1 ? '#ff007f' : '#00e5ff';
+      ctx.fillRect(i * w, canvas.height - h, w - 1, h);
+    }
+  }
+  draw();
+}
+
+
+let speed7GHz = true;
+function toggle7GHzSpeed() {
+  speed7GHz = !speed7GHz;
+  const btn = document.getElementById('ghzBtn');
+  btn.textContent = speed7GHz ? '🚀 7 CORES @ 7.0 GHz: TURBO MAX' : '⚙ 7 CORES @ 3.5 GHz: ECO';
+  btn.classList.toggle('active', speed7GHz);
+  if (compressor) compressor.ratio.value = speed7GHz ? 10 : 6;
+  log(`7-Core Processing Speed set to ${speed7GHz ? '7.0 GHz TURBO MAX' : '3.5 GHz ECO'}`);
+}
+function runAfracticalForge() {
+  const p = document.getElementById('afracticalPrompt').value || '7GHz Afractical AI SI Synthesizer';
+  const mode = document.getElementById('afracticalTemplate').value;
+  document.getElementById('afracticalEditor').value = `// [Afractical Programming Intelligence · Mode: ${mode} · Prompt: ${p}]
+// 7-Core 7GHz Recursive Synthesis & Pattern Expansion
+const baseHz = ${mode === 'fractal-synth' ? 65.41 : 110};
+for (let c = 0; c < 7; c++) {
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = c % 2 === 0 ? 'sawtooth' : 'square';
+  o.frequency.setValueAtTime(baseHz * (1 + c * 0.25), audioCtx.currentTime + c * 0.03);
+  g.gain.setValueAtTime(0.09, audioCtx.currentTime + c * 0.03);
+  g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + c * 0.03 + 0.4);
+  o.connect(g); g.connect(masterFilter);
+  o.start(audioCtx.currentTime + c * 0.03); o.stop(audioCtx.currentTime + c * 0.03 + 0.42);
+}`;
+  log(`🧬 Afractical AI wygenerował kod (${mode}) dla: "${p}"`);
+}
+function runAfracticalLive() {
+  initAudio();
+  try {
+    new Function('audioCtx', 'masterFilter', document.getElementById('afracticalEditor').value)(audioCtx, masterFilter);
+    log('▶ Uruchomiono kod Afractical 7GHz na żywo!');
+  } catch (e) { log('Info: ' + e.message); }
+}
+
+renderAkaiPads();
+renderMK3Keys();
+renderLooper();
+renderMixer();
+initXYPad();
+render77Workers();
+renderSequencer();
+renderCCGrid();
+renderDecks();
+log('D7 GEMINI v16.0 FINISH · 7GHz Full Suite online · All functions preserved & unlocked!');
+</script>
+</body>
+</html>

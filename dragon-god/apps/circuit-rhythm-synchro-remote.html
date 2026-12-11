@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DaX DJ 7 D — FULL SMART SYNCHRO REMOTE (Novation Circuit Rhythm Pro Edition)</title>
+<style>
+  :root {
+    --bg: #05070c;
+    --panel: #0b101b;
+    --panel2: #111827;
+    --border: #1f2937;
+    --green: #00ff88;
+    --cyan: #00e5ff;
+    --magenta: #ff007f;
+    --amber: #ffaa00;
+    --purple: #a855f7;
+    --red: #ff3b5c;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; user-select: none; }
+  body {
+    margin: 0;
+    padding: 10px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', Roboto, monospace;
+    font-size: 12px;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(90deg, #061822 0%, #1d092b 50%, #061d17 100%);
+    border: 1px solid var(--green);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    box-shadow: 0 0 24px rgba(0,255,136,0.2);
+  }
+  h1 { margin: 0; font-size: 15px; color: var(--green); letter-spacing: 1px; text-shadow: 0 0 10px rgba(0,255,136,0.6); }
+  .sub { font-size: 10px; color: var(--cyan); }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  button {
+    background: #121a29;
+    color: var(--green);
+    border: 1px solid var(--green);
+    border-radius: 5px;
+    padding: 6px 10px;
+    font-weight: 700;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.12s;
+  }
+  button:hover { background: var(--green); color: #000; }
+  button.active { background: var(--green); color: #000; box-shadow: 0 0 12px var(--green); }
+  button.cyan { border-color: var(--cyan); color: var(--cyan); }
+  button.cyan:hover, button.cyan.active { background: var(--cyan); color: #000; }
+  button.mag { border-color: var(--magenta); color: var(--magenta); }
+  button.mag:hover, button.mag.active { background: var(--magenta); color: #fff; }
+  button.amber { border-color: var(--amber); color: var(--amber); }
+  button.amber:hover, button.amber.active { background: var(--amber); color: #000; }
+  button.purple { border-color: var(--purple); color: var(--purple); }
+  button.purple:hover, button.purple.active { background: var(--purple); color: #fff; }
+  button.red { border-color: var(--red); color: var(--red); }
+  button.red:hover { background: var(--red); color: #fff; }
+  .badge {
+    padding: 4px 9px;
+    border-radius: 99px;
+    font-size: 10px;
+    font-weight: bold;
+    background: #0f172a;
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+  }
+  .badge.ok { border-color: var(--green); color: var(--green); }
+  .badge.warn { border-color: var(--amber); color: var(--amber); }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  .panel-title {
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--magenta);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 5px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .grid-main {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 1024px) { .grid-main { grid-template-columns: 1fr; } }
+
+  .tracks-8 {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+  }
+  .trk-card {
+    background: var(--panel2);
+    border: 1px solid #263244;
+    border-radius: 6px;
+    padding: 6px 4px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.1s;
+  }
+  .trk-card.selected { border-color: var(--cyan); box-shadow: 0 0 10px rgba(0,229,255,0.4); }
+  .trk-card.muted { opacity: 0.4; border-color: var(--red); }
+  .trk-card.solo { border-color: var(--amber); box-shadow: 0 0 10px rgba(255,170,0,0.4); }
+  .vu-bar { height: 6px; background: #030508; border-radius: 3px; overflow: hidden; margin: 4px 0; }
+  .vu-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--green), var(--amber), var(--magenta)); transition: width 0.05s; }
+  input[type="range"] { width: 100%; accent-color: var(--green); cursor: pointer; }
+
+  .macros-8 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .macro-box {
+    background: var(--panel2);
+    border: 1px solid #263244;
+    border-radius: 6px;
+    padding: 7px;
+    text-align: center;
+  }
+  .macro-val { font-size: 13px; font-weight: bold; color: var(--cyan); }
+
+  .pad-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+  }
+  .pad {
+    aspect-ratio: 1.2 / 1;
+    border-radius: 6px;
+    background: #131c2e;
+    border: 2px solid #2b3852;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.08s;
+    position: relative;
+  }
+  .pad:active, .pad.hit { transform: scale(0.94); filter: brightness(1.5); }
+  .pad.step-on { background: rgba(0,255,136,0.22); border-color: var(--green); color: var(--green); }
+  .pad.step-now { box-shadow: 0 0 14px var(--cyan); border-color: #fff !important; }
+  .pad.fx-active { background: rgba(255,0,127,0.3); border-color: var(--magenta); color: #fff; box-shadow: 0 0 12px var(--magenta); }
+
+  .agents-7 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 6px;
+  }
+  .agent-card {
+    background: var(--panel2);
+    border: 1px solid var(--purple);
+    border-radius: 6px;
+    padding: 7px;
+    font-size: 10px;
+  }
+  .agent-card.active { border-color: var(--green); box-shadow: 0 0 10px rgba(0,255,136,0.2); }
+
+  #telemetry {
+    height: 110px;
+    overflow-y: auto;
+    background: #020408;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 6px;
+    font-family: monospace;
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+  canvas { width: 100%; height: 64px; background: #020408; border: 1px solid var(--border); border-radius: 5px; display: block; }
+  select, input[type="number"] {
+    background: #060911;
+    color: var(--green);
+    border: 1px solid var(--border);
+    padding: 4px 7px;
+    border-radius: 4px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>DaX DJ 7 D · FULL SMART SYNCHRO REMOTE</h1>
+    <div class="sub">Novation Circuit Rhythm Bi-Directional USB-C MIDI (24 PPQN) · Smart Auto-Sync · 7 AI Remix Agents · 7-Core Synth</div>
+  </div>
+  <div class="row">
+    <span class="badge warn" id="midiStatus">USB-C MIDI: STANDBY</span>
+    <span class="badge ok" id="syncRoleBadge">CLOCK: MASTER PC -> NOVATION</span>
+    <span class="badge" id="clockLed">BAR 1 · STEP 1</span>
+  </div>
+  <div class="row">
+    <button id="btnPlay" onclick="togglePlay()">▶ PLAY SYNC</button>
+    <button class="red" onclick="panicStop()">■ PANIC</button>
+    <button class="cyan" onclick="connectUSB_MIDI()">🔌 CONNECT USB-C MIDI</button>
+    <button class="amber" onclick="toggleClockRole()">⇄ CLOCK: PC / NOVATION</button>
+    <button class="purple active" id="btnSmartSync" onclick="toggleSmartSync()">🤖 SMART AUTO-SYNCHRO: ON</button>
+    <label>BPM: <input type="number" id="bpmInput" value="132" min="60" max="200" style="width:58px" onchange="setBPM(this.value)"></label>
+    <button onclick="tapTempo()">TAP</button>
+  </div>
+</header>
+
+<div class="panel">
+  <div class="panel-title">
+    <span>MASTER AUDIO & USB-C MIDI REAL-TIME SPECTRUM + SMART SYNC ROUTER</span>
+    <div class="row">
+      <button class="cyan" onclick="sendFullStateToNovation()">📤 PUSH FULL STATE TO NOVATION</button>
+      <button class="mag" onclick="triggerSmartRemixDrop()">🔥 SMART AUTO-REMIX DROP</button>
+      <button onclick="exportSessionJSON()">💾 SAVE REMOTE SET (.JSON)</button>
+    </div>
+  </div>
+  <canvas id="scopeCanvas"></canvas>
+</div>
+
+<div class="grid-main">
+  <div>
+    <div class="panel">
+      <div class="panel-title">
+        <span>1. NOVATION CIRCUIT RHYTHM — 8 REMOTE SAMPLE TRACKS (CH 1–8)</span>
+        <span id="selectedTrackLabel" style="color:var(--cyan)">SELECTED: TRK 1 (KICK 909)</span>
+      </div>
+      <div class="tracks-8" id="tracksContainer"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>2. NOVATION 4x8 RGB SMART PAD MATRIX (32 PADS — BI-DIRECTIONAL MIDI)</span>
+        <div class="row">
+          <button class="active" id="modeSeq" onclick="setPadMode('seq')">STEP SEQUENCER</button>
+          <button class="cyan" id="modeTrig" onclick="setPadMode('trig')">LIVE PAD TRIGGER</button>
+          <button class="mag" id="modeFx" onclick="setPadMode('fx')">GRID FX (CC 46-52)</button>
+        </div>
+      </div>
+      <div class="pad-grid" id="padGrid"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="panel">
+      <div class="panel-title">
+        <span>3. SMART SYNCHRO MACRO DIALS (CC 21–28) & MASTER DJ FILTER (CH 16)</span>
+        <button class="amber" id="btnAutoLfo" onclick="toggleMacroAutoLFO()">⚡ AUTO-LFO MOD: OFF</button>
+      </div>
+      <div class="macros-8" id="macrosContainer"></div>
+      <div class="row" style="margin-top:10px; padding-top:8px; border-top:1px solid var(--border);">
+        <div style="flex:1">
+          <div style="font-size:10px; color:var(--amber)">MASTER DJ FILTER (CC 79): <span id="valMasterFilter">64</span></div>
+          <input type="range" min="0" max="127" value="64" oninput="setGlobalCC(79, this.value, 'valMasterFilter')">
+        </div>
+        <div style="flex:1">
+          <div style="font-size:10px; color:var(--magenta)">MASTER RESONANCE (CC 71): <span id="valMasterRes">20</span></div>
+          <input type="range" min="0" max="127" value="20" oninput="setGlobalCC(71, this.value, 'valMasterRes')">
+        </div>
+        <div style="flex:1">
+          <div style="font-size:10px; color:var(--cyan)">AUTO-REMIX CYCLE: <span id="valCycle">8 BARS</span></div>
+          <select id="cycleSelect" onchange="cycleBars = parseInt(this.value); document.getElementById('valCycle').innerText = cycleBars + ' BARS'">
+            <option value="4">4 BARS</option>
+            <option value="8" selected>8 BARS</option>
+            <option value="13">13 BARS</option>
+            <option value="16">16 BARS</option>
+            <option value="20">20 BARS</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>4. 7 AUTONOMOUS SMART DJ & SYNCHRO REMIX BOTS</span>
+        <button class="purple" onclick="mutateSmartPatterns()">🎲 AI MUTATE GROOVE</button>
+      </div>
+      <div class="agents-7" id="agentsContainer"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>5. BI-DIRECTIONAL USB-C MIDI & SMART SYNC TELEMETRY</span>
+        <button onclick="document.getElementById('telemetry').innerHTML=''">CLEAR LOG</button>
+      </div>
+      <div id="telemetry"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+let audioCtx = null, masterGain = null, masterFilter = null, analyser = null;
+let midiAccess = null, midiOutputs = [], midiInputs = [];
+let isPlaying = false, bpm = 132, currentStep = 0, currentBar = 1;
+let clockRole = 'MASTER_PC';
+let smartSyncOn = true, autoLfoOn = false, padMode = 'seq';
+let selectedTrack = 0, cycleBars = 8;
+let stepTimer = null, clock24Timer = null;
+let lastExtClockTime = 0, extTickCount = 0;
+
+const trackDefs = [
+  { name: 'KICK 909', ch: 1, note: 36, type: 'kick', vol: 0.9, mute: false, solo: false, steps: [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0] },
+  { name: 'SNARE MPC', ch: 2, note: 38, type: 'snare', vol: 0.8, mute: false, solo: false, steps: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0] },
+  { name: 'CH HAT', ch: 3, note: 42, type: 'hat', vol: 0.7, mute: false, solo: false, steps: [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0] },
+  { name: 'OH HAT', ch: 4, note: 46, type: 'ohat', vol: 0.65, mute: false, solo: false, steps: [0,0,0,0, 0,0,0,1, 0,0,0,0, 0,0,0,1] },
+  { name: 'ACID 303', ch: 5, note: 48, type: 'bass303', vol: 0.85, mute: false, solo: false, steps: [1,0,1,0, 0,1,0,1, 1,0,1,0, 0,1,1,0] },
+  { name: 'JUPITER STAB', ch: 6, note: 60, type: 'stab', vol: 0.75, mute: false, solo: false, steps: [0,0,0,1, 0,0,0,0, 0,0,1,0, 0,0,0,0] },
+  { name: 'PERC FM', ch: 7, note: 50, type: 'perc', vol: 0.7, mute: false, solo: false, steps: [0,1,0,0, 0,0,1,0, 0,1,0,1, 0,0,0,0] },
+  { name: 'DRAGON FX', ch: 8, note: 64, type: 'fx', vol: 0.65, mute: false, solo: false, steps: [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0] }
+];
+
+const macroDefs = [
+  { name: 'TUNE / PITCH', cc: 21, val: 64 },
+  { name: 'SAMPLE START', cc: 22, val: 0 },
+  { name: 'DECAY / LEN', cc: 23, val: 95 },
+  { name: 'SLOPE / ENV', cc: 24, val: 64 },
+  { name: 'DISTORTION', cc: 25, val: 15 },
+  { name: 'HP FILTER', cc: 26, val: 0 },
+  { name: 'LP FILTER', cc: 27, val: 115 },
+  { name: 'RESONANCE', cc: 28, val: 30 }
+];
+
+const gridFxDefs = [
+  { name: 'BEAT RPT 1/4', cc: 46, val: 127 },
+  { name: 'BEAT RPT 1/8', cc: 46, val: 90 },
+  { name: 'BEAT RPT 1/16', cc: 46, val: 120 },
+  { name: 'REVERSER', cc: 47, val: 127 },
+  { name: 'GATOR 1/8', cc: 48, val: 100 },
+  { name: 'GATOR 1/16', cc: 48, val: 127 },
+  { name: 'AUTO FILTER', cc: 49, val: 110 },
+  { name: 'DIGITISER', cc: 50, val: 95 },
+  { name: 'PHASER SWEEP', cc: 51, val: 115 },
+  { name: 'VINYL SIM', cc: 52, val: 85 },
+  { name: 'TAPE STOP', cc: 47, val: 64 },
+  { name: 'ACID BOOST', cc: 28, val: 118 },
+  { name: 'SUB DROP', cc: 21, val: 24 },
+  { name: 'HIGH RISE', cc: 26, val: 95 },
+  { name: 'DUB DELAY', cc: 32, val: 110 },
+  { name: 'RESET FX', cc: 46, val: 0 }
+];
+
+const aiBots = [
+  { name: 'BOT 1: CLOCK GUARD', role: '24 PPQN Drift & Jitter Lock', on: true },
+  { name: 'BOT 2: ACID 303 AI', role: 'Resonance & Cutoff Morph', on: true },
+  { name: 'BOT 3: EUCLID DRUM', role: 'Smart Fill Generator', on: true },
+  { name: 'BOT 4: CYCLE RISER', role: '4/8/13/16/20-Bar Build', on: true },
+  { name: 'BOT 5: GRID FX DJ', role: 'Auto Beat-Repeat & Gator', on: true },
+  { name: 'BOT 6: MIDI ECHO FIX', role: 'Anti-Loop Feedback Shield', on: true },
+  { name: 'BOT 7: DRAGON DROP', role: 'Full Arrangement Dropper', on: true }
+];
+
+function logMsg(msg, color = '#94a3b8') {
+  const el = document.getElementById('telemetry');
+  const t = new Date().toLocaleTimeString();
+  el.innerHTML += `<div style="color:${color}">[${t}] ${msg}</div>`;
+  el.scrollTop = el.scrollHeight;
+}
+
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    masterFilter = audioCtx.createBiquadFilter();
+    masterFilter.type = 'lowpass';
+    masterFilter.frequency.value = 18000;
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = 0.85;
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 256;
+
+    masterFilter.connect(masterGain);
+    masterGain.connect(analyser);
+    analyser.connect(audioCtx.destination);
+    drawScope();
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function triggerSynthSound(trkIdx, velocity = 1.0) {
+  initAudio();
+  const trk = trackDefs[trkIdx];
+  const anySolo = trackDefs.some(t => t.solo);
+  if (trk.mute || (anySolo && !trk.solo)) return;
+
+  const now = audioCtx.currentTime;
+  const gain = audioCtx.createGain();
+  const vol = trk.vol * velocity;
+  const tuneRatio = Math.pow(2, (macroDefs[0].val - 64) / 32);
+
+  if (trk.type === 'kick') {
+    const osc = audioCtx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(145 * tuneRatio, now);
+    osc.frequency.exponentialRampToValueAtTime(38 * tuneRatio, now + 0.14);
+    gain.gain.setValueAtTime(vol * 1.1, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+    osc.connect(gain); gain.connect(masterFilter);
+    osc.start(now); osc.stop(now + 0.33);
+  } else if (trk.type === 'snare') {
+    const osc = audioCtx.createOscillator();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(185 * tuneRatio, now);
+    osc.frequency.exponentialRampToValueAtTime(75, now + 0.12);
+    gain.gain.setValueAtTime(vol * 0.8, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+    osc.connect(gain); gain.connect(masterFilter);
+    osc.start(now); osc.stop(now + 0.19);
+  } else if (trk.type === 'hat' || trk.type === 'ohat') {
+    const dur = trk.type === 'ohat' ? 0.22 : 0.055;
+    const bufferSize = audioCtx.sampleRate * dur;
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = buffer;
+    const hp = audioCtx.createBiquadFilter();
+    hp.type = 'highpass'; hp.frequency.value = 7500;
+    gain.gain.setValueAtTime(vol * 0.45, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    noise.connect(hp); hp.connect(gain); gain.connect(masterFilter);
+    noise.start(now);
+  } else if (trk.type === 'bass303') {
+    const osc = audioCtx.createOscillator();
+    osc.type = 'sawtooth';
+    const notes = [55, 55, 65.41, 73.42, 55, 82.41, 49, 55];
+    const freq = notes[(currentStep + trkIdx) % notes.length] * tuneRatio;
+    osc.frequency.setValueAtTime(freq, now);
+    const flt = audioCtx.createBiquadFilter();
+    flt.type = 'lowpass';
+    flt.Q.value = 4 + (macroDefs[7].val / 127) * 18;
+    const cutoff = 180 + (macroDefs[6].val / 127) * 3200;
+    flt.frequency.setValueAtTime(cutoff * 1.8, now);
+    flt.frequency.exponentialRampToValueAtTime(cutoff * 0.4, now + 0.18);
+    gain.gain.setValueAtTime(vol * 0.7, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+    osc.connect(flt); flt.connect(gain); gain.connect(masterFilter);
+    osc.start(now); osc.stop(now + 0.23);
+  } else {
+    const osc = audioCtx.createOscillator();
+    osc.type = trk.type === 'stab' ? 'sawtooth' : 'square';
+    osc.frequency.setValueAtTime((trk.type === 'stab' ? 220 : 440) * tuneRatio, now);
+    gain.gain.setValueAtTime(vol * 0.45, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+    osc.connect(gain); gain.connect(masterFilter);
+    osc.start(now); osc.stop(now + 0.21);
+  }
+
+  const vu = document.getElementById('vu_' + trkIdx);
+  if (vu) {
+    vu.style.width = '95%';
+    setTimeout(() => { if (vu) vu.style.width = '12%'; }, 90);
+  }
+}
+
+async function connectUSB_MIDI() {
+  if (!navigator.requestMIDIAccess) {
+    logMsg('Web MIDI API nie jest wspierane w tej przeglądarce. Użyj Chrome lub Edge.', '#ff3b5c');
+    return;
+  }
+  try {
+    midiAccess = await navigator.requestMIDIAccess({ sysex: false });
+    refreshMIDIPorts();
+    midiAccess.onstatechange = refreshMIDIPorts;
+  } catch (err) {
+    logMsg('Błąd dostępu MIDI: ' + err.message, '#ff3b5c');
+  }
+}
+
+function refreshMIDIPorts() {
+  midiOutputs = Array.from(midiAccess.outputs.values());
+  midiInputs = Array.from(midiAccess.inputs.values());
+  const statusEl = document.getElementById('midiStatus');
+
+  if (midiOutputs.length > 0 || midiInputs.length > 0) {
+    const devName = (midiOutputs[0]?.name || midiInputs[0]?.name || 'USB-C MIDI');
+    statusEl.innerText = `USB-C MIDI: ${devName.toUpperCase()} (${midiInputs.length} IN / ${midiOutputs.length} OUT)`;
+    statusEl.className = 'badge ok';
+    logMsg(`Połączono USB-C MIDI: ${devName}`, '#00ff88');
+  } else {
+    statusEl.innerText = 'USB-C MIDI: BRAK URZĄDZENIA';
+    statusEl.className = 'badge warn';
+  }
+
+  midiInputs.forEach(input => {
+    input.onmidimessage = handleIncomingMIDI;
+  });
+}
+
+function sendMIDI(bytes) {
+  midiOutputs.forEach(out => {
+    try { out.send(bytes); } catch (e) {}
+  });
+}
+
+function handleIncomingMIDI(msg) {
+  const [status, data1, data2] = msg.data;
+
+  if (status === 0xF8) {
+    if (clockRole === 'SLAVE_NOVATION') {
+      extTickCount++;
+      const now = performance.now();
+      if (extTickCount % 24 === 0 && lastExtClockTime > 0) {
+        const beatMs = now - lastExtClockTime;
+        const calcBpm = Math.round(60000 / beatMs);
+        if (calcBpm >= 60 && calcBpm <= 200) {
+          bpm = calcBpm;
+          document.getElementById('bpmInput').value = bpm;
+        }
+      }
+      if (extTickCount % 24 === 0) lastExtClockTime = now;
+      if (extTickCount % 6 === 0) advanceStep(false);
+    }
+    return;
+  }
+  if (status === 0xFA) {
+    if (clockRole === 'SLAVE_NOVATION') {
+      isPlaying = true; currentStep = 0; currentBar = 1; extTickCount = 0;
+      document.getElementById('btnPlay').classList.add('active');
+      logMsg('RX MIDI START z Novation Circuit Rhythm', '#00e5ff');
+    }
+    return;
+  }
+  if (status === 0xFC) {
+    if (clockRole === 'SLAVE_NOVATION') {
+      isPlaying = false;
+      document.getElementById('btnPlay').classList.remove('active');
+      logMsg('RX MIDI STOP z Novation Circuit Rhythm', '#ffaa00');
+    }
+    return;
+  }
+
+  const cmd = status & 0xF0;
+  const ch = (status & 0x0F) + 1;
+
+  if (cmd === 0x90 && data2 > 0 && ch >= 1 && ch <= 8) {
+    const trkIdx = ch - 1;
+    selectTrack(trkIdx);
+    triggerSynthSound(trkIdx, data2 / 127);
+    logMsg(`RX PAD HIT -> Ch ${ch} (${trackDefs[trkIdx].name}) Vel:${data2}`, '#00ff88');
+  }
+
+  if (cmd === 0xB0) {
+    const mIdx = macroDefs.findIndex(m => m.cc === data1);
+    if (mIdx !== -1) {
+      macroDefs[mIdx].val = data2;
+      renderMacros();
+      logMsg(`RX MACRO CC ${data1} (${macroDefs[mIdx].name}) -> ${data2}`, '#00e5ff');
+    } else if (data1 === 79) {
+      setGlobalCC(79, data2, 'valMasterFilter', false);
+    }
+  }
+}
+
+function togglePlay() {
+  initAudio();
+  isPlaying = !isPlaying;
+  const btn = document.getElementById('btnPlay');
+  if (isPlaying) {
+    btn.classList.add('active');
+    currentStep = 0;
+    currentBar = 1;
+    if (clockRole === 'MASTER_PC') {
+      sendMIDI([0xFA]);
+      startMasterClocks();
+    }
+    logMsg(`START TRANSPORTU (${clockRole} @ ${bpm} BPM)`, '#00ff88');
+  } else {
+    btn.classList.remove('active');
+    stopMasterClocks();
+    if (clockRole === 'MASTER_PC') sendMIDI([0xFC]);
+    logMsg('ZATRZYMANO TRANSPORT', '#ffaa00');
+  }
+}
+
+function panicStop() {
+  isPlaying = false;
+  stopMasterClocks();
+  document.getElementById('btnPlay').classList.remove('active');
+  sendMIDI([0xFC]);
+  for (let ch = 0; ch < 16; ch++) sendMIDI([0xB0 + ch, 123, 0]);
+  logMsg('PANIC: WYŁĄCZONO WSZYSTKIE NUTY I ZEGAR MIDI', '#ff3b5c');
+}
+
+function startMasterClocks() {
+  stopMasterClocks();
+  const stepMs = (60 / bpm / 4) * 1000;
+  const tick24Ms = (60 / bpm / 24) * 1000;
+
+  stepTimer = setInterval(() => advanceStep(true), stepMs);
+  clock24Timer = setInterval(() => {
+    if (clockRole === 'MASTER_PC') sendMIDI([0xF8]);
+  }, tick24Ms);
+}
+
+function stopMasterClocks() {
+  clearInterval(stepTimer);
+  clearInterval(clock24Timer);
+}
+
+function setBPM(val) {
+  bpm = Math.max(60, Math.min(200, parseInt(val) || 132));
+  document.getElementById('bpmInput').value = bpm;
+  if (isPlaying && clockRole === 'MASTER_PC') startMasterClocks();
+}
+
+let tapTimes = [];
+function tapTempo() {
+  const now = performance.now();
+  tapTimes.push(now);
+  if (tapTimes.length > 4) tapTimes.shift();
+  if (tapTimes.length >= 2) {
+    let sum = 0;
+    for (let i = 1; i < tapTimes.length; i++) sum += tapTimes[i] - tapTimes[i - 1];
+    setBPM(Math.round(60000 / (sum / (tapTimes.length - 1))));
+  }
+}
+
+function toggleClockRole() {
+  clockRole = clockRole === 'MASTER_PC' ? 'SLAVE_NOVATION' : 'MASTER_PC';
+  document.getElementById('syncRoleBadge').innerText =
+    clockRole === 'MASTER_PC' ? 'CLOCK: MASTER PC -> NOVATION' : 'CLOCK: SLAVE <- NOVATION RX';
+  logMsg('Zmieniono tryb zegara na: ' + clockRole, '#ffaa00');
+  if (isPlaying) {
+    if (clockRole === 'MASTER_PC') startMasterClocks();
+    else stopMasterClocks();
+  }
+}
+
+function advanceStep(sendNotesOut) {
+  document.getElementById('clockLed').innerText = `BAR ${currentBar} · STEP ${currentStep + 1}`;
+
+  trackDefs.forEach((trk, idx) => {
+    if (trk.steps[currentStep]) {
+      triggerSynthSound(idx, 1.0);
+      if (sendNotesOut && smartSyncOn) {
+        const statusOn = 0x90 + (trk.ch - 1);
+        const statusOff = 0x80 + (trk.ch - 1);
+        sendMIDI([statusOn, trk.note, 110]);
+        setTimeout(() => sendMIDI([statusOff, trk.note, 0]), 80);
+      }
+    }
+  });
+
+  if (autoLfoOn) {
+    const lfoVal = Math.round(64 + 52 * Math.sin((currentStep / 16) * Math.PI * 2));
+    macroDefs[6].val = lfoVal;
+    sendMIDI([0xB0 + trackDefs[selectedTrack].ch - 1, 27, lfoVal]);
+    renderMacros();
+  }
+
+  if (smartSyncOn && currentStep === 0 && currentBar % cycleBars === 0) {
+    triggerSmartRemixDrop();
+  }
+
+  if (padMode === 'seq') highlightSeqStep(currentStep);
+
+  currentStep++;
+  if (currentStep >= 16) {
+    currentStep = 0;
+    currentBar++;
+  }
+}
+
+function toggleSmartSync() {
+  smartSyncOn = !smartSyncOn;
+  const btn = document.getElementById('btnSmartSync');
+  btn.innerText = `🤖 SMART AUTO-SYNCHRO: ${smartSyncOn ? 'ON' : 'OFF'}`;
+  btn.classList.toggle('active', smartSyncOn);
+}
+
+function toggleMacroAutoLFO() {
+  autoLfoOn = !autoLfoOn;
+  const btn = document.getElementById('btnAutoLfo');
+  btn.innerText = `⚡ AUTO-LFO MOD: ${autoLfoOn ? 'ON' : 'OFF'}`;
+  btn.classList.toggle('active', autoLfoOn);
+}
+
+function triggerSmartRemixDrop() {
+  logMsg(`🔥 SMART REMIX CYCLE (${cycleBars} BARS): Mutacja Acid & Grid FX!`, '#ff007f');
+  sendMIDI([0xBF, 46, 120]);
+  setTimeout(() => sendMIDI([0xBF, 46, 0]), 450);
+  mutateSmartPatterns();
+}
+
+function mutateSmartPatterns() {
+  [2, 4, 6].forEach(idx => {
+    trackDefs[idx].steps = trackDefs[idx].steps.map((_, s) => (s % 4 === 0 ? 1 : (Math.random() > 0.68 ? 1 : 0)));
+  });
+  if (padMode === 'seq') renderPads();
+  logMsg('Boty AI zmutowały groove hi-hatów, basu 303 oraz perkusji.', '#a855f7');
+}
+
+function setGlobalCC(cc, val, labelId, sendOut = true) {
+  val = parseInt(val);
+  document.getElementById(labelId).innerText = val;
+  if (sendOut) sendMIDI([0xBF, cc, val]);
+  if (cc === 79 && masterFilter) {
+    masterFilter.frequency.value = 120 + Math.pow(val / 127, 2) * 18000;
+  }
+  if (cc === 71 && masterFilter) {
+    masterFilter.Q.value = (val / 127) * 18;
+  }
+}
+
+function sendFullStateToNovation() {
+  trackDefs.forEach(trk => {
+    sendMIDI([0xB0 + (trk.ch - 1), 7, Math.round(trk.vol * 127)]);
+  });
+  macroDefs.forEach(m => {
+    sendMIDI([0xB0 + (trackDefs[selectedTrack].ch - 1), m.cc, m.val]);
+  });
+  logMsg('Wysłano poziomy 8 ścieżek oraz Macro CC 21–28 do Novation Circuit Rhythm.', '#00e5ff');
+}
+
+function selectTrack(idx) {
+  selectedTrack = idx;
+  document.getElementById('selectedTrackLabel').innerText = `SELECTED: TRK ${idx + 1} (${trackDefs[idx].name})`;
+  renderTracks();
+  if (padMode === 'seq') renderPads();
+}
+
+function renderTracks() {
+  const c = document.getElementById('tracksContainer');
+  c.innerHTML = trackDefs.map((t, i) => `
+    <div class="trk-card ${selectedTrack === i ? 'selected' : ''} ${t.mute ? 'muted' : ''} ${t.solo ? 'solo' : ''}" onclick="selectTrack(${i})">
+      <div style="font-weight:bold; color:var(--cyan); font-size:10px;">TRK ${i+1}</div>
+      <div style="font-size:9px; color:#fff; margin-bottom:3px;">${t.name}</div>
+      <div class="vu-bar"><div class="vu-fill" id="vu_${i}"></div></div>
+      <input type="range" min="0" max="1" step="0.05" value="${t.vol}" onclick="event.stopPropagation()"
+        oninput="trackDefs[${i}].vol=parseFloat(this.value); sendMIDI([0xB0+${t.ch-1}, 7, Math.round(this.value*127)])">
+      <div class="row" style="justify-content:center; margin-top:4px; gap:3px;">
+        <button style="padding:2px 5px; font-size:9px" class="${t.mute ? 'red' : ''}" onclick="event.stopPropagation(); trackDefs[${i}].mute=!trackDefs[${i}].mute; renderTracks()">M</button>
+        <button style="padding:2px 5px; font-size:9px" class="${t.solo ? 'amber' : ''}" onclick="event.stopPropagation(); trackDefs[${i}].solo=!trackDefs[${i}].solo; renderTracks()">S</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderMacros() {
+  const c = document.getElementById('macrosContainer');
+  c.innerHTML = macroDefs.map((m, i) => `
+    <div class="macro-box">
+      <div style="font-size:9px; color:var(--muted)">${m.name}</div>
+      <div class="macro-val">${m.val} <span style="font-size:9px; color:var(--amber)">(CC${m.cc})</span></div>
+      <input type="range" min="0" max="127" value="${m.val}" oninput="updateMacro(${i}, this.value)">
+    </div>
+  `).join('');
+}
+
+function updateMacro(idx, val) {
+  val = parseInt(val);
+  macroDefs[idx].val = val;
+  renderMacros();
+  const ch = trackDefs[selectedTrack].ch - 1;
+  sendMIDI([0xB0 + ch, macroDefs[idx].cc, val]);
+}
+
+function setPadMode(mode) {
+  padMode = mode;
+  ['modeSeq', 'modeTrig', 'modeFx'].forEach(id => document.getElementById(id).classList.remove('active'));
+  if (mode === 'seq') document.getElementById('modeSeq').classList.add('active');
+  if (mode === 'trig') document.getElementById('modeTrig').classList.add('active');
+  if (mode === 'fx') document.getElementById('modeFx').classList.add('active');
+  renderPads();
+}
+
+function renderPads() {
+  const grid = document.getElementById('padGrid');
+  let html = '';
+  for (let i = 0; i < 32; i++) {
+    if (padMode === 'seq') {
+      if (i < 16) {
+        const on = trackDefs[selectedTrack].steps[i];
+        html += `<div class="pad ${on ? 'step-on' : ''}" id="pad_${i}" onclick="toggleStep(${i})">
+          <span>STEP ${i + 1}</span>
+          <span style="font-size:8px; opacity:0.7">${on ? 'ON' : '---'}</span>
+        </div>`;
+      } else {
+        const fx = gridFxDefs[i - 16];
+        html += `<div class="pad" id="pad_${i}" onmousedown="fireGridFX(${i - 16}, true)" onmouseup="fireGridFX(${i - 16}, false)">
+          <span style="color:var(--magenta); font-size:9px;">${fx.name}</span>
+          <span style="font-size:8px; color:var(--muted)">CC ${fx.cc}</span>
+        </div>`;
+      }
+    } else if (padMode === 'trig') {
+      const trkIdx = i % 8;
+      const vel = Math.round(((Math.floor(i / 8) + 1) / 4) * 127);
+      html += `<div class="pad" onclick="triggerSynthSound(${trkIdx}, ${vel/127}); sendMIDI([0x90+${trkIdx}, ${trackDefs[trkIdx].note}, ${vel}])">
+        <span style="color:var(--cyan)">${trackDefs[trkIdx].name}</span>
+        <span style="font-size:8px; color:var(--green)">VEL ${vel}</span>
+      </div>`;
+    } else {
+      const fx = gridFxDefs[i % 16];
+      html += `<div class="pad" id="pad_${i}" onmousedown="fireGridFX(${i % 16}, true)" onmouseup="fireGridFX(${i % 16}, false)">
+        <span style="color:var(--magenta)">${fx.name}</span>
+        <span style="font-size:8px;">CH16 CC${fx.cc}</span>
+      </div>`;
+    }
+  }
+  grid.innerHTML = html;
+}
+
+function toggleStep(stepIdx) {
+  trackDefs[selectedTrack].steps[stepIdx] = trackDefs[selectedTrack].steps[stepIdx] ? 0 : 1;
+  renderPads();
+}
+
+function highlightSeqStep(stepIdx) {
+  for (let i = 0; i < 16; i++) {
+    const p = document.getElementById('pad_' + i);
+    if (p) p.classList.toggle('step-now', i === stepIdx);
+  }
+}
+
+function fireGridFX(fxIdx, active) {
+  const fx = gridFxDefs[fxIdx];
+  const val = active ? fx.val : 0;
+  sendMIDI([0xBF, fx.cc, val]);
+  if (active) logMsg(`TX GRID FX: ${fx.name} (Ch 16 CC ${fx.cc} = ${val})`, '#ff007f');
+}
+
+function renderAgents() {
+  const c = document.getElementById('agentsContainer');
+  c.innerHTML = aiBots.map((b, i) => `
+    <div class="agent-card ${b.on ? 'active' : ''}" onclick="aiBots[${i}].on=!aiBots[${i}].on; renderAgents()" style="cursor:pointer">
+      <div style="font-weight:bold; color:${b.on ? 'var(--green)' : 'var(--muted)'}">${b.name}</div>
+      <div style="color:var(--cyan); font-size:9px; margin-top:2px;">${b.role}</div>
+      <div style="margin-top:4px; font-size:9px; color:${b.on ? '#00ff88' : '#ff3b5c'}">[${b.on ? 'ACTIVE' : 'STANDBY'}]</div>
+    </div>
+  `).join('');
+}
+
+function drawScope() {
+  const canvas = document.getElementById('scopeCanvas');
+  const ctx = canvas.getContext('2d');
+  const data = new Uint8Array(analyser.frequencyBinCount);
+  function frame() {
+    requestAnimationFrame(frame);
+    analyser.getByteFrequencyData(data);
+    ctx.fillStyle = '#020408';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const barW = (canvas.width / data.length) * 2.2;
+    for (let i = 0; i < data.length; i++) {
+      const h = (data[i] / 255) * canvas.height;
+      ctx.fillStyle = i % 2 === 0 ? '#00ff88' : '#00e5ff';
+      ctx.fillRect(i * barW, canvas.height - h, barW - 1, h);
+    }
+  }
+  frame();
+}
+
+function exportSessionJSON() {
+  const payload = { app: 'DaX DJ 7 D Full Smart Synchro Remote', bpm, clockRole, trackDefs, macroDefs };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'DaX_DJ_7D_Smart_Synchro_Remote.json';
+  a.click();
+  logMsg('Wyeksportowano sesję Remote JSON.', '#00ff88');
+}
+
+renderTracks();
+renderMacros();
+renderPads();
+renderAgents();
+logMsg('DaX DJ 7 D Full Smart Synchro Remote gotowy. Kliknij CONNECT USB-C MIDI, aby połączyć Novation Circuit Rhythm.', '#00e5ff');
+</script>
+</body>
+</html>

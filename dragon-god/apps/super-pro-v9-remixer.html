@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="pl"><head>
+<meta charset="UTF-8">
+<title>DaX DJ 7 D · SUPER PRO v9.0 · MP3 Loop Remixer, 8-Track Looper, 7 AI Brains &amp; USB-C</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #030406;
+    --panel: #090c11;
+    --panel-alt: #0d121a;
+    --border: #1e293b;
+    --neon-green: #00ff88;
+    --neon-magenta: #ff007f;
+    --neon-cyan: #00e5ff;
+    --neon-amber: #ffaa00;
+    --neon-purple: #b537f2;
+    --text: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Courier New', monospace;
+    margin: 0;
+    padding: 10px;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--neon-green);
+    background: linear-gradient(90deg, #061215 0%, #14081e 50%, #071310 100%);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    box-shadow: 0 0 24px rgba(0, 255, 136, 0.22);
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.2em;
+    color: var(--neon-green);
+    text-shadow: 0 0 12px rgba(0, 255, 136, 0.7);
+  }
+  .sub { font-size: 11px; color: var(--neon-cyan); margin-top: 3px; }
+  .panel {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    padding: 11px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+  .panel h3 {
+    margin: 0 0 9px 0;
+    font-size: 12px;
+    color: var(--neon-magenta);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 5px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 8px; }
+  button, .file-btn {
+    background: #111622;
+    color: var(--neon-green);
+    border: 1px solid var(--neon-green);
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 11px;
+    transition: 0.12s;
+    display: inline-block;
+  }
+  button:hover, .file-btn:hover { background: var(--neon-green); color: #000; }
+  button.active { background: var(--neon-green); color: #000; box-shadow: 0 0 12px var(--neon-green); }
+  button.mag { border-color: var(--neon-magenta); color: var(--neon-magenta); }
+  button.mag:hover, button.mag.active { background: var(--neon-magenta); color: #fff; }
+  button.cyan, .file-btn.cyan { border-color: var(--neon-cyan); color: var(--neon-cyan); }
+  button.cyan:hover, button.cyan.active, .file-btn.cyan:hover { background: var(--neon-cyan); color: #000; }
+  button.amber { border-color: var(--neon-amber); color: var(--neon-amber); }
+  button.amber:hover, button.amber.active { background: var(--neon-amber); color: #000; }
+  button.purple { border-color: var(--neon-purple); color: var(--neon-purple); }
+  button.purple:hover, button.purple.active { background: var(--neon-purple); color: #fff; }
+  select, input[type="number"], input[type="text"] {
+    background: #06080c;
+    color: var(--neon-green);
+    border: 1px solid var(--border);
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 11px;
+  }
+  input[type="range"] { accent-color: var(--neon-green); cursor: pointer; }
+  canvas {
+    width: 100%;
+    height: 80px;
+    background: #020305;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    display: block;
+  }
+  .badge {
+    padding: 3px 9px;
+    border-radius: 99px;
+    font-size: 10px;
+    background: #111827;
+    border: 1px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+  }
+  .brains-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 8px;
+  }
+  .brain-card {
+    background: var(--panel-alt);
+    border: 1px solid var(--neon-purple);
+    border-radius: 5px;
+    padding: 8px;
+    font-size: 11px;
+  }
+  .brain-card.working {
+    border-color: var(--neon-green);
+    box-shadow: 0 0 12px rgba(0, 255, 136, 0.25);
+  }
+  .brain-title { font-weight: bold; color: var(--neon-cyan); margin-bottom: 2px; }
+  .brain-role { color: #94a3b8; font-size: 10px; margin-bottom: 5px; }
+  .brain-stat { font-size: 10px; color: var(--neon-green); }
+  .pro-split {
+    display: grid;
+    grid-template-columns: 1fr 240px;
+    gap: 10px;
+  }
+  @media (max-width: 820px) { .pro-split { grid-template-columns: 1fr; } }
+  .mixer-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+  }
+  .ch-strip {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 6px 4px;
+    text-align: center;
+    font-size: 10px;
+  }
+  .ch-strip.muted { opacity: 0.45; border-color: #ef4444; }
+  .ch-strip.soloed { border-color: var(--neon-amber); box-shadow: 0 0 8px rgba(255,170,0,0.35); }
+  .xy-pad {
+    width: 100%;
+    height: 175px;
+    background: radial-gradient(circle at center, #0f172a 0%, #020305 100%);
+    border: 1px solid var(--neon-cyan);
+    border-radius: 6px;
+    position: relative;
+    cursor: crosshair;
+    overflow: hidden;
+  }
+  .xy-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--neon-magenta);
+    border: 2px solid #fff;
+    box-shadow: 0 0 12px var(--neon-magenta);
+    position: absolute;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    left: 75%;
+    top: 30%;
+  }
+  .looper-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+  }
+  .loop-slot {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 7px 5px;
+    text-align: center;
+    font-size: 10px;
+  }
+  .loop-slot.rec { border-color: var(--neon-magenta); box-shadow: 0 0 10px rgba(255,0,127,0.4); }
+  .loop-slot.play { border-color: var(--neon-green); box-shadow: 0 0 10px rgba(0,255,136,0.3); }
+  .seq-row {
+    display: grid;
+    grid-template-columns: 120px repeat(16, 1fr);
+    gap: 3px;
+    margin-bottom: 4px;
+    align-items: center;
+  }
+  .step {
+    height: 24px;
+    background: #131924;
+    border: 1px solid #232d3f;
+    border-radius: 2px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .step.on { background: var(--neon-green); border-color: #fff; }
+  .step.accent { background: var(--neon-magenta); border-color: #fff; }
+  .step.now { outline: 2px solid var(--neon-cyan); }
+  .pads-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+  }
+  .mpc-pad {
+    background: #101622;
+    border: 1px solid var(--neon-amber);
+    color: var(--neon-amber);
+    padding: 11px 4px;
+    text-align: center;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+  }
+  .mpc-pad:active, .mpc-pad.hit {
+    background: var(--neon-amber);
+    color: #000;
+    box-shadow: 0 0 14px var(--neon-amber);
+  }
+  .cc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+    gap: 7px;
+  }
+  .cc-box {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    padding: 7px;
+    border-radius: 4px;
+    font-size: 11px;
+  }
+  .cc-box.auto-lfo { border-color: var(--neon-amber); box-shadow: inset 0 0 8px rgba(255, 170, 0, 0.25); }
+  .decks {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+  }
+  .deck {
+    background: #090c12;
+    border: 1px solid var(--border);
+    padding: 5px 3px;
+    text-align: center;
+    font-size: 10px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  .deck.active { border-color: var(--neon-cyan); background: rgba(0, 229, 255, 0.14); color: var(--neon-cyan); }
+  #log {
+    height: 115px;
+    overflow-y: auto;
+    background: #020305;
+    border: 1px solid var(--border);
+    padding: 8px;
+    font-size: 11px;
+    color: #94a3b8;
+  }
+  #codeSandbox {
+    width: 100%;
+    height: 75px;
+    background: #030508;
+    color: #00ff88;
+    border: 1px solid var(--neon-purple);
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    padding: 6px;
+    border-radius: 4px;
+    margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>DRAGON X · SUPER PRO STUDIO D7 (v9.0 ULTIMATE)</h1>
+    <div class="sub">MP3/WAV Loop Remixer · 8-Track Live Looper · 4/8/13/16/20 Bar FX · 7 AI Brains · USB-C Circuit Rhythm</div>
+  </div>
+  <div class="row" style="margin:0">
+    <span class="badge" id="healthBadge">v9.0 PRO · 100% HEALED</span>
+    <span class="badge" id="usbStatus">USB-C LINKED: Circuit Rhythm</span>
+    <span class="badge" id="status">PRO v9 LIVE · 92 BPM</span>
+  </div>
+</header>
+
+<div class="panel">
+  <h3>1. Master Transport, MP3/WAV Loop Remixer &amp; True 16-Bit WAV Recorder</h3>
+  <div class="row">
+    <button id="playBtn" onclick="togglePlay()" class="active">⏸ PAUSE ENGINE</button>
+    <button class="mag" onclick="stopAll()">■ STOP / PANIC</button>
+    <button class="cyan" onclick="connectUSBMIDI()">🔌 CONNECT USB-C MIDI</button>
+    <button id="clockModeBtn" class="amber" onclick="toggleClockDirection()">⏱ CLOCK: MASTER (OUT)</button>
+    <button id="recBtn" class="mag" onclick="toggleTrueWAVRecording()">⏺ REC TRUE WAV (48kHz)</button>
+    <label>BPM: <input id="bpm" type="number" value="128" min="40" max="240" onchange="updateBPM()"></label>
+    <button onclick="tapTempo()">👆 TAP TEMPO</button>
+    <label>SWING: <input id="swing" type="range" min="0" max="50" value="0" style="width:65px"></label>
+    <select id="genreSelect" onchange="applyGenrePreset(this.value)">
+      <option value="techno-minimal">Techno Minimal (128)</option>
+      <option value="acid-303">Acid 303 Rave (136)</option>
+      <option value="grok-cyber">Grok Cyber-Break (142)</option>
+      <option value="hiphop">HipHop BoomBap (92)</option>
+      <option value="polish-rap">Polish Rap / Trap (140)</option>
+      <option value="reggae-rasta">Reggae / Dub (78)</option>
+    </select>
+  </div>
+  <div class="row" style="background:#070a0f;padding:6px 8px;border-radius:4px;border:1px solid #1e293b">
+    <label class="file-btn cyan">
+      📂 WGRAJ MP3 / WAV LOOP DO REMIKSU
+      <input type="file" accept="audio/*" style="display:none" onchange="loadMP3LoopFile(event)">
+    </label>
+    <button id="mp3PlayBtn" onclick="toggleMP3Loop()" class="active">▶ MP3 LOOP: DragonX_SuperPro_v</button>
+    <label>MP3 PITCH/BPM SYNC: <input id="mp3Rate" type="range" min="50" max="150" value="100" style="width:90px" oninput="updateMP3Rate(this.value)"></label>
+    <label>MP3 VOL: <input id="mp3Vol" type="range" min="0" max="150" value="85" style="width:80px" oninput="updateMP3Vol(this.value)"></label>
+    <button class="amber" onclick="sliceMP3Loop()">✂ SLICE / RETRIGGER</button>
+  </div>
+  <canvas id="scope" width="960" height="80"></canvas>
+</div>
+
+<div class="panel">
+  <h3>2. 8-Track Live Looper (Nagrywanie Pętli Master w Locie) &amp; Long-Cycle FX (4 / 8 / 13 / 16 / 20 Taktów)</h3>
+  <div class="looper-grid" id="looperGrid" style="margin-bottom:8px"><div class="loop-slot">
+      <div style="font-weight:bold;color:var(--neon-cyan);margin-bottom:4px">LOOP 1</div>
+      <div style="font-size:9px;color:#94a3b8;margin-bottom:5px">
+        PUSTY
+      </div>
+      <div style="display:flex;gap:3px;justify-content:center">
+        <button style="padding:2px 5px;font-size:10px" class="mag" onclick="toggleLoopSlotRec(0)">⏺</button>
+        <button style="padding:2px 5px;font-size:10px" class="" onclick="playLoopSlot(0)" disabled="">▶</button>
+        <button style="padding:2px 5px;font-size:10px" onclick="clearLoopSlot(0)" disabled="">✕</button>
+      </div>
+    </div><div class="loop-slot">
+      <div style="font-weight:bold;color:var(--neon-cyan);margin-bottom:4px">LOOP 2</div>
+      <div style="font-size:9px;color:#94a3b8;margin-bottom:5px">
+        PUSTY
+      </div>
+      <div style="display:flex;gap:3px;justify-content:center">
+        <button style="padding:2px 5px;font-size:10px" class="mag" onclick="toggleLoopSlotRec(1)">⏺</button>
+        <button style="padding:2px 5px;font-size:10px" class="" onclick="playLoopSlot(1)" disabled="">▶</button>
+        <button style="padding:2px 5px;font-size:10px" onclick="clearLoopSlot(1)" disabled="">✕</button>
+      </div>
+    </div><div class="loop-slot">
+      <div style="font-weight:bold;color:var(--neon-cyan);margin-bottom:4px">LOOP 3</div>
+      <div style="font-size:9px;color:#94a3b8;margin-bottom:5px">
+        PUSTY
+      </div>
+      <div style="display:flex;gap:3px;justify-content:center">
+        <button style="padding:2px 5px;font-size:10px" class="mag" onclick="toggleLoopSlotRec(2)">⏺</button>
+        <button style="padding:2px 5px;font-size:10px" class="" onclick="playLoopSlot(2)" disabled="">▶</button>
+        <button style="padding:2px 5px;font-size:10px" onclick="clearLoopSlot(2)" disabled="">✕</button>
+      </div>
+    </div><div class="loop-slot">
+      <div style="font-weight:bold;color:var(--neon-cyan);margin-bottom:4px">LOOP 4</div>
+      <div style="font-size:9px;color:#94a3b8;margin-bottom:5px">
+        PUSTY
+      </div>
+      <div style="display:flex;gap:3px;justify-content:center">
+        <button style="padding:2px 5px;font-size:10px" class="mag" onclick="toggleLoopSlotRec(3)">⏺</button>
+        <button style="padding:2px 5px;font-size:10px" class="" onclick="playLoopSlot(3)" disabled="">▶</button>
+        <button style="padding:2px 5px;font-size:10px" onclick="clearLoopSlot(3)" disabled="">✕</button>
+      </div>
+    </div><div class="loop-slot">
+      <div style="font-weight:bold;color:var(--neon-cyan);margin-bottom:4px">LOOP 5</div>
+      <div style="font-size:9px;color:#94a3b8;margin-bottom:5px">
+        PUSTY
+      </div>
+      <div style="display:flex;gap:3px;justify-content:center">
+        <button style="padding:2px 5px;font-size:10px" class="mag" onclick="toggleLoopSlotRec(4)">⏺</button>
+        <button style="padding:2px 5px;font-size:10px" class="" onclick="playLoopSlot(4)" disabled="">▶</button>
+        <button style="padding:2px 5px;font-size:10px" onclick="clearLoopSlot(4)" disabled="">✕</button>
+      </div>
+    </div><div class="loop-slot">
+      <div style="font-weight:bold;color:var(--neon-cyan);margin-bottom:4px">LOOP 6</div>
+      <div style="font-size:9px;color:#94a3b8;margin-bottom:5px">
+        PUSTY
+      </div>
+      <div style="display:flex;gap:3px;justify-content:center">
+        <button style="padding:2px 5px;font-size:10px" class="mag" onclick="toggleLoopSlotRec(5)">⏺</button>
+        <button style="padding:2px 5px;font-size:10px" class="" onclick="playLoopSlot(5)" disabled="">▶</button>
+        <button style="padding:2px 5px;font-size:10px" onclick="clearLoopSlot(5)" disabled="">✕</button>
+      </div>
+    </div><div class="loop-slot">
+      <div style="font-weight:bold;color:var(--neon-cyan);margin-bottom:4px">LOOP 7</div>
+      <div style="font-size:9px;color:#94a3b8;margin-bottom:5px">
+        PUSTY
+      </div>
+      <div style="display:flex;gap:3px;justify-content:center">
+        <button style="padding:2px 5px;font-size:10px" class="mag" onclick="toggleLoopSlotRec(6)">⏺</button>
+        <button style="padding:2px 5px;font-size:10px" class="" onclick="playLoopSlot(6)" disabled="">▶</button>
+        <button style="padding:2px 5px;font-size:10px" onclick="clearLoopSlot(6)" disabled="">✕</button>
+      </div>
+    </div><div class="loop-slot">
+      <div style="font-weight:bold;color:var(--neon-cyan);margin-bottom:4px">LOOP 8</div>
+      <div style="font-size:9px;color:#94a3b8;margin-bottom:5px">
+        PUSTY
+      </div>
+      <div style="display:flex;gap:3px;justify-content:center">
+        <button style="padding:2px 5px;font-size:10px" class="mag" onclick="toggleLoopSlotRec(7)">⏺</button>
+        <button style="padding:2px 5px;font-size:10px" class="" onclick="playLoopSlot(7)" disabled="">▶</button>
+        <button style="padding:2px 5px;font-size:10px" onclick="clearLoopSlot(7)" disabled="">✕</button>
+      </div>
+    </div></div>
+  <div class="row">
+    <span style="font-size:11px;color:var(--neon-cyan);font-weight:bold">LONG-CYCLE RISER &amp; FILTER FX:</span>
+    <button onclick="triggerBuildFX(4)">4 BARS</button>
+    <button onclick="triggerBuildFX(8)">8 BARS</button>
+    <button class="amber" onclick="triggerBuildFX(13)">13 BARS (POLYRHYTHM)</button>
+    <button onclick="triggerBuildFX(16)">16 BARS</button>
+    <button class="purple" onclick="triggerBuildFX(20)">20 BARS (EPIC)</button>
+    <button class="mag" onclick="triggerDrop()">🔥 DROP RESET</button>
+  </div>
+</div>
+
+<div class="panel">
+  <h3>3. Pro 8-Channel Mixer (Mute / Solo / Gain) &amp; Kaoss XY Touchpad (Filter + Resonance)</h3>
+  <div class="pro-split">
+    <div class="mixer-grid" id="mixerGrid"><div class="ch-strip">
+      <div style="font-weight:bold;color:var(--neon-cyan);margin-bottom:4px">T1: KICK</div>
+      <div style="margin:6px 0">
+        <input type="range" min="0" max="150" value="100" style="width:100%" oninput="trackDefs[0].gain = this.value / 100">
+      </div>
+      <div style="display:flex;gap:3px;justify-content:center">
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="trackDefs[0].mute = !trackDefs[0].mute; renderMixer()">M</button>
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="trackDefs[0].solo = !trackDefs[0].solo; renderMixer()">S</button>
+      </div>
+    </div><div class="ch-strip">
+      <div style="font-weight:bold;color:var(--neon-cyan);margin-bottom:4px">T2: SNARE</div>
+      <div style="margin:6px 0">
+        <input type="range" min="0" max="150" value="90" style="width:100%" oninput="trackDefs[1].gain = this.value / 100">
+      </div>
+      <div style="display:flex;gap:3px;justify-content:center">
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="trackDefs[1].mute = !trackDefs[1].mute; renderMixer()">M</button>
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="trackDefs[1].solo = !trackDefs[1].solo; renderMixer()">S</button>
+      </div>
+    </div><div class="ch-strip">
+      <div style="font-weight:bold;color:var(--neon-cyan);margin-bottom:4px">T3: HAT</div>
+      <div style="margin:6px 0">
+        <input type="range" min="0" max="150" value="85" style="width:100%" oninput="trackDefs[2].gain = this.value / 100">
+      </div>
+      <div style="display:flex;gap:3px;justify-content:center">
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="trackDefs[2].mute = !trackDefs[2].mute; renderMixer()">M</button>
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="trackDefs[2].solo = !trackDefs[2].solo; renderMixer()">S</button>
+      </div>
+    </div><div class="ch-strip">
+      <div style="font-weight:bold;color:var(--neon-cyan);margin-bottom:4px">T4: BASS</div>
+      <div style="margin:6px 0">
+        <input type="range" min="0" max="150" value="95" style="width:100%" oninput="trackDefs[3].gain = this.value / 100">
+      </div>
+      <div style="display:flex;gap:3px;justify-content:center">
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="trackDefs[3].mute = !trackDefs[3].mute; renderMixer()">M</button>
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="trackDefs[3].solo = !trackDefs[3].solo; renderMixer()">S</button>
+      </div>
+    </div><div class="ch-strip">
+      <div style="font-weight:bold;color:var(--neon-cyan);margin-bottom:4px">T5: LEAD</div>
+      <div style="margin:6px 0">
+        <input type="range" min="0" max="150" value="80" style="width:100%" oninput="trackDefs[4].gain = this.value / 100">
+      </div>
+      <div style="display:flex;gap:3px;justify-content:center">
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="trackDefs[4].mute = !trackDefs[4].mute; renderMixer()">M</button>
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="trackDefs[4].solo = !trackDefs[4].solo; renderMixer()">S</button>
+      </div>
+    </div><div class="ch-strip">
+      <div style="font-weight:bold;color:var(--neon-cyan);margin-bottom:4px">T6: PAD</div>
+      <div style="margin:6px 0">
+        <input type="range" min="0" max="150" value="75" style="width:100%" oninput="trackDefs[5].gain = this.value / 100">
+      </div>
+      <div style="display:flex;gap:3px;justify-content:center">
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="trackDefs[5].mute = !trackDefs[5].mute; renderMixer()">M</button>
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="trackDefs[5].solo = !trackDefs[5].solo; renderMixer()">S</button>
+      </div>
+    </div><div class="ch-strip">
+      <div style="font-weight:bold;color:var(--neon-cyan);margin-bottom:4px">T7: PERC</div>
+      <div style="margin:6px 0">
+        <input type="range" min="0" max="150" value="80" style="width:100%" oninput="trackDefs[6].gain = this.value / 100">
+      </div>
+      <div style="display:flex;gap:3px;justify-content:center">
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="trackDefs[6].mute = !trackDefs[6].mute; renderMixer()">M</button>
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="trackDefs[6].solo = !trackDefs[6].solo; renderMixer()">S</button>
+      </div>
+    </div><div class="ch-strip">
+      <div style="font-weight:bold;color:var(--neon-cyan);margin-bottom:4px">T8: FX</div>
+      <div style="margin:6px 0">
+        <input type="range" min="0" max="150" value="85" style="width:100%" oninput="trackDefs[7].gain = this.value / 100">
+      </div>
+      <div style="display:flex;gap:3px;justify-content:center">
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="trackDefs[7].mute = !trackDefs[7].mute; renderMixer()">M</button>
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="trackDefs[7].solo = !trackDefs[7].solo; renderMixer()">S</button>
+      </div>
+    </div></div>
+    <div>
+      <div style="font-size:10px;color:var(--neon-cyan);margin-bottom:4px;text-align:center">
+        KAOSS XY PAD: X = LPF Cutoff | Y = Resonance
+      </div>
+      <div class="xy-pad" id="xyPad">
+        <div class="xy-dot" id="xyDot" style="left: 57.0833%; top: 38.6286%;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <h3>
+    <span>4. 7 Botów z 7 Autonomicznymi Mózgami AI SI (Self-Healing &amp; App Builder)</span>
+    <span>
+      <button id="swarmBtn" class="purple active" onclick="toggle7BrainsSwarm()">🧠 RÓJ 7 MÓZGÓW AI: AKTYWNY (AUTO-BUILD)</button>
+      <button class="cyan" onclick="runSmartDiagnosticsAndFix()">🛠 SMART NAPRAWA / SELF-HEAL</button>
+    </span>
+  </h3>
+  <div class="brains-grid" id="brainsGrid"><div class="brain-card working">
+      <div class="brain-title">Brain #1 · DSP-Healer</div>
+      <div class="brain-role">Anty-clipping, limiter master i balans pasma</div>
+      <div class="brain-stat">STATUS: AUDIO ZOPTYMALIZOWANE | AKCJE: 6</div>
+    </div><div class="brain-card working">
+      <div class="brain-title">Brain #2 · Groove-Architect</div>
+      <div class="brain-role">Polirytmia Euclidean i ewolucja pętli</div>
+      <div class="brain-stat">STATUS: NOWY RYTM EUCLIDEAN | AKCJE: 5</div>
+    </div><div class="brain-card working">
+      <div class="brain-title">Brain #3 · MIDI-Bridge</div>
+      <div class="brain-role">Zegar USB-C 24 PPQN i synchronizacja CC</div>
+      <div class="brain-stat">STATUS: USB-C CLOCK SYNC OK | AKCJE: 3</div>
+    </div><div class="brain-card working">
+      <div class="brain-title">Brain #4 · Code-Forge</div>
+      <div class="brain-role">Generowanie i wstrzykiwanie modułów JS</div>
+      <div class="brain-stat">STATUS: KOD DSP WYGENEROWANY | AKCJE: 6</div>
+    </div><div class="brain-card working">
+      <div class="brain-title">Brain #5 · Acid-Sculptor</div>
+      <div class="brain-role">Modulacja filtrów 303, LFO i rezonansu</div>
+      <div class="brain-stat">STATUS: FILTR LPF -&gt; 72 | AKCJE: 5</div>
+    </div><div class="brain-card working">
+      <div class="brain-title">Brain #6 · Drop-Director</div>
+      <div class="brain-role">Przejścia 4/8/13/16/20 taktów i dropy</div>
+      <div class="brain-stat">STATUS: 13-BAR TENSION SYNC | AKCJE: 5</div>
+    </div><div class="brain-card working">
+      <div class="brain-title">Brain #7 · Grok-Supreme</div>
+      <div class="brain-role">Nadrzędna orkiestracja SI i optymalizacja</div>
+      <div class="brain-stat">STATUS: NAPRAWIONO · 100% | AKCJE: 4</div>
+    </div></div>
+  <div class="row" style="margin-top:8px">
+    <input id="aiPrompt" type="text" style="flex:1;min-width:240px" placeholder="Rozkaz AI (np. 'zbuduj agresywny acid bass', 'napraw klipowanie', 'zrób drop 13 taktów')...">
+    <button class="purple" onclick="executeAICommand()">⚡ WYKONAJ ROZKAZ AI</button>
+    <button class="amber" onclick="generateCustomPluginModule()">🧬 AI APP BUILDER: GENERUJ MODUŁ JS</button>
+  </div>
+  <textarea id="codeSandbox" readonly="">// [Brain #4 Code-Forge &amp; Brain #7 Grok-Supreme]: Gotowy do wstrzykiwania modułów Web Audio DSP na żywo...</textarea>
+</div>
+
+<div class="panel">
+  <h3>5. Auto-Paint Sequencer (Drag-Paint / Euclidean / Wave) &amp; 8 MPC Pads (Klawisze 1–8)</h3>
+  <div class="row">
+    <button id="paintModeBtn" class="cyan active" onclick="cycleBrushMode()">🖌 PĘDZEL: DRAG PAINT (ACCENT)</button>
+    <button class="amber" onclick="autoPaintBeat('four-on-floor')">🎨 4x4 TECHNO</button>
+    <button class="amber" onclick="autoPaintBeat('breakbeat')">🎨 BREAK / DNB</button>
+    <button class="amber" onclick="autoPaintBeat('trap')">🎨 TRAP / RAP</button>
+    <button class="amber" onclick="autoPaintBeat('euclidean')">🎨 EUCLIDEAN</button>
+    <button class="mag" onclick="autoPaintWave()">🌊 FALA AKCENTÓW</button>
+    <button id="livePaintBtn" onclick="toggleLiveAutoPaint()" class="active">⚡ LIVE AUTO-PAINT (2 TAKTY): ON</button>
+    <button onclick="clearPatterns()">🧹 WYCZYŚĆ</button>
+  </div>
+  <div class="pads-grid" id="mpcPads" style="margin-bottom:8px"><div class="mpc-pad" id="pad_0">[1] KICK</div><div class="mpc-pad" id="pad_1">[2] SNARE</div><div class="mpc-pad" id="pad_2">[3] HAT</div><div class="mpc-pad" id="pad_3">[4] BASS</div><div class="mpc-pad" id="pad_4">[5] LEAD</div><div class="mpc-pad" id="pad_5">[6] PAD</div><div class="mpc-pad" id="pad_6">[7] PERC</div><div class="mpc-pad" id="pad_7">[8] FX</div></div>
+  <div id="sequencer"><div class="seq-row"><div style="font-size: 11px; font-weight: bold;">T1: KICK (Ch1)</div><div class="step accent" data-step="0"></div><div class="step" data-step="1"></div><div class="step" data-step="2"></div><div class="step" data-step="3"></div><div class="step on" data-step="4"></div><div class="step" data-step="5"></div><div class="step" data-step="6"></div><div class="step now" data-step="7"></div><div class="step accent" data-step="8"></div><div class="step" data-step="9"></div><div class="step" data-step="10"></div><div class="step" data-step="11"></div><div class="step on" data-step="12"></div><div class="step" data-step="13"></div><div class="step on" data-step="14"></div><div class="step" data-step="15"></div></div><div class="seq-row"><div style="font-size: 11px; font-weight: bold;">T2: SNARE (Ch2)</div><div class="step" data-step="0"></div><div class="step" data-step="1"></div><div class="step" data-step="2"></div><div class="step" data-step="3"></div><div class="step accent" data-step="4"></div><div class="step" data-step="5"></div><div class="step" data-step="6"></div><div class="step now" data-step="7"></div><div class="step" data-step="8"></div><div class="step" data-step="9"></div><div class="step" data-step="10"></div><div class="step" data-step="11"></div><div class="step accent" data-step="12"></div><div class="step" data-step="13"></div><div class="step" data-step="14"></div><div class="step" data-step="15"></div></div><div class="seq-row"><div style="font-size: 11px; font-weight: bold;">T3: HAT (Ch3)</div><div class="step" data-step="0"></div><div class="step" data-step="1"></div><div class="step on" data-step="2"></div><div class="step" data-step="3"></div><div class="step" data-step="4"></div><div class="step" data-step="5"></div><div class="step on" data-step="6"></div><div class="step now" data-step="7"></div><div class="step" data-step="8"></div><div class="step" data-step="9"></div><div class="step on" data-step="10"></div><div class="step" data-step="11"></div><div class="step" data-step="12"></div><div class="step" data-step="13"></div><div class="step accent" data-step="14"></div><div class="step on" data-step="15"></div></div><div class="seq-row"><div style="font-size: 11px; font-weight: bold;">T4: BASS (Ch4)</div><div class="step on" data-step="0"></div><div class="step" data-step="1"></div><div class="step on" data-step="2"></div><div class="step accent" data-step="3"></div><div class="step" data-step="4"></div><div class="step on" data-step="5"></div><div class="step" data-step="6"></div><div class="step on now" data-step="7"></div><div class="step on" data-step="8"></div><div class="step" data-step="9"></div><div class="step accent" data-step="10"></div><div class="step" data-step="11"></div><div class="step on" data-step="12"></div><div class="step on" data-step="13"></div><div class="step" data-step="14"></div><div class="step accent" data-step="15"></div></div><div class="seq-row"><div style="font-size: 11px; font-weight: bold;">T5: LEAD (Ch5)</div><div class="step accent" data-step="0"></div><div class="step on" data-step="1"></div><div class="step" data-step="2"></div><div class="step" data-step="3"></div><div class="step" data-step="4"></div><div class="step" data-step="5"></div><div class="step" data-step="6"></div><div class="step on now" data-step="7"></div><div class="step accent" data-step="8"></div><div class="step accent" data-step="9"></div><div class="step accent" data-step="10"></div><div class="step on" data-step="11"></div><div class="step" data-step="12"></div><div class="step" data-step="13"></div><div class="step" data-step="14"></div><div class="step" data-step="15"></div></div><div class="seq-row"><div style="font-size: 11px; font-weight: bold;">T6: PAD (Ch6)</div><div class="step on" data-step="0"></div><div class="step" data-step="1"></div><div class="step" data-step="2"></div><div class="step" data-step="3"></div><div class="step" data-step="4"></div><div class="step" data-step="5"></div><div class="step on" data-step="6"></div><div class="step accent now" data-step="7"></div><div class="step accent" data-step="8"></div><div class="step accent" data-step="9"></div><div class="step on" data-step="10"></div><div class="step" data-step="11"></div><div class="step" data-step="12"></div><div class="step" data-step="13"></div><div class="step" data-step="14"></div><div class="step" data-step="15"></div></div><div class="seq-row"><div style="font-size: 11px; font-weight: bold;">T7: PERC (Ch7)</div><div class="step" data-step="0"></div><div class="step on" data-step="1"></div><div class="step" data-step="2"></div><div class="step on" data-step="3"></div><div class="step" data-step="4"></div><div class="step on" data-step="5"></div><div class="step" data-step="6"></div><div class="step on now" data-step="7"></div><div class="step accent" data-step="8"></div><div class="step" data-step="9"></div><div class="step on" data-step="10"></div><div class="step" data-step="11"></div><div class="step accent" data-step="12"></div><div class="step" data-step="13"></div><div class="step on" data-step="14"></div><div class="step on" data-step="15"></div></div><div class="seq-row"><div style="font-size: 11px; font-weight: bold;">T8: FX (Ch8)</div><div class="step" data-step="0"></div><div class="step" data-step="1"></div><div class="step" data-step="2"></div><div class="step" data-step="3"></div><div class="step on" data-step="4"></div><div class="step accent" data-step="5"></div><div class="step accent" data-step="6"></div><div class="step accent now" data-step="7"></div><div class="step on" data-step="8"></div><div class="step" data-step="9"></div><div class="step" data-step="10"></div><div class="step" data-step="11"></div><div class="step" data-step="12"></div><div class="step" data-step="13"></div><div class="step" data-step="14"></div><div class="step on" data-step="15"></div></div></div>
+</div>
+
+<div class="panel">
+  <h3>6. Novation Circuit Rhythm CC Matrix &amp; Auto-Paint LFO (CC 21–32)</h3>
+  <div class="row">
+    <label>Kanał MIDI:
+      <select id="midiChannel">
+        <option value="0">ALL TRACKS (Ch 1-8)</option>
+        <option value="1">Track 1 (Kick)</option>
+        <option value="2">Track 2 (Snare)</option>
+        <option value="3">Track 3 (Hat)</option>
+        <option value="4">Track 4 (Bass)</option>
+        <option value="5">Track 5 (Lead)</option>
+        <option value="6">Track 6 (Pad)</option>
+        <option value="7">Track 7 (Perc)</option>
+        <option value="8">Track 8 (FX)</option>
+      </select>
+    </label>
+    <button class="amber" onclick="toggleAllLFO()">🌀 AUTO-MALUJ LFO NA WSZYSTKICH CC</button>
+    <button class="cyan" onclick="sendCircuitInitSnapshot()">📤 WYŚLIJ SNAPSHOT USB-C</button>
+  </div>
+  <div class="cc-grid" id="ccGrid"><div class="cc-box">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+        <span><strong>Tune (Pitch)</strong> (CC21)</span>
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="toggleSingleLFO('tune')">
+          AUTO LFO
+        </button>
+      </div>
+      <input id="slider_tune" type="range" min="0" max="127" value="64" style="width:100%" oninput="manualCCChange('tune', this.value)">
+    </div><div class="cc-box">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+        <span><strong>Sample Start</strong> (CC22)</span>
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="toggleSingleLFO('start')">
+          AUTO LFO
+        </button>
+      </div>
+      <input id="slider_start" type="range" min="0" max="127" value="0" style="width:100%" oninput="manualCCChange('start', this.value)">
+    </div><div class="cc-box">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+        <span><strong>Sample Length</strong> (CC23)</span>
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="toggleSingleLFO('length')">
+          AUTO LFO
+        </button>
+      </div>
+      <input id="slider_length" type="range" min="0" max="127" value="90" style="width:100%" oninput="manualCCChange('length', this.value)">
+    </div><div class="cc-box">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+        <span><strong>Env Slope</strong> (CC24)</span>
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="toggleSingleLFO('slope')">
+          AUTO LFO
+        </button>
+      </div>
+      <input id="slider_slope" type="range" min="0" max="127" value="64" style="width:100%" oninput="manualCCChange('slope', this.value)">
+    </div><div class="cc-box">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+        <span><strong>Distortion</strong> (CC25)</span>
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="toggleSingleLFO('dist')">
+          AUTO LFO
+        </button>
+      </div>
+      <input id="slider_dist" type="range" min="0" max="127" value="20" style="width:100%" oninput="manualCCChange('dist', this.value)">
+    </div><div class="cc-box">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+        <span><strong>HPF Cutoff</strong> (CC26)</span>
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="toggleSingleLFO('hpf')">
+          AUTO LFO
+        </button>
+      </div>
+      <input id="slider_hpf" type="range" min="0" max="127" value="0" style="width:100%" oninput="manualCCChange('hpf', this.value)">
+    </div><div class="cc-box">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+        <span><strong>LPF Cutoff</strong> (CC27)</span>
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="toggleSingleLFO('lpf')">
+          AUTO LFO
+        </button>
+      </div>
+      <input id="slider_lpf" type="range" min="0" max="127" value="100" style="width:100%" oninput="manualCCChange('lpf', this.value)">
+    </div><div class="cc-box">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+        <span><strong>Resonance</strong> (CC28)</span>
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="toggleSingleLFO('res')">
+          AUTO LFO
+        </button>
+      </div>
+      <input id="slider_res" type="range" min="0" max="127" value="35" style="width:100%" oninput="manualCCChange('res', this.value)">
+    </div><div class="cc-box">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+        <span><strong>Mixer Level</strong> (CC29)</span>
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="toggleSingleLFO('level')">
+          AUTO LFO
+        </button>
+      </div>
+      <input id="slider_level" type="range" min="0" max="127" value="110" style="width:100%" oninput="manualCCChange('level', this.value)">
+    </div><div class="cc-box">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+        <span><strong>Stereo Pan</strong> (CC30)</span>
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="toggleSingleLFO('pan')">
+          AUTO LFO
+        </button>
+      </div>
+      <input id="slider_pan" type="range" min="0" max="127" value="64" style="width:100%" oninput="manualCCChange('pan', this.value)">
+    </div><div class="cc-box">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+        <span><strong>Reverb Send</strong> (CC31)</span>
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="toggleSingleLFO('reverb')">
+          AUTO LFO
+        </button>
+      </div>
+      <input id="slider_reverb" type="range" min="0" max="127" value="30" style="width:100%" oninput="manualCCChange('reverb', this.value)">
+    </div><div class="cc-box">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+        <span><strong>Delay Send</strong> (CC32)</span>
+        <button style="padding:2px 6px;font-size:10px" class="" onclick="toggleSingleLFO('delay')">
+          AUTO LFO
+        </button>
+      </div>
+      <input id="slider_delay" type="range" min="0" max="127" value="25" style="width:100%" oninput="manualCCChange('delay', this.value)">
+    </div></div>
+</div>
+
+<div class="panel">
+  <h3>7. 32-Deck Loop Matrix &amp; Pro Export</h3>
+  <div class="row">
+    <button onclick="saveSet()">💾 SAVE SET</button>
+    <button onclick="loadSet()">📂 LOAD SET</button>
+    <button class="cyan" onclick="exportFullAppSnapshot()">📦 EKSPORTUJ NOWĄ WERSJĘ HTML (v9.1)</button>
+  </div>
+  <div class="decks" id="decks"><div class="deck active">DECK 1</div><div class="deck active">DECK 2</div><div class="deck active">DECK 3</div><div class="deck active">DECK 4</div><div class="deck active">DECK 5</div><div class="deck active">DECK 6</div><div class="deck active">DECK 7</div><div class="deck active">DECK 8</div><div class="deck active">DECK 9</div><div class="deck active">DECK 10</div><div class="deck active">DECK 11</div><div class="deck active">DECK 12</div><div class="deck active">DECK 13</div><div class="deck active">DECK 14</div><div class="deck active">DECK 15</div><div class="deck active">DECK 16</div><div class="deck">DECK 17</div><div class="deck">DECK 18</div><div class="deck">DECK 19</div><div class="deck">DECK 20</div><div class="deck">DECK 21</div><div class="deck">DECK 22</div><div class="deck">DECK 23</div><div class="deck">DECK 24</div><div class="deck">DECK 25</div><div class="deck">DECK 26</div><div class="deck">DECK 27</div><div class="deck">DECK 28</div><div class="deck">DECK 29</div><div class="deck">DECK 30</div><div class="deck">DECK 31</div><div class="deck">DECK 32</div></div>
+</div>
+
+<div class="panel">
+  <h3>8. Super Pro Telemetry &amp; USB-C MIDI Log</h3>
+  <div id="log"><div>[00:49:02] DRAGON X SUPER PRO STUDIO D7 (v9.0 ULTIMATE) online.</div><div>[00:49:05] Super Pro v9.0 Audio DSP + MP3 Remixer + 8-Track Live Looper ready</div><div>[00:49:35] ⏺ Recording True 16-Bit Stereo WAV started...</div><div>[00:49:36] ✅ Wyeksportowano nieskompresowany plik WAV (0.27 MB)</div><div>[00:49:42] USB-C MIDI ports active -&gt; Out: 1, In: 1</div><div>[00:49:42] USB-C MIDI ports active -&gt; Out: 1, In: 1</div><div>[00:49:42] USB-C MIDI ports active -&gt; Out: 1, In: 1</div><div>[00:55:43] ⏺ Recording True 16-Bit Stereo WAV started...</div><div>[00:58:36] USB-C MIDI ports active -&gt; Out: 1, In: 1</div><div>[00:58:36] USB-C MIDI ports active -&gt; Out: 1, In: 1</div><div>[00:58:36] USB-C MIDI ports active -&gt; Out: 1, In: 1</div><div>[01:03:39] 7 Autonomic AI Brains Swarm ENGAGED</div><div>[01:03:40] 🛠 SMART NAPRAWA ZAKOŃCZONA: zweryfikowano i naprawiono 1 podsystemów.</div><div>[01:03:42] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 88 (Cykl #2)</div><div>[01:03:46] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #2)</div><div>[01:03:49] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #3)</div><div>[01:03:53] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #2)</div><div>[01:03:56] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #3)</div><div>[01:04:00] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #2)</div><div>[01:04:03] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #2)</div><div>[01:04:07] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #2)</div><div>[01:04:10] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #3)</div><div>[01:04:14] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #4)</div><div>[01:04:17] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #2)</div><div>[01:04:21] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #3)</div><div>[01:04:22] 16-Bar Long-Cycle Riser started (41.7s)</div><div>[01:04:24] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #4)</div><div>[01:04:28] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #3)</div><div>[01:04:31] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #4)</div><div>[01:04:35] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #3)</div><div>[01:04:38] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #4)</div><div>[01:04:42] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #4)</div><div>[01:04:45] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #5)</div><div>[01:04:49] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 96 (Cykl #3)</div><div>[01:04:52] 13-Bar Long-Cycle Riser started (34.3s)</div><div>[01:04:52] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #5)</div><div>[01:04:56] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #5)</div><div>[01:04:57] 🛠 SMART NAPRAWA ZAKOŃCZONA: zweryfikowano i naprawiono 1 podsystemów.</div><div>[01:04:59] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #7)</div><div>[01:05:01] 7 Autonomic AI Brains Swarm ENGAGED</div><div>[01:05:03] 🛠 SMART NAPRAWA ZAKOŃCZONA: zweryfikowano i naprawiono 1 podsystemów.</div><div>[01:05:05] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #7)</div><div>[01:05:07] 20-Bar Long-Cycle Riser started (50.5s)</div><div>[01:05:08] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #9)</div><div>[01:05:12] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #8)</div><div>[01:05:15] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #8)</div><div>[01:05:19] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #10)</div><div>[01:05:22] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #11)</div><div>[01:05:26] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #9)</div><div>[01:05:29] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #7)</div><div>[01:05:33] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #8)</div><div>[01:05:36] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #8)</div><div>[01:05:40] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #9)</div><div>[01:05:43] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #10)</div><div>[01:05:47] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #6)</div><div>[01:05:50] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #9)</div><div>[01:05:54] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #11)</div><div>[01:05:57] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #7)</div><div>[01:06:01] 13-Bar Long-Cycle Riser started (34.3s)</div><div>[01:06:01] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #10)</div><div>[01:06:04] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #10)</div><div>[01:06:08] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #11)</div><div>[01:06:11] 13-Bar Long-Cycle Riser started (34.3s)</div><div>[01:06:11] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #12)</div><div>[01:06:15] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 116 (Cykl #6)</div><div>[01:06:18] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #12)</div><div>[01:06:22] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 69 (Cykl #7)</div><div>[01:06:25] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 95 (Cykl #8)</div><div>[01:06:29] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #11)</div><div>[01:06:32] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #8)</div><div>[01:06:36] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #13)</div><div>[01:06:39] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #9)</div><div>[01:06:43] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #14)</div><div>[01:06:46] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #12)</div><div>[01:06:50] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 79 (Cykl #9)</div><div>[01:06:53] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #9)</div><div>[01:06:57] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 83 (Cykl #10)</div><div>[01:07:00] 13-Bar Long-Cycle Riser started (34.3s)</div><div>[01:07:00] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #13)</div><div>[01:07:04] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #10)</div><div>[01:07:07] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #11)</div><div>[01:07:11] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #13)</div><div>[01:07:15] ✅ Wyeksportowano nieskompresowany plik WAV (126.28 MB)</div><div>[01:07:15] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #10)</div><div>[01:07:18] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #14)</div><div>[01:07:20] ⏺ Recording True 16-Bit Stereo WAV started...</div><div>[01:07:21] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #11)</div><div>[01:07:25] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #15)</div><div>[01:07:28] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #14)</div><div>[01:07:32] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #12)</div><div>[01:07:35] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #16)</div><div>[01:07:39] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 104 (Cykl #11)</div><div>[01:07:42] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #17)</div><div>[01:07:46] 13-Bar Long-Cycle Riser started (34.3s)</div><div>[01:07:46] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #15)</div><div>[01:07:49] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #16)</div><div>[01:07:53] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #12)</div><div>[01:07:56] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #13)</div><div>[01:08:00] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #12)</div><div>[01:08:03] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #17)</div><div>[01:08:07] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #18)</div><div>[01:08:10] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #13)</div><div>[01:08:14] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #19)</div><div>[01:08:17] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #18)</div><div>[01:08:21] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #14)</div><div>[01:08:24] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #15)</div><div>[01:08:28] 13-Bar Long-Cycle Riser started (34.3s)</div><div>[01:08:28] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #20)</div><div>[01:08:31] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #16)</div><div>[01:08:35] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 76 (Cykl #12)</div><div>[01:08:38] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #14)</div><div>[01:08:39] 20-Bar Long-Cycle Riser started (52.7s)</div><div>[01:08:42] 13-Bar Long-Cycle Riser started (34.3s)</div><div>[01:08:42] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #21)</div><div>[01:08:45] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 98 (Cykl #13)</div><div>[01:08:49] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #15)</div><div>[01:08:50] DROP EXECUTED · Full spectrum unlocked</div><div>[01:08:51] DROP EXECUTED · Full spectrum unlocked</div><div>[01:08:52] 13-Bar Long-Cycle Riser started (34.3s)</div><div>[01:08:52] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #22)</div><div>[01:08:55] 16-Bar Long-Cycle Riser started (42.2s)</div><div>[01:08:56] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #19)</div><div>[01:08:59] 4-Bar Long-Cycle Riser started (10.5s)</div><div>[01:08:59] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #23)</div><div>[01:09:03] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 113 (Cykl #14)</div><div>[01:09:06] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #17)</div><div>[01:09:07] 🛠 SMART NAPRAWA ZAKOŃCZONA: zweryfikowano i naprawiono 1 podsystemów.</div><div>[01:09:10] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 62 (Cykl #16)</div><div>[01:09:13] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #25)</div><div>[01:09:17] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 88 (Cykl #17)</div><div>[01:09:20] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #16)</div><div>[01:09:24] 13-Bar Long-Cycle Riser started (34.3s)</div><div>[01:09:24] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #26)</div><div>[01:09:24] 🧬 Brain #4 uruchomił na żywo moduł DSP (433 Hz, Q=11.9)</div><div>[01:09:27] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #19)</div><div>[01:09:31] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #27)</div><div>[01:09:32] 🧬 Brain #4 uruchomił na żywo moduł DSP (273 Hz, Q=4.3)</div><div>[01:09:34] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #14)</div><div>[01:09:38] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 107 (Cykl #18)</div><div>[01:09:41] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 75 (Cykl #19)</div><div>[01:09:45] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #17)</div><div>[01:09:48] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #28)</div><div>[01:09:52] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #18)</div><div>[01:09:55] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #17)</div><div>[01:09:59] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #19)</div><div>[01:10:02] 13-Bar Long-Cycle Riser started (34.3s)</div><div>[01:10:02] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #29)</div><div>[01:10:06] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #18)</div><div>[01:10:09] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 97 (Cykl #20)</div><div>[01:10:13] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #19)</div><div>[01:10:16] 13-Bar Long-Cycle Riser started (34.3s)</div><div>[01:10:16] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #30)</div><div>[01:10:20] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #21)</div><div>[01:10:23] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #20)</div><div>[01:10:27] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #31)</div><div>[01:10:30] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #15)</div><div>[01:10:34] 13-Bar Long-Cycle Riser started (34.3s)</div><div>[01:10:34] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #32)</div><div>[01:10:37] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #16)</div><div>[01:10:39] 20-Bar Long-Cycle Riser started (52.7s)</div><div>[01:10:41] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #21)</div><div>[01:10:41] 20-Bar Long-Cycle Riser started (52.7s)</div><div>[01:10:42] 16-Bar Long-Cycle Riser started (42.2s)</div><div>[01:10:44] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #20)</div><div>[01:10:48] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #21)</div><div>[01:10:51] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #17)</div><div>[01:10:55] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #33)</div><div>[01:10:58] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 109 (Cykl #21)</div><div>[01:11:02] 13-Bar Long-Cycle Riser started (34.3s)</div><div>[01:11:02] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #34)</div><div>[01:11:05] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #20)</div><div>[01:11:09] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #22)</div><div>[01:11:12] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #22)</div><div>[01:11:15] 📦 Wyeksportowano snapshot HTML v9.1!</div><div>[01:11:16] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #21)</div><div>[01:11:21] Saved set: DragonX_v9_Set_1795219879661</div><div>[01:11:21] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #23)</div><div>[01:11:23] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #23)</div><div>[01:11:26] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #22)</div><div>[01:11:30] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #24)</div><div>[01:11:33] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #24)</div><div>[01:11:37] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #23)</div><div>[01:11:40] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #35)</div><div>[01:11:44] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #25)</div><div>[01:11:47] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #25)</div><div>[01:11:51] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #18)</div><div>[01:11:54] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #22)</div><div>[01:11:58] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #19)</div><div>[01:12:01] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #23)</div><div>[01:12:05] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #24)</div><div>[01:12:08] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #25)</div><div>[01:12:12] 13-Bar Long-Cycle Riser started (34.3s)</div><div>[01:12:12] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #36)</div><div>[01:12:15] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 92 (Cykl #22)</div><div>[01:12:19] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #26)</div><div>[01:12:22] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #24)</div><div>[01:12:26] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 71 (Cykl #23)</div><div>[01:12:29] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 92 (Cykl #24)</div><div>[01:12:33] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #26)</div><div>[01:12:36] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #27)</div><div>[01:12:40] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #20)</div><div>[01:12:43] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #25)</div><div>[01:12:47] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #21)</div><div>[01:12:50] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 96 (Cykl #25)</div><div>[01:12:54] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #26)</div><div>[01:12:57] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 110 (Cykl #26)</div><div>[01:13:01] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #26)</div><div>[01:13:04] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 86 (Cykl #27)</div><div>[01:13:08] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 112 (Cykl #28)</div><div>[01:13:11] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #27)</div><div>[01:13:15] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #27)</div><div>[01:13:18] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #27)</div><div>[01:13:22] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #22)</div><div>[01:13:25] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #28)</div><div>[01:13:29] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #29)</div><div>[01:13:32] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 116 (Cykl #29)</div><div>[01:13:36] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #28)</div><div>[01:13:39] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #28)</div><div>[01:13:43] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #23)</div><div>[01:13:46] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 102 (Cykl #30)</div><div>[01:13:50] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #30)</div><div>[01:13:53] 🧬 Brain #4 uruchomił na żywo moduł DSP (302 Hz, Q=3.5)</div><div>[01:13:53] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #29)</div><div>[01:13:57] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 80 (Cykl #31)</div><div>[01:14:00] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #29)</div><div>[01:14:04] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #30)</div><div>[01:14:07] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #31)</div><div>[01:14:11] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #32)</div><div>[01:14:14] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #31)</div><div>[01:14:18] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #30)</div><div>[01:14:21] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #37)</div><div>[01:14:25] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #28)</div><div>[01:14:28] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #32)</div><div>[01:14:32] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 118 (Cykl #32)</div><div>[01:14:35] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #38)</div><div>[01:14:39] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 111 (Cykl #33)</div><div>[01:14:42] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #31)</div><div>[01:14:46] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 79 (Cykl #34)</div><div>[01:14:49] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #29)</div><div>[01:14:53] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #33)</div><div>[01:14:56] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #32)</div><div>[01:15:00] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #34)</div><div>[01:15:03] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #30)</div><div>[01:15:07] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #31)</div><div>[01:15:10] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #35)</div><div>[01:15:14] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #24)</div><div>[01:15:17] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 108 (Cykl #35)</div><div>[01:15:21] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #33)</div><div>[01:15:24] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #32)</div><div>[01:15:28] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #34)</div><div>[01:15:31] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 93 (Cykl #36)</div><div>[01:15:35] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #36)</div><div>[01:15:38] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #33)</div><div>[01:15:42] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #33)</div><div>[01:15:45] 13-Bar Long-Cycle Riser started (25.6s)</div><div>[01:15:45] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #39)</div><div>[01:15:49] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #34)</div><div>[01:15:52] 13-Bar Long-Cycle Riser started (25.6s)</div><div>[01:15:52] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #40)</div><div>[01:15:56] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #35)</div><div>[01:15:59] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #41)</div><div>[01:16:03] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #37)</div><div>[01:16:06] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #35)</div><div>[01:16:10] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #38)</div><div>[01:16:13] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #25)</div><div>[01:16:17] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 70 (Cykl #37)</div><div>[01:16:20] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #34)</div><div>[01:16:24] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 112 (Cykl #38)</div><div>[01:16:27] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #39)</div><div>[01:16:31] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #40)</div><div>[01:16:34] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #42)</div><div>[01:16:38] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #26)</div><div>[01:16:41] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #41)</div><div>[01:16:45] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #36)</div><div>[01:16:48] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 92 (Cykl #39)</div><div>[01:16:52] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #27)</div><div>[01:16:55] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #42)</div><div>[01:16:59] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #28)</div><div>[01:17:02] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #29)</div><div>[01:17:06] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #43)</div><div>[01:17:09] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #36)</div><div>[01:17:13] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 89 (Cykl #40)</div><div>[01:17:16] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #43)</div><div>[01:17:20] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #30)</div><div>[01:17:23] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #44)</div><div>[01:17:27] 13-Bar Long-Cycle Riser started (25.6s)</div><div>[01:17:27] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #44)</div><div>[01:17:30] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #37)</div><div>[01:17:34] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #37)</div><div>[01:17:37] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #45)</div><div>[01:17:41] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #35)</div><div>[01:17:44] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #36)</div><div>[01:17:48] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #38)</div><div>[01:17:51] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #39)</div><div>[01:17:55] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #38)</div><div>[01:17:58] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #45)</div><div>[01:18:02] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #46)</div><div>[01:18:05] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #46)</div><div>[01:18:09] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #47)</div><div>[01:18:12] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 81 (Cykl #41)</div><div>[01:18:16] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #39)</div><div>[01:18:19] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #47)</div><div>[01:18:23] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #40)</div><div>[01:18:26] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #41)</div><div>[01:18:30] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #48)</div><div>[01:18:33] 13-Bar Long-Cycle Riser started (25.6s)</div><div>[01:18:33] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #48)</div><div>[01:18:37] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #31)</div><div>[01:18:40] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 87 (Cykl #42)</div><div>[01:18:44] 13-Bar Long-Cycle Riser started (25.6s)</div><div>[01:18:44] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #49)</div><div>[01:18:47] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #49)</div><div>[01:18:51] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #37)</div><div>[01:18:54] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #32)</div><div>[01:18:58] 13-Bar Long-Cycle Riser started (25.6s)</div><div>[01:18:58] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #50)</div><div>[01:19:01] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #50)</div><div>[01:19:05] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 87 (Cykl #43)</div><div>[01:19:08] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #33)</div><div>[01:19:12] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #34)</div><div>[01:19:15] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #38)</div><div>[01:19:19] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #51)</div><div>[01:19:22] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #35)</div><div>[01:19:26] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #51)</div><div>[01:19:29] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 75 (Cykl #44)</div><div>[01:19:33] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #42)</div><div>[01:19:36] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #40)</div><div>[01:19:40] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 65 (Cykl #45)</div><div>[01:19:43] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #39)</div><div>[01:19:47] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #41)</div><div>[01:19:50] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #43)</div><div>[01:19:54] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #52)</div><div>[01:19:57] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #36)</div><div>[01:20:01] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #42)</div><div>[01:20:04] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #52)</div><div>[01:20:08] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #44)</div><div>[01:20:11] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 69 (Cykl #46)</div><div>[01:20:13] ✅ Wyeksportowano nieskompresowany plik WAV (141.41 MB)</div><div>[01:20:15] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 69 (Cykl #47)</div><div>[01:20:15] ⏺ Recording True 16-Bit Stereo WAV started...</div><div>[01:20:18] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #40)</div><div>[01:20:22] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #43)</div><div>[01:20:23] 🛠 SMART NAPRAWA ZAKOŃCZONA: zweryfikowano i naprawiono 1 podsystemów.</div><div>[01:20:25] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #46)</div><div>[01:20:29] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #42)</div><div>[01:20:32] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #43)</div><div>[01:20:36] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #38)</div><div>[01:20:39] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #54)</div><div>[01:20:43] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #39)</div><div>[01:20:46] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #47)</div><div>[01:20:50] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #54)</div><div>[01:20:53] 13-Bar Long-Cycle Riser started (25.6s)</div><div>[01:20:53] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #55)</div><div>[01:20:57] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #44)</div><div>[01:21:00] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #55)</div><div>[01:21:04] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #45)</div><div>[01:21:04] 20-Bar Long-Cycle Riser started (39.3s)</div><div>[01:21:07] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #46)</div><div>[01:21:11] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 107 (Cykl #49)</div><div>[01:21:14] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #56)</div><div>[01:21:18] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #47)</div><div>[01:21:21] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #45)</div><div>[01:21:25] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #46)</div><div>[01:21:28] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #47)</div><div>[01:21:32] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #48)</div><div>[01:21:35] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #48)</div><div>[01:21:39] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #40)</div><div>[01:21:42] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #57)</div><div>[01:21:46] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #48)</div><div>[01:21:46] Loaded MP3/WAV Loop: Bass Breaks DaX Dj.mp3 (520.35s)</div><div>[01:21:49] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #49)</div><div>[01:21:53] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #50)</div><div>[01:21:56] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #41)</div><div>[01:22:00] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 103 (Cykl #50)</div><div>[01:22:03] 13-Bar Long-Cycle Riser started (25.6s)</div><div>[01:22:03] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #58)</div><div>[01:22:07] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #59)</div><div>[01:22:10] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #49)</div><div>[01:22:14] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #56)</div><div>[01:22:17] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #42)</div><div>[01:22:19] Preset loaded: hiphop</div><div>[01:22:21] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #49)</div><div>[01:22:24] 13-Bar Long-Cycle Riser started (33.9s)</div><div>[01:22:24] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #60)</div><div>[01:22:28] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 81 (Cykl #51)</div><div>[01:22:31] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 117 (Cykl #52)</div><div>[01:22:32] MP3 Loop playing in sync with Master Filter</div><div>[01:22:33] MP3 Loop paused</div><div>[01:22:35] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #50)</div><div>[01:22:36] MP3 Loop playing in sync with Master Filter</div><div>[01:22:38] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #51)</div><div>[01:22:42] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #50)</div><div>[01:22:45] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #43)</div><div>[01:22:49] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #51)</div><div>[01:22:52] USB-C MIDI ports active -&gt; Out: 1, In: 1</div><div>[01:22:52] USB-C MIDI ports active -&gt; Out: 1, In: 1</div><div>[01:22:52] USB-C MIDI ports active -&gt; Out: 1, In: 1</div><div>[01:22:52] 13-Bar Long-Cycle Riser started (33.9s)</div><div>[01:22:52] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #61)</div><div>[01:22:56] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #52)</div><div>[01:22:59] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #51)</div><div>[01:23:03] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #44)</div><div>[01:23:06] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #45)</div><div>[01:23:08] 16-Bar Long-Cycle Riser started (41.7s)</div><div>[01:23:10] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #57)</div><div>[01:23:13] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #62)</div><div>[01:23:15] 20-Bar Long-Cycle Riser started (52.2s)</div><div>[01:23:17] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #58)</div><div>[01:23:20] 13-Bar Long-Cycle Riser started (33.9s)</div><div>[01:23:20] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #63)</div><div>[01:23:24] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #52)</div><div>[01:23:27] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #52)</div><div>[01:23:31] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #53)</div><div>[01:23:34] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #59)</div><div>[01:23:35] 13-Bar Long-Cycle Riser started (33.9s)</div><div>[01:23:38] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 109 (Cykl #53)</div><div>[01:23:38] 4-Bar Long-Cycle Riser started (10.4s)</div><div>[01:23:41] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #60)</div><div>[01:23:45] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #54)</div><div>[01:23:47] Loaded MP3/WAV Loop: DragonX_SuperPro_v9_Master_1795219635478.wav (689.66s)</div><div>[01:23:48] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #53)</div><div>[01:23:52] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #53)</div><div>[01:23:55] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #55)</div><div>[01:23:59] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #46)</div><div>[01:24:02] 13-Bar Long-Cycle Riser started (21.4s)</div><div>[01:24:02] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #64)</div><div>[01:24:06] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #61)</div><div>[01:24:09] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #56)</div><div>[01:24:13] 20-Bar Long-Cycle Riser started (32.9s)</div><div>[01:24:13] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #47)</div><div>[01:24:16] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #65)</div><div>[01:24:18] 🛠 SMART NAPRAWA ZAKOŃCZONA: zweryfikowano i naprawiono 1 podsystemów.</div><div>[01:24:20] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #49)</div><div>[01:24:23] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 111 (Cykl #55)</div><div>[01:24:27] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 104 (Cykl #56)</div><div>[01:24:30] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #55)</div><div>[01:24:34] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 99 (Cykl #57)</div><div>[01:24:37] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #67)</div><div>[01:24:41] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 86 (Cykl #58)</div><div>[01:24:44] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #55)</div><div>[01:24:48] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #50)</div><div>[01:24:51] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 85 (Cykl #59)</div><div>[01:24:55] 13-Bar Long-Cycle Riser started (21.4s)</div><div>[01:24:55] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #68)</div><div>[01:24:58] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #58)</div><div>[01:25:02] 13-Bar Long-Cycle Riser started (21.4s)</div><div>[01:25:02] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #69)</div><div>[01:25:05] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #56)</div><div>[01:25:09] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #63)</div><div>[01:25:12] 13-Bar Long-Cycle Riser started (21.4s)</div><div>[01:25:12] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #70)</div><div>[01:25:16] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #64)</div><div>[01:25:19] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #51)</div><div>[01:25:23] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #59)</div><div>[01:25:26] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #65)</div><div>[01:25:30] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #60)</div><div>[01:25:33] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #52)</div><div>[01:25:37] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #57)</div><div>[01:25:40] 13-Bar Long-Cycle Riser started (21.4s)</div><div>[01:25:40] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #71)</div><div>[01:25:44] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #53)</div><div>[01:25:47] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #72)</div><div>[01:25:51] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #73)</div><div>[01:25:54] 13-Bar Long-Cycle Riser started (21.4s)</div><div>[01:25:54] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #74)</div><div>[01:25:58] 13-Bar Long-Cycle Riser started (21.4s)</div><div>[01:25:58] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #75)</div><div>[01:26:01] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #61)</div><div>[01:26:05] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 77 (Cykl #60)</div><div>[01:26:08] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 73 (Cykl #61)</div><div>[01:26:12] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 65 (Cykl #62)</div><div>[01:26:15] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #56)</div><div>[01:26:19] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #58)</div><div>[01:26:22] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #62)</div><div>[01:26:26] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #57)</div><div>[01:26:29] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #66)</div><div>[01:26:33] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #76)</div><div>[01:26:36] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #58)</div><div>[01:26:40] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 93 (Cykl #63)</div><div>[01:26:43] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #54)</div><div>[01:26:47] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #63)</div><div>[01:26:50] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #77)</div><div>[01:26:54] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 91 (Cykl #64)</div><div>[01:26:57] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 72 (Cykl #65)</div><div>[01:27:01] 13-Bar Long-Cycle Riser started (21.4s)</div><div>[01:27:01] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #78)</div><div>[01:27:04] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 94 (Cykl #66)</div><div>[01:27:08] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #64)</div><div>[01:27:11] 13-Bar Long-Cycle Riser started (21.4s)</div><div>[01:27:11] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #79)</div><div>[01:27:15] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #59)</div><div>[01:27:18] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 73 (Cykl #67)</div><div>[01:27:22] 13-Bar Long-Cycle Riser started (21.4s)</div><div>[01:27:22] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #80)</div><div>[01:27:25] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #60)</div><div>[01:27:29] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #65)</div><div>[01:27:32] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 65 (Cykl #68)</div><div>[01:27:36] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #67)</div><div>[01:27:39] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #68)</div><div>[01:27:43] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #81)</div><div>[01:27:46] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 89 (Cykl #69)</div><div>[01:27:50] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #69)</div><div>[01:27:53] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #70)</div><div>[01:27:57] 13-Bar Long-Cycle Riser started (21.4s)</div><div>[01:27:57] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #82)</div><div>[01:28:00] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #59)</div><div>[01:28:04] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #71)</div><div>[01:28:07] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #72)</div><div>[01:28:11] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 116 (Cykl #70)</div><div>[01:28:14] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #55)</div><div>[01:28:18] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #73)</div><div>[01:28:21] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #74)</div><div>[01:28:25] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #61)</div><div>[01:28:28] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #60)</div><div>[01:28:32] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #83)</div><div>[01:28:35] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #66)</div><div>[01:28:39] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #56)</div><div>[01:28:42] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #61)</div><div>[01:28:46] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #62)</div><div>[01:28:49] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #84)</div><div>[01:28:53] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #62)</div><div>[01:28:56] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #57)</div><div>[01:29:00] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 97 (Cykl #71)</div><div>[01:29:03] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #85)</div><div>[01:29:07] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #75)</div><div>[01:29:10] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #76)</div><div>[01:29:14] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #77)</div><div>[01:29:17] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #67)</div><div>[01:29:21] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 112 (Cykl #72)</div><div>[01:29:24] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #78)</div><div>[01:29:28] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #58)</div><div>[01:29:31] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #86)</div><div>[01:29:35] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #87)</div><div>[01:29:38] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #63)</div><div>[01:29:42] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #79)</div><div>[01:29:45] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #64)</div><div>[01:29:49] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #63)</div><div>[01:29:52] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #64)</div><div>[01:29:56] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #80)</div><div>[01:29:59] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #81)</div><div>[01:30:03] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #65)</div><div>[01:30:06] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #59)</div><div>[01:30:10] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #68)</div><div>[01:30:13] 13-Bar Long-Cycle Riser started (21.4s)</div><div>[01:30:13] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #88)</div><div>[01:30:17] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #82)</div><div>[01:30:20] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #69)</div><div>[01:30:24] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #60)</div><div>[01:30:27] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #61)</div><div>[01:30:31] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #89)</div><div>[01:30:34] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #66)</div><div>[01:30:38] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #65)</div><div>[01:30:41] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #83)</div><div>[01:30:45] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #90)</div><div>[01:30:48] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #91)</div><div>[01:30:52] 13-Bar Long-Cycle Riser started (21.4s)</div><div>[01:30:52] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #92)</div><div>[01:30:55] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 118 (Cykl #73)</div><div>[01:30:59] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #93)</div><div>[01:31:02] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 64 (Cykl #74)</div><div>[01:31:06] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #84)</div><div>[01:31:09] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #66)</div><div>[01:31:13] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #70)</div><div>[01:31:16] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #62)</div><div>[01:31:20] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #71)</div><div>[01:31:23] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #94)</div><div>[01:31:27] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #95)</div><div>[01:31:30] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #85)</div><div>[01:31:34] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 73 (Cykl #75)</div><div>[01:31:37] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #86)</div><div>[01:31:41] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #63)</div><div>[01:31:44] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #67)</div><div>[01:31:48] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #96)</div><div>[01:31:51] 13-Bar Long-Cycle Riser started (21.4s)</div><div>[01:31:51] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #97)</div><div>[01:31:55] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #67)</div><div>[01:31:58] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #68)</div><div>[01:32:02] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 114 (Cykl #76)</div><div>[01:32:05] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #87)</div><div>[01:32:09] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #88)</div><div>[01:32:12] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #89)</div><div>[01:32:16] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #72)</div><div>[01:32:19] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #69)</div><div>[01:32:23] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #73)</div><div>[01:32:26] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #74)</div><div>[01:32:30] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #70)</div><div>[01:32:33] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #64)</div><div>[01:32:35] 🛠 SMART NAPRAWA ZAKOŃCZONA: zweryfikowano i naprawiono 1 podsystemów.</div><div>[01:32:37] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #99)</div><div>[01:32:40] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #72)</div><div>[01:32:42] ✅ Wyeksportowano nieskompresowany plik WAV (136.55 MB)</div><div>[01:32:44] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #66)</div><div>[01:32:47] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 100 (Cykl #78)</div><div>[01:32:49] ⏺ Recording True 16-Bit Stereo WAV started...</div><div>[01:32:51] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #100)</div><div>[01:32:54] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #91)</div><div>[01:32:58] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #67)</div><div>[01:33:01] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #92)</div><div>[01:33:05] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #73)</div><div>[01:33:08] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #69)</div><div>[01:33:12] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #70)</div><div>[01:33:15] 13-Bar Long-Cycle Riser started (21.4s)</div><div>[01:33:15] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #101)</div><div>[01:33:19] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #74)</div><div>[01:33:22] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #76)</div><div>[01:33:26] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #93)</div><div>[01:33:29] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #77)</div><div>[01:33:33] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #75)</div><div>[01:33:36] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 110 (Cykl #79)</div><div>[01:33:40] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #102)</div><div>[01:33:43] 13-Bar Long-Cycle Riser started (21.4s)</div><div>[01:33:43] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #103)</div><div>[01:33:47] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #76)</div><div>[01:33:50] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #78)</div><div>[01:33:54] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #68)</div><div>[01:33:57] 13-Bar Long-Cycle Riser started (21.4s)</div><div>[01:33:57] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #104)</div><div>[01:34:01] Saved set: DragonX_v9_Set_1795221240493</div><div>[01:34:01] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #79)</div><div>[01:34:04] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #69)</div><div>[01:34:08] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #80)</div><div>[01:34:11] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #94)</div><div>[01:34:15] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #81)</div><div>[01:34:18] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 93 (Cykl #80)</div><div>[01:34:22] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #70)</div><div>[01:34:25] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #71)</div><div>[01:34:29] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #82)</div><div>[01:34:32] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #72)</div><div>[01:34:36] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #71)</div><div>[01:34:39] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #73)</div><div>[01:34:43] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #77)</div><div>[01:34:46] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #83)</div><div>[01:34:50] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #84)</div><div>[01:34:53] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #74)</div><div>[01:34:57] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #72)</div><div>[01:35:00] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 96 (Cykl #81)</div><div>[01:35:04] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 110 (Cykl #82)</div><div>[01:35:07] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #75)</div><div>[01:35:11] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #73)</div><div>[01:35:14] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #76)</div><div>[01:35:18] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #74)</div><div>[01:35:21] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #85)</div><div>[01:35:25] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #78)</div><div>[01:35:28] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #75)</div><div>[01:35:32] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 74 (Cykl #83)</div><div>[01:35:35] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #79)</div><div>[01:35:39] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 95 (Cykl #84)</div><div>[01:35:42] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #80)</div><div>[01:35:43] 🧬 Brain #4 uruchomił na żywo moduł DSP (217 Hz, Q=8.6)</div><div>[01:35:46] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #95)</div><div>[01:35:49] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #105)</div><div>[01:35:53] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #81)</div><div>[01:35:56] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #96)</div><div>[01:36:00] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #76)</div><div>[01:36:03] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #106)</div><div>[01:36:07] 🛠 SMART NAPRAWA ZAKOŃCZONA: zweryfikowano i naprawiono 1 podsystemów.</div><div>[01:36:11] 7 Autonomic AI Brains Swarm ENGAGED</div><div>[01:36:12] 🛠 SMART NAPRAWA ZAKOŃCZONA: zweryfikowano i naprawiono 1 podsystemów.</div><div>[01:36:14] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #84)</div><div>[01:36:15] 20-Bar Long-Cycle Riser started (32.9s)</div><div>[01:36:18] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 67 (Cykl #87)</div><div>[01:36:21] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #79)</div><div>[01:36:24] 13-Bar Long-Cycle Riser started (21.4s)</div><div>[01:36:25] 13-Bar Long-Cycle Riser started (21.4s)</div><div>[01:36:25] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #109)</div><div>[01:36:28] 13-Bar Long-Cycle Riser started (21.4s)</div><div>[01:36:28] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #110)</div><div>[01:36:32] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 109 (Cykl #88)</div><div>[01:36:35] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #99)</div><div>[01:36:38] 4-Bar Long-Cycle Riser started (6.6s)</div><div>[01:36:39] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #100)</div><div>[01:36:42] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #79)</div><div>[01:36:46] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #85)</div><div>[01:36:49] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #101)</div><div>[01:36:53] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #80)</div><div>[01:36:56] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #80)</div><div>[01:37:00] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #81)</div><div>[01:37:03] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 81 (Cykl #89)</div><div>[01:37:07] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #82)</div><div>[01:37:10] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #102)</div><div>[01:37:14] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #81)</div><div>[01:37:17] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #83)</div><div>[01:37:21] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #103)</div><div>[01:37:24] 13-Bar Long-Cycle Riser started (21.4s)</div><div>[01:37:24] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #111)</div><div>[01:37:28] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #84)</div><div>[01:37:31] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #104)</div><div>[01:37:35] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #88)</div><div>[01:37:38] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #89)</div><div>[01:37:42] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #86)</div><div>[01:37:45] 13-Bar Long-Cycle Riser started (21.4s)</div><div>[01:37:45] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #112)</div><div>[01:37:49] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #82)</div><div>[01:37:52] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #105)</div><div>[01:37:56] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 99 (Cykl #90)</div><div>[01:37:57] ✂ MP3 Loop sliced &amp; retriggered at 277.81s</div><div>[01:37:59] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #90)</div><div>[01:38:03] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #85)</div><div>[01:38:06] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #113)</div><div>[01:38:10] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #87)</div><div>[01:38:13] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 106 (Cykl #91)</div><div>[01:38:16] Loaded MP3/WAV Loop: Jeden Moment (Hypnotic Techno DnB… x 3Y Gun Kara - Jeden Moment (Prod.… (Mashup).mp3 (267.80s)</div><div>[01:38:17] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #88)</div><div>[01:38:19] MP3 Loop paused</div><div>[01:38:20] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #114)</div><div>[01:38:24] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #115)</div><div>[01:38:27] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #116)</div><div>[01:38:31] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #106)</div><div>[01:38:34] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 71 (Cykl #92)</div><div>[01:38:38] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #83)</div><div>[01:38:41] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #117)</div><div>[01:38:45] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #91)</div><div>[01:38:48] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 61 (Cykl #93)</div><div>[01:38:52] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #84)</div><div>[01:38:55] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 85 (Cykl #94)</div><div>[01:38:59] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #107)</div><div>[01:39:02] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #89)</div><div>[01:39:04] 🛠 SMART NAPRAWA ZAKOŃCZONA: zweryfikowano i naprawiono 1 podsystemów.</div><div>[01:39:06] 13-Bar Long-Cycle Riser started (34.3s)</div><div>[01:39:06] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #119)</div><div>[01:39:09] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #93)</div><div>[01:39:13] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #91)</div><div>[01:39:16] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #109)</div><div>[01:39:20] 13-Bar Long-Cycle Riser started (33.5s)</div><div>[01:39:20] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #120)</div><div>[01:39:22] 🧬 Brain #4 uruchomił na żywo moduł DSP (346 Hz, Q=6.9)</div><div>[01:39:23] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #121)</div><div>[01:39:27] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #94)</div><div>[01:39:30] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #95)</div><div>[01:39:34] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #92)</div><div>[01:39:37] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #122)</div><div>[01:39:41] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #93)</div><div>[01:39:44] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 61 (Cykl #96)</div><div>[01:39:48] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #87)</div><div>[01:39:51] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #94)</div><div>[01:39:55] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #110)</div><div>[01:39:58] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 82 (Cykl #97)</div><div>[01:40:02] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #86)</div><div>[01:40:05] 13-Bar Long-Cycle Riser started (33.9s)</div><div>[01:40:05] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #123)</div><div>[01:40:09] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #87)</div><div>[01:40:12] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 68 (Cykl #98)</div><div>[01:40:16] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #95)</div><div>[01:40:19] 13-Bar Long-Cycle Riser started (33.9s)</div><div>[01:40:19] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #124)</div><div>[01:40:23] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #125)</div><div>[01:40:26] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #96)</div><div>[01:40:30] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #111)</div><div>[01:40:33] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #88)</div><div>[01:40:37] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #88)</div><div>[01:40:40] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #97)</div><div>[01:40:44] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #89)</div><div>[01:40:47] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #89)</div><div>[01:40:51] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #96)</div><div>[01:40:54] 13-Bar Long-Cycle Riser started (32.8s)</div><div>[01:40:54] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #126)</div><div>[01:40:58] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #112)</div><div>[01:41:01] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 116 (Cykl #99)</div><div>[01:41:05] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #113)</div><div>[01:41:08] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 83 (Cykl #100)</div><div>[01:41:12] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #127)</div><div>[01:41:15] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #128)</div><div>[01:41:19] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 66 (Cykl #101)</div><div>[01:41:22] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 116 (Cykl #102)</div><div>[01:41:26] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #114)</div><div>[01:41:29] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #98)</div><div>[01:41:32] 🧬 Brain #4 uruchomił na żywo moduł DSP (320 Hz, Q=6.8)</div><div>[01:41:33] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #115)</div><div>[01:41:34] 🧬 Brain #4 uruchomił na żywo moduł DSP (380 Hz, Q=7.0)</div><div>[01:41:35] 🧬 Brain #4 uruchomił na żywo moduł DSP (285 Hz, Q=9.4)</div><div>[01:41:35] 🧬 Brain #4 uruchomił na żywo moduł DSP (208 Hz, Q=3.3)</div><div>[01:41:36] 🧬 Brain #4 uruchomił na żywo moduł DSP (314 Hz, Q=9.5)</div><div>[01:41:36] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 100 (Cykl #103)</div><div>[01:41:38] 🧬 Brain #4 uruchomił na żywo moduł DSP (372 Hz, Q=3.5)</div><div>[01:41:38] 🧬 Brain #4 uruchomił na żywo moduł DSP (242 Hz, Q=3.9)</div><div>[01:41:39] 🧬 Brain #4 uruchomił na żywo moduł DSP (377 Hz, Q=11.9)</div><div>[01:41:39] 🧬 Brain #4 uruchomił na żywo moduł DSP (349 Hz, Q=11.8)</div><div>[01:41:40] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #90)</div><div>[01:41:42] 🧬 Brain #4 uruchomił na żywo moduł DSP (328 Hz, Q=10.7)</div><div>[01:41:42] 🧬 Brain #4 uruchomił na żywo moduł DSP (263 Hz, Q=10.1)</div><div>[01:41:43] 🧬 Brain #4 uruchomił na żywo moduł DSP (189 Hz, Q=5.5)</div><div>[01:41:43] 🧬 Brain #4 uruchomił na żywo moduł DSP (371 Hz, Q=3.4)</div><div>[01:41:43] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #97)</div><div>[01:41:45] 🧬 Brain #4 uruchomił na żywo moduł DSP (171 Hz, Q=3.6)</div><div>[01:41:45] 🧬 Brain #4 uruchomił na żywo moduł DSP (380 Hz, Q=4.7)</div><div>[01:41:46] 🧬 Brain #4 uruchomił na żywo moduł DSP (173 Hz, Q=11.0)</div><div>[01:41:46] 🧬 Brain #4 uruchomił na żywo moduł DSP (246 Hz, Q=10.2)</div><div>[01:41:47] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 111 (Cykl #104)</div><div>[01:41:50] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #129)</div><div>[01:41:54] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #90)</div><div>[01:41:57] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 69 (Cykl #105)</div><div>[01:42:01] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #98)</div><div>[01:42:04] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #91)</div><div>[01:42:08] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #99)</div><div>[01:42:11] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #99)</div><div>[01:42:14] ✅ Wyeksportowano nieskompresowany plik WAV (103.16 MB)</div><div>[01:42:15] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 104 (Cykl #106)</div><div>[01:42:18] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #116)</div><div>[01:42:22] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 87 (Cykl #107)</div><div>[01:42:25] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #100)</div><div>[01:42:29] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #101)</div><div>[01:42:32] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 104 (Cykl #108)</div><div>[01:42:36] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #100)</div><div>[01:42:39] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #91)</div><div>[01:42:40] Preset loaded: reggae-rasta</div><div>[01:42:43] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 99 (Cykl #109)</div><div>[01:42:45] Preset loaded: acid-303</div><div>[01:42:46] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #117)</div><div>[01:42:46] MP3 Loop playing in sync with Master Filter</div><div>[01:42:50] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #92)</div><div>[01:42:53] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #101)</div><div>[01:42:57] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #92)</div><div>[01:43:00] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #93)</div><div>[01:43:04] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 67 (Cykl #110)</div><div>[01:43:07] ⏺ Recording True 16-Bit Stereo WAV started...</div><div>[01:43:07] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #118)</div><div>[01:43:10] ✅ Wyeksportowano nieskompresowany plik WAV (0.53 MB)</div><div>[01:43:11] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #102)</div><div>[01:43:14] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 64 (Cykl #111)</div><div>[01:43:18] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #119)</div><div>[01:43:21] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #93)</div><div>[01:43:25] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #102)</div><div>[01:43:28] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #103)</div><div>[01:43:32] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #104)</div><div>[01:43:35] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #94)</div><div>[01:43:39] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #103)</div><div>[01:43:41] 8-Bar Long-Cycle Riser started (20.4s)</div><div>[01:43:42] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #95)</div><div>[01:43:43] 4-Bar Long-Cycle Riser started (10.1s)</div><div>[01:43:45] 13-Bar Long-Cycle Riser started (32.8s)</div><div>[01:43:46] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #130)</div><div>[01:43:47] DROP EXECUTED · Full spectrum unlocked</div><div>[01:43:49] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #96)</div><div>[01:43:53] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #94)</div><div>[01:43:56] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #120)</div><div>[01:44:00] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #121)</div><div>[01:44:00] 8-Bar Long-Cycle Riser started (21.1s)</div><div>[01:44:03] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 87 (Cykl #112)</div><div>[01:44:07] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #122)</div><div>[01:44:10] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #123)</div><div>[01:44:14] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #124)</div><div>[01:44:17] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #131)</div><div>[01:44:20] Loaded MP3/WAV Loop: Wolf pac .mp3 (344.94s)</div><div>[01:44:21] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #95)</div><div>[01:44:24] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #125)</div><div>[01:44:28] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 71 (Cykl #113)</div><div>[01:44:28] MP3 Loop paused</div><div>[01:44:30] MP3 Loop playing in sync with Master Filter</div><div>[01:44:31] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #96)</div><div>[01:44:35] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #97)</div><div>[01:44:37] ✂ MP3 Loop sliced &amp; retriggered at 4.01s</div><div>[01:44:38] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #132)</div><div>[01:44:42] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #133)</div><div>[01:44:45] 🛠 SMART NAPRAWA ZAKOŃCZONA: zweryfikowano i naprawiono 1 podsystemów.</div><div>[01:44:45] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #105)</div><div>[01:44:49] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #98)</div><div>[01:44:52] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #99)</div><div>[01:44:56] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #99)</div><div>[01:44:59] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #106)</div><div>[01:45:03] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #100)</div><div>[01:45:06] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #101)</div><div>[01:45:10] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #106)</div><div>[01:45:13] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #102)</div><div>[01:45:17] 13-Bar Long-Cycle Riser started (33.2s)</div><div>[01:45:17] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #135)</div><div>[01:45:20] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 110 (Cykl #115)</div><div>[01:45:24] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #107)</div><div>[01:45:24] 📦 Wyeksportowano snapshot HTML v9.1!</div><div>[01:45:27] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #103)</div><div>[01:45:31] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #100)</div><div>[01:45:34] 📦 Wyeksportowano snapshot HTML v9.1!</div><div>[01:45:34] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #107)</div><div>[01:45:48] DRAGON X SUPER PRO STUDIO D7 (v9.0 ULTIMATE) online.</div><div>[01:45:57] Super Pro v9.0 Audio DSP + MP3 Remixer + 8-Track Live Looper ready</div><div>[01:46:16] USB-C MIDI ports active -&gt; Out: 1, In: 1</div><div>[01:46:16] USB-C MIDI ports active -&gt; Out: 1, In: 1</div><div>[01:46:16] USB-C MIDI ports active -&gt; Out: 1, In: 1</div><div>[01:47:51] 🧬 Brain #4 uruchomił na żywo moduł DSP (282 Hz, Q=9.4)</div><div>[01:47:53] 🧬 Brain #4 uruchomił na żywo moduł DSP (151 Hz, Q=3.2)</div><div>[01:47:54] 🧬 Brain #4 uruchomił na żywo moduł DSP (227 Hz, Q=11.3)</div><div>[01:47:55] 🧬 Brain #4 uruchomił na żywo moduł DSP (430 Hz, Q=10.9)</div><div>[01:47:55] 🧬 Brain #4 uruchomił na żywo moduł DSP (117 Hz, Q=4.7)</div><div>[01:47:56] 🧬 Brain #4 uruchomił na żywo moduł DSP (208 Hz, Q=6.0)</div><div>[01:47:56] 🧬 Brain #4 uruchomił na żywo moduł DSP (152 Hz, Q=3.9)</div><div>[01:48:28] Saved set: DragonX_v9_Set_1795222107607</div><div>[01:48:33] Loaded set: DragonX_v9_Set_1795219879661</div><div>[01:48:54] 13-Bar Long-Cycle Riser started (33.5s)</div><div>[01:49:03] Loaded MP3/WAV Loop: DD DJ FLY x Jungle Techno Flight x Fly to the… (Mashup).mp3 (187.00s)</div><div>[01:49:07] MP3 Loop playing in sync with Master Filter</div><div>[01:49:57] ⏺ Recording True 16-Bit Stereo WAV started...</div><div>[01:49:59] ✅ Wyeksportowano nieskompresowany plik WAV (0.33 MB)</div><div>[01:50:01] ⏺ Recording True 16-Bit Stereo WAV started...</div><div>[01:50:31] 🛠 SMART NAPRAWA ZAKOŃCZONA: zweryfikowano i naprawiono 1 podsystemów.</div><div>[01:51:39] 🛠 SMART NAPRAWA ZAKOŃCZONA: zweryfikowano i naprawiono 1 podsystemów.</div><div>[01:51:50] Preset loaded: polish-rap</div><div>[01:51:54] MP3 Loop paused</div><div>[01:51:56] MP3 Loop playing in sync with Master Filter</div><div>[01:55:43] Preset loaded: hiphop</div><div>[01:56:03] ✅ Wyeksportowano nieskompresowany plik WAV (66.14 MB)</div><div>[01:56:04] ⏺ Recording True 16-Bit Stereo WAV started...</div><div>[01:56:49] 8-Bar Long-Cycle Riser started (21.8s)</div><div>[01:56:57] 🛠 SMART NAPRAWA ZAKOŃCZONA: zweryfikowano i naprawiono 1 podsystemów.</div><div>[01:57:00] 16-Bar Long-Cycle Riser started (42.7s)</div><div>[01:57:04] 🛠 SMART NAPRAWA ZAKOŃCZONA: zweryfikowano i naprawiono 1 podsystemów.</div><div>[01:57:28] 🛠 SMART NAPRAWA ZAKOŃCZONA: zweryfikowano i naprawiono 1 podsystemów.</div><div>[01:57:39] 20-Bar Long-Cycle Riser started (53.3s)</div><div>[01:57:55] Preset loaded: reggae-rasta</div><div>[01:58:00] MP3 Loop paused</div><div>[01:58:02] MP3 Loop playing in sync with Master Filter</div><div>[01:58:36] USB-C MIDI ports active -&gt; Out: 1, In: 1</div><div>[01:58:36] USB-C MIDI ports active -&gt; Out: 1, In: 1</div><div>[01:58:36] USB-C MIDI ports active -&gt; Out: 1, In: 1</div><div>[01:58:40] Loaded MP3/WAV Loop: DragonX_SuperPro_v9_Master_1795218576531.wav (1.45s)</div><div>[01:58:42] MP3 Loop paused</div><div>[01:59:00] MP3 Loop playing in sync with Master Filter</div><div>[01:59:20] ✅ Wyeksportowano nieskompresowany plik WAV (35.84 MB)</div><div>[01:59:21] ⏺ Recording True 16-Bit Stereo WAV started...</div><div>[01:59:31] MP3 Loop paused</div><div>[01:59:35] ✅ Wyeksportowano nieskompresowany plik WAV (2.58 MB)</div><div>[01:59:38] ⏺ Recording True 16-Bit Stereo WAV started...</div><div>[01:59:44] MP3 Loop playing in sync with Master Filter</div><div>[02:00:08] 🛠 SMART NAPRAWA ZAKOŃCZONA: zweryfikowano i naprawiono 1 podsystemów.</div><div>[02:00:09] 7 Autonomic AI Brains Swarm ENGAGED</div><div>[02:00:12] 7 Autonomic AI Brains Swarm ENGAGED</div><div>[02:00:13] 🛠 SMART NAPRAWA ZAKOŃCZONA: zweryfikowano i naprawiono 1 podsystemów.</div><div>[02:00:16] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #8)</div><div>[02:00:19] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #9)</div><div>[02:00:23] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #8)</div><div>[02:00:26] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #8)</div><div>[02:00:30] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #10)</div><div>[02:00:33] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #9)</div><div>[02:00:37] 13-Bar Long-Cycle Riser started (33.9s)</div><div>[02:00:37] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #10)</div><div>[02:00:40] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #9)</div><div>[02:00:44] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #8)</div><div>[02:00:47] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #11)</div><div>[02:00:51] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #11)</div><div>[02:00:54] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #8)</div><div>[02:00:58] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #10)</div><div>[02:01:01] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #8)</div><div>[02:01:05] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #9)</div><div>[02:01:08] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #9)</div><div>[02:01:12] Saved set: DragonX_v9_Set_1795222870426</div><div>[02:01:12] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #10)</div><div>[02:01:15] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #12)</div><div>[02:01:19] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #11)</div><div>[02:01:22] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #9)</div><div>[02:01:22] 📦 Wyeksportowano snapshot HTML v9.1!</div><div>[02:01:26] 13-Bar Long-Cycle Riser started (33.9s)</div><div>[02:01:26] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #13)</div><div>[02:01:29] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #10)</div><div>[02:01:30] 🧬 Brain #4 uruchomił na żywo moduł DSP (230 Hz, Q=2.3)</div><div>[02:01:33] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #10)</div><div>[02:01:36] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #11)</div><div>[02:01:37] 🛠 SMART NAPRAWA ZAKOŃCZONA: zweryfikowano i naprawiono 1 podsystemów.</div><div>[02:01:42] 7 Autonomic AI Brains Swarm ENGAGED</div><div>[02:01:43] 🛠 SMART NAPRAWA ZAKOŃCZONA: zweryfikowano i naprawiono 1 podsystemów.</div><div>[02:01:45] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #14)</div><div>[02:01:49] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #13)</div><div>[02:01:52] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #15)</div><div>[02:01:56] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #16)</div><div>[02:01:59] 13-Bar Long-Cycle Riser started (33.9s)</div><div>[02:01:59] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #16)</div><div>[02:02:00] 8-Bar Long-Cycle Riser started (20.9s)</div><div>[02:02:02] 8-Bar Long-Cycle Riser started (20.9s)</div><div>[02:02:03] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #17)</div><div>[02:02:06] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 66 (Cykl #10)</div><div>[02:02:10] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #18)</div><div>[02:02:13] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 108 (Cykl #11)</div><div>[02:02:17] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #19)</div><div>[02:02:18] MP3 Loop paused</div><div>[02:02:19] MP3 Loop playing in sync with Master Filter</div><div>[02:02:20] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #14)</div><div>[02:02:24] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #14)</div><div>[02:02:24] Loaded MP3/WAV Loop: DragonX_SuperPro_v9_Master_1795220413806.wav (772.27s)</div><div>[02:02:27] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #14)</div><div>[02:02:27] ✂ MP3 Loop sliced &amp; retriggered at 343.38s</div><div>[02:02:31] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #13)</div><div>[02:02:34] 13-Bar Long-Cycle Riser started (33.9s)</div><div>[02:02:34] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #20)</div><div>[02:02:38] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #14)</div><div>[02:02:41] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #15)</div><div>[02:02:44] ✅ Wyeksportowano nieskompresowany plik WAV (33.95 MB)</div><div>[02:02:45] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #15)</div><div>[02:02:48] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 83 (Cykl #12)</div><div>[02:02:52] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #16)</div><div>[02:02:55] 13-Bar Long-Cycle Riser started (34.7s)</div><div>[02:02:55] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #21)</div><div>[02:02:59] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #15)</div><div>[02:03:02] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #22)</div><div>[02:03:06] 13-Bar Long-Cycle Riser started (33.5s)</div><div>[02:03:06] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #23)</div><div>[02:03:09] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #15)</div><div>[02:03:12] Preset loaded: polish-rap</div><div>[02:03:13] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #16)</div><div>[02:03:16] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 83 (Cykl #13)</div><div>[02:03:20] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #16)</div><div>[02:03:23] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #17)</div><div>[02:03:27] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #17)</div><div>[02:03:30] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #16)</div><div>[02:03:34] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 113 (Cykl #14)</div><div>[02:03:37] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #17)</div><div>[02:03:41] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #17)</div><div>[02:03:44] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #17)</div><div>[02:03:48] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 75 (Cykl #15)</div><div>[02:03:51] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #18)</div><div>[02:03:55] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #18)</div><div>[02:03:58] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #18)</div><div>[02:04:01] 4-Bar Long-Cycle Riser started (10.1s)</div><div>[02:04:02] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #18)</div><div>[02:04:05] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #19)</div><div>[02:04:07] 🛠 SMART NAPRAWA ZAKOŃCZONA: zweryfikowano i naprawiono 1 podsystemów.</div><div>[02:04:09] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #20)</div><div>[02:04:11] 🛠 SMART NAPRAWA ZAKOŃCZONA: zweryfikowano i naprawiono 1 podsystemów.</div><div>[02:04:26] 🧬 Brain #4 uruchomił na żywo moduł DSP (201 Hz, Q=6.2)</div><div>[09:58:20] DRAGON X SUPER PRO STUDIO D7 (v9.0 ULTIMATE) online.</div><div>[09:58:23] Super Pro v9.0 Audio DSP + MP3 Remixer + 8-Track Live Looper ready</div><div>[09:58:31] Preset loaded: hiphop</div><div>[09:59:18] USB-C MIDI ports active -&gt; Out: 1, In: 1</div><div>[09:59:18] USB-C MIDI ports active -&gt; Out: 1, In: 1</div><div>[09:59:18] USB-C MIDI ports active -&gt; Out: 1, In: 1</div><div>[09:59:48] USB-C MIDI ports active -&gt; Out: 1, In: 1</div><div>[09:59:48] USB-C MIDI ports active -&gt; Out: 1, In: 1</div><div>[09:59:48] USB-C MIDI ports active -&gt; Out: 1, In: 1</div><div>[10:00:43] 7 Autonomic AI Brains Swarm ENGAGED</div><div>[10:00:46] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #1)</div><div>[10:00:47] 🛠 SMART NAPRAWA ZAKOŃCZONA: zweryfikowano i naprawiono 1 podsystemów.</div><div>[10:00:50] [Brain #7 · Grok-Supreme] -&gt; ORKIESTRACJA GROK OK (Cykl #3)</div><div>[10:00:53] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 71 (Cykl #2)</div><div>[10:00:57] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #2)</div><div>[10:01:00] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #2)</div><div>[10:01:04] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 74 (Cykl #3)</div><div>[10:01:07] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #2)</div><div>[10:01:11] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #2)</div><div>[10:01:14] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #3)</div><div>[10:01:18] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #3)</div><div>[10:01:21] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #3)</div><div>[10:01:24] 🛠 SMART NAPRAWA ZAKOŃCZONA: zweryfikowano i naprawiono 1 podsystemów.</div><div>[10:01:25] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #5)</div><div>[10:01:28] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #4)</div><div>[10:01:32] [Brain #2 · Groove-Architect] -&gt; NOWY RYTM EUCLIDEAN (Cykl #5)</div><div>[10:01:35] [Brain #5 · Acid-Sculptor] -&gt; FILTR LPF -&gt; 72 (Cykl #5)</div><div>[10:01:39] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #5)</div><div>[10:01:42] [Brain #6 · Drop-Director] -&gt; 13-BAR TENSION SYNC (Cykl #5)</div><div>[10:01:46] [Brain #1 · DSP-Healer] -&gt; AUDIO ZOPTYMALIZOWANE (Cykl #6)</div><div>[10:01:49] [Brain #3 · MIDI-Bridge] -&gt; USB-C CLOCK SYNC OK (Cykl #3)</div><div>[10:01:53] [Brain #4 · Code-Forge] -&gt; KOD DSP WYGENEROWANY (Cykl #6)</div></div>
+</div>
+
+<script>
+// === SUPER PRO v9.0 AUDIO, MP3 REMIXER, 8-TRACK LIVE LOOPER, WAV RECORDER & 7 AI BRAINS ===
+let audioCtx = null;
+let masterGain, masterFilter, compressor, delayNode, delayFeedback, shaperNode, analyser, wavProcessor;
+let isRecordingWAV = false;
+let wavLeftBuffers = [];
+let wavRightBuffers = [];
+
+// MP3/WAV Loop Remixer state
+let mp3AudioBuffer = null;
+let mp3SourceNode = null;
+let mp3GainNode = null;
+let isMP3Playing = false;
+
+// 8-Track Live Looper state
+let activeLoopRecSlot = -1;
+let loopRecLeft = [];
+let loopRecRight = [];
+const liveLoops = Array.from({ length: 8 }, (_, i) => ({
+  id: i,
+  buffer: null,
+  source: null,
+  playing: false,
+  recording: false
+}));
+
+let isPlaying = false;
+let currentStep = 0;
+let stepTimer = null;
+let midiClockTimer = null;
+let midiAccess = null;
+let midiOutputs = [];
+let midiInputs = [];
+let clockSlaveMode = false;
+let incomingClockCount = 0;
+let lastClockTime = 0;
+let tapTimes = [];
+
+let swarmActive = false;
+let swarmTimer = null;
+let liveAutoPaint = false;
+let autoBarCounter = 0;
+let isMouseDown = false;
+let brushMode = 1;
+let lfoPhase = 0;
+
+const params = { bpm: 128 };
+
+const aiBrains = [
+  { id: 1, name: 'Brain #1 · DSP-Healer',      role: 'Anty-clipping, limiter master i balans pasma', fixes: 0, status: 'CZUWANIE' },
+  { id: 2, name: 'Brain #2 · Groove-Architect',role: 'Polirytmia Euclidean i ewolucja pętli',       fixes: 0, status: 'CZUWANIE' },
+  { id: 3, name: 'Brain #3 · MIDI-Bridge',     role: 'Zegar USB-C 24 PPQN i synchronizacja CC',    fixes: 0, status: 'CZUWANIE' },
+  { id: 4, name: 'Brain #4 · Code-Forge',      role: 'Generowanie i wstrzykiwanie modułów JS',     fixes: 0, status: 'CZUWANIE' },
+  { id: 5, name: 'Brain #5 · Acid-Sculptor',   role: 'Modulacja filtrów 303, LFO i rezonansu',     fixes: 0, status: 'CZUWANIE' },
+  { id: 6, name: 'Brain #6 · Drop-Director',   role: 'Przejścia 4/8/13/16/20 taktów i dropy',      fixes: 0, status: 'CZUWANIE' },
+  { id: 7, name: 'Brain #7 · Grok-Supreme',    role: 'Nadrzędna orkiestracja SI i optymalizacja',  fixes: 0, status: 'CZUWANIE' }
+];
+
+const ccControls = [
+  { key: 'tune',   name: 'Tune (Pitch)',   cc: 21, val: 64,  lfo: false, speed: 0.15 },
+  { key: 'start',  name: 'Sample Start',   cc: 22, val: 0,   lfo: false, speed: 0.25 },
+  { key: 'length', name: 'Sample Length',  cc: 23, val: 90,  lfo: false, speed: 0.10 },
+  { key: 'slope',  name: 'Env Slope',      cc: 24, val: 64,  lfo: false, speed: 0.18 },
+  { key: 'dist',   name: 'Distortion',     cc: 25, val: 20,  lfo: false, speed: 0.08 },
+  { key: 'hpf',    name: 'HPF Cutoff',     cc: 26, val: 0,   lfo: false, speed: 0.12 },
+  { key: 'lpf',    name: 'LPF Cutoff',     cc: 27, val: 100, lfo: false, speed: 0.14 },
+  { key: 'res',    name: 'Resonance',      cc: 28, val: 35,  lfo: false, speed: 0.20 },
+  { key: 'level',  name: 'Mixer Level',    cc: 29, val: 110, lfo: false, speed: 0.05 },
+  { key: 'pan',    name: 'Stereo Pan',     cc: 30, val: 64,  lfo: false, speed: 0.22 },
+  { key: 'reverb', name: 'Reverb Send',    cc: 31, val: 30,  lfo: false, speed: 0.09 },
+  { key: 'delay',  name: 'Delay Send',     cc: 32, val: 25,  lfo: false, speed: 0.11 }
+];
+
+const trackDefs = [
+  { id: 't1', name: 'T1: KICK',  note: 36, ch: 1, keyHint: '1', gain: 1.0, mute: false, solo: false },
+  { id: 't2', name: 'T2: SNARE', note: 38, ch: 2, keyHint: '2', gain: 0.9, mute: false, solo: false },
+  { id: 't3', name: 'T3: HAT',   note: 42, ch: 3, keyHint: '3', gain: 0.85,mute: false, solo: false },
+  { id: 't4', name: 'T4: BASS',  note: 36, ch: 4, keyHint: '4', gain: 0.95,mute: false, solo: false },
+  { id: 't5', name: 'T5: LEAD',  note: 48, ch: 5, keyHint: '5', gain: 0.8, mute: false, solo: false },
+  { id: 't6', name: 'T6: PAD',   note: 60, ch: 6, keyHint: '6', gain: 0.75,mute: false, solo: false },
+  { id: 't7', name: 'T7: PERC',  note: 45, ch: 7, keyHint: '7', gain: 0.8, mute: false, solo: false },
+  { id: 't8', name: 'T8: FX',    note: 50, ch: 8, keyHint: '8', gain: 0.85,mute: false, solo: false }
+];
+
+let patterns = {
+  t1: [2,0,0,0, 1,0,0,0, 2,0,0,0, 1,0,1,0],
+  t2: [0,0,0,0, 2,0,0,0, 0,0,0,0, 2,0,0,1],
+  t3: [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,2,1],
+  t4: [1,0,1,2, 0,1,0,1, 1,0,2,0, 1,1,0,2],
+  t5: [2,0,0,1, 0,0,2,0, 0,1,0,0, 2,0,1,0],
+  t6: [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
+  t7: [0,1,0,0, 0,1,0,1, 0,1,0,0, 0,1,0,1],
+  t8: [0,0,0,0, 0,0,0,2, 0,0,0,0, 0,0,0,2]
+};
+
+let decks = Array(32).fill(false);
+for (let i = 0; i < 8; i++) decks[i] = true;
+
+document.addEventListener('mousedown', () => isMouseDown = true);
+document.addEventListener('mouseup', () => isMouseDown = false);
+
+document.addEventListener('keydown', (e) => {
+  if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  const idx = parseInt(e.key) - 1;
+  if (idx >= 0 && idx < 8) hitMPCPad(idx);
+});
+
+function log(msg) {
+  const el = document.getElementById('log');
+  const line = document.createElement('div');
+  line.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+  el.appendChild(line);
+  el.scrollTop = el.scrollHeight;
+}
+
+function getCC(key) {
+  const item = ccControls.find(c => c.key === key);
+  return item ? item.val : 64;
+}
+
+function makeDistortionCurve(amount) {
+  const k = amount * 2;
+  const n = 44100;
+  const curve = new Float32Array(n);
+  for (let i = 0; i < n; ++i) {
+    const x = (i * 2) / n - 1;
+    curve[i] = ((3 + k) * x * 20 * (Math.PI / 180)) / (Math.PI + k * Math.abs(x));
+  }
+  return curve;
+}
+
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = 0.8;
+
+    shaperNode = audioCtx.createWaveShaper();
+    shaperNode.curve = makeDistortionCurve(getCC('dist'));
+    shaperNode.oversample = '2x';
+
+    masterFilter = audioCtx.createBiquadFilter();
+    masterFilter.type = 'lowpass';
+    masterFilter.frequency.value = 16000;
+    masterFilter.Q.value = 1.5;
+
+    delayNode = audioCtx.createDelay(1.0);
+    delayNode.delayTime.value = (60 / params.bpm) * 0.75;
+    delayFeedback = audioCtx.createGain();
+    delayFeedback.gain.value = 0.25;
+    const delayWet = audioCtx.createGain();
+    delayWet.gain.value = 0.25;
+
+    delayNode.connect(delayFeedback);
+    delayFeedback.connect(delayNode);
+    delayNode.connect(delayWet);
+
+    compressor = audioCtx.createDynamicsCompressor();
+    compressor.threshold.value = -10;
+    compressor.ratio.value = 6;
+
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 256;
+
+    mp3GainNode = audioCtx.createGain();
+    mp3GainNode.gain.value = 0.85;
+    mp3GainNode.connect(masterFilter);
+
+    // Captures PCM for both True WAV Recorder and 8-Track Live Looper
+    wavProcessor = audioCtx.createScriptProcessor(4096, 2, 2);
+    wavProcessor.onaudioprocess = (e) => {
+      const inL = e.inputBuffer.getChannelData(0);
+      const inR = e.inputBuffer.getChannelData(1);
+      if (isRecordingWAV) {
+        wavLeftBuffers.push(new Float32Array(inL));
+        wavRightBuffers.push(new Float32Array(inR));
+      }
+      if (activeLoopRecSlot >= 0) {
+        loopRecLeft.push(new Float32Array(inL));
+        loopRecRight.push(new Float32Array(inR));
+      }
+    };
+
+    shaperNode.connect(masterFilter);
+    masterFilter.connect(compressor);
+    masterFilter.connect(delayNode);
+    delayWet.connect(compressor);
+    compressor.connect(masterGain);
+    masterGain.connect(analyser);
+    masterGain.connect(wavProcessor);
+    wavProcessor.connect(audioCtx.destination);
+    analyser.connect(audioCtx.destination);
+
+    startVisualizer();
+    log('Super Pro v9.0 Audio DSP + MP3 Remixer + 8-Track Live Looper ready');
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+// === MP3 / WAV LOOP REMIXER ===
+async function loadMP3LoopFile(event) {
+  initAudio();
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const arrayBuf = await file.arrayBuffer();
+    mp3AudioBuffer = await audioCtx.decodeAudioData(arrayBuf);
+    const btn = document.getElementById('mp3PlayBtn');
+    btn.disabled = false;
+    btn.textContent = `▶ MP3 LOOP: ${file.name.slice(0, 18)}`;
+    log(`Loaded MP3/WAV Loop: ${file.name} (${mp3AudioBuffer.duration.toFixed(2)}s)`);
+  } catch (e) {
+    log('Audio decode error: ' + e.message);
+  }
+}
+
+function toggleMP3Loop() {
+  initAudio();
+  if (!mp3AudioBuffer) return;
+  const btn = document.getElementById('mp3PlayBtn');
+  if (isMP3Playing) {
+    if (mp3SourceNode) { try { mp3SourceNode.stop(); } catch(e){} }
+    isMP3Playing = false;
+    btn.classList.remove('active');
+    log('MP3 Loop paused');
+  } else {
+    mp3SourceNode = audioCtx.createBufferSource();
+    mp3SourceNode.buffer = mp3AudioBuffer;
+    mp3SourceNode.loop = true;
+    mp3SourceNode.playbackRate.value = (parseInt(document.getElementById('mp3Rate').value) || 100) / 100;
+    mp3SourceNode.connect(mp3GainNode);
+    mp3SourceNode.start();
+    isMP3Playing = true;
+    btn.classList.add('active');
+    log('MP3 Loop playing in sync with Master Filter');
+  }
+}
+
+function updateMP3Rate(val) {
+  if (mp3SourceNode) mp3SourceNode.playbackRate.value = val / 100;
+}
+
+function updateMP3Vol(val) {
+  if (mp3GainNode) mp3GainNode.gain.value = val / 100;
+}
+
+function sliceMP3Loop() {
+  if (!mp3AudioBuffer || !isMP3Playing) return;
+  if (mp3SourceNode) { try { mp3SourceNode.stop(); } catch(e){} }
+  mp3SourceNode = audioCtx.createBufferSource();
+  mp3SourceNode.buffer = mp3AudioBuffer;
+  mp3SourceNode.loop = true;
+  mp3SourceNode.playbackRate.value = (parseInt(document.getElementById('mp3Rate').value) || 100) / 100;
+  mp3SourceNode.connect(mp3GainNode);
+  const randomOffset = Math.random() * (mp3AudioBuffer.duration * 0.75);
+  mp3SourceNode.start(0, randomOffset);
+  log(`✂ MP3 Loop sliced & retriggered at ${randomOffset.toFixed(2)}s`);
+}
+
+// === 8-TRACK LIVE LOOPER ===
+function toggleLoopSlotRec(slotIdx) {
+  initAudio();
+  const slot = liveLoops[slotIdx];
+  if (!slot.recording) {
+    if (activeLoopRecSlot >= 0) return log('Zatrzymaj najpierw nagrywanie aktywnego slotu!');
+    loopRecLeft = [];
+    loopRecRight = [];
+    slot.recording = true;
+    activeLoopRecSlot = slotIdx;
+    renderLooper();
+    log(`⏺ Live Looper Slot #${slotIdx + 1}: nagrywanie pętli...`);
+  } else {
+    slot.recording = false;
+    activeLoopRecSlot = -1;
+    let totalLen = 0;
+    loopRecLeft.forEach(b => totalLen += b.length);
+    if (totalLen > 0) {
+      const buf = audioCtx.createBuffer(2, totalLen, audioCtx.sampleRate);
+      const outL = buf.getChannelData(0);
+      const outR = buf.getChannelData(1);
+      let pos = 0;
+      for (let i = 0; i < loopRecLeft.length; i++) {
+        outL.set(loopRecLeft[i], pos);
+        outR.set(loopRecRight[i], pos);
+        pos += loopRecLeft[i].length;
+      }
+      slot.buffer = buf;
+      playLoopSlot(slotIdx);
+      log(`✅ Live Looper Slot #${slotIdx + 1}: nagrano ${(totalLen / audioCtx.sampleRate).toFixed(2)}s i uruchomiono pętlę!`);
+    }
+    renderLooper();
+  }
+}
+
+function playLoopSlot(slotIdx) {
+  initAudio();
+  const slot = liveLoops[slotIdx];
+  if (!slot.buffer) return;
+  if (slot.playing) {
+    if (slot.source) { try { slot.source.stop(); } catch(e){} }
+    slot.playing = false;
+  } else {
+    const src = audioCtx.createBufferSource();
+    src.buffer = slot.buffer;
+    src.loop = true;
+    src.connect(masterGain);
+    src.start();
+    slot.source = src;
+    slot.playing = true;
+  }
+  renderLooper();
+}
+
+function clearLoopSlot(slotIdx) {
+  const slot = liveLoops[slotIdx];
+  if (slot.source) { try { slot.source.stop(); } catch(e){} }
+  slot.playing = false;
+  slot.recording = false;
+  slot.buffer = null;
+  renderLooper();
+}
+
+// === TRUE 16-BIT WAV RECORDER ===
+function toggleTrueWAVRecording() {
+  initAudio();
+  const btn = document.getElementById('recBtn');
+  if (!isRecordingWAV) {
+    wavLeftBuffers = [];
+    wavRightBuffers = [];
+    isRecordingWAV = true;
+    btn.textContent = '⏹ STOP & ZAPISZ .WAV';
+    btn.classList.add('active');
+    log('⏺ Recording True 16-Bit Stereo WAV started...');
+  } else {
+    isRecordingWAV = false;
+    btn.textContent = '⏺ REC TRUE WAV (48kHz)';
+    btn.classList.remove('active');
+    exportPCMToWAV();
+  }
+}
+
+function exportPCMToWAV() {
+  const sampleRate = audioCtx.sampleRate;
+  let totalLen = 0;
+  wavLeftBuffers.forEach(b => totalLen += b.length);
+  if (totalLen === 0) return;
+
+  const wavBuffer = new ArrayBuffer(44 + totalLen * 4);
+  const view = new DataView(wavBuffer);
+  const writeStr = (offset, str) => { for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i)); };
+
+  writeStr(0, 'RIFF');
+  view.setUint32(4, 36 + totalLen * 4, true);
+  writeStr(8, 'WAVE');
+  writeStr(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 2, true);
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * 4, true);
+  view.setUint16(32, 4, true);
+  view.setUint16(34, 16, true);
+  writeStr(36, 'data');
+  view.setUint32(40, totalLen * 4, true);
+
+  let offset = 44;
+  for (let b = 0; b < wavLeftBuffers.length; b++) {
+    const L = wavLeftBuffers[b];
+    const R = wavRightBuffers[b];
+    for (let i = 0; i < L.length; i++) {
+      const sL = Math.max(-1, Math.min(1, L[i]));
+      const sR = Math.max(-1, Math.min(1, R[i]));
+      view.setInt16(offset, sL < 0 ? sL * 0x8000 : sL * 0x7FFF, true);
+      view.setInt16(offset + 2, sR < 0 ? sR * 0x8000 : sR * 0x7FFF, true);
+      offset += 4;
+    }
+  }
+
+  const blob = new Blob([view], { type: 'audio/wav' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `DragonX_SuperPro_v9_Master_${Date.now()}.wav`;
+  a.click();
+  log(`✅ Wyeksportowano nieskompresowany plik WAV (${(blob.size / 1024 / 1024).toFixed(2)} MB)`);
+}
+
+// === PRO MIXER & SYNTH VOICES ===
+function isTrackAudible(tr) {
+  const anySolo = trackDefs.some(t => t.solo);
+  if (anySolo) return tr.solo;
+  return !tr.mute;
+}
+
+function triggerInternalVoice(trackId, step, accent) {
+  if (!audioCtx) return;
+  const tr = trackDefs.find(t => t.id === trackId);
+  if (tr && !isTrackAudible(tr)) return;
+
+  const chGain = tr ? tr.gain : 1.0;
+  const now = audioCtx.currentTime;
+  const tuneRatio = 0.75 + (getCC('tune') / 127) * 0.5;
+  const decScale = 0.2 + (getCC('length') / 127) * 0.4;
+
+  if (trackId === 't1') {
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime((accent ? 165 : 145) * tuneRatio, now);
+    osc.frequency.exponentialRampToValueAtTime(38 * tuneRatio, now + 0.14);
+    g.gain.setValueAtTime((accent ? 1.0 : 0.75) * chGain, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + decScale);
+    osc.connect(g); g.connect(shaperNode);
+    osc.start(now); osc.stop(now + decScale);
+  } else if (trackId === 't2') {
+    const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.2, audioCtx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const src = audioCtx.createBufferSource(); src.buffer = buf;
+    const f = audioCtx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 900;
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime((accent ? 0.65 : 0.4) * chGain, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+    src.connect(f); f.connect(g); g.connect(shaperNode);
+    src.start(now); src.stop(now + 0.18);
+  } else if (trackId === 't3' || trackId === 't7') {
+    const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.08, audioCtx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const src = audioCtx.createBufferSource(); src.buffer = buf;
+    const f = audioCtx.createBiquadFilter();
+    f.type = trackId === 't3' ? 'highpass' : 'bandpass';
+    f.frequency.value = trackId === 't3' ? 6800 : 1800 * tuneRatio;
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime((accent ? 0.3 : 0.15) * chGain, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+    src.connect(f); f.connect(g); g.connect(masterFilter);
+    src.start(now); src.stop(now + 0.08);
+  } else if (trackId === 't4') {
+    const scale = [55, 55, 65.41, 73.42, 82.41, 98, 110];
+    const osc = audioCtx.createOscillator();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(scale[step % scale.length] * tuneRatio, now);
+    const f = audioCtx.createBiquadFilter(); f.type = 'lowpass';
+    const cut = 200 + (getCC('lpf') / 127) * 2600;
+    f.frequency.setValueAtTime(accent ? cut * 1.7 : cut, now);
+    f.frequency.exponentialRampToValueAtTime(140, now + 0.2);
+    f.Q.value = 2 + (getCC('res') / 127) * 14;
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime((accent ? 0.45 : 0.28) * chGain, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+    osc.connect(f); f.connect(g); g.connect(shaperNode);
+    osc.start(now); osc.stop(now + 0.25);
+  } else {
+    const notes = [220, 261.63, 329.63, 392.00, 440.00, 523.25];
+    const osc = audioCtx.createOscillator();
+    osc.type = trackId === 't6' ? 'triangle' : 'sawtooth';
+    osc.frequency.setValueAtTime(notes[(step * 3) % notes.length] * tuneRatio, now);
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime((accent ? 0.22 : 0.11) * chGain, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+    osc.connect(g); g.connect(masterFilter);
+    osc.start(now); osc.stop(now + 0.26);
+  }
+}
+
+// === KAOSS XY TOUCHPAD ===
+function initXYPad() {
+  const pad = document.getElementById('xyPad');
+  const dot = document.getElementById('xyDot');
+  let active = false;
+
+  const updateXY = (e) => {
+    initAudio();
+    const rect = pad.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    const x = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    const y = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+
+    dot.style.left = (x * 100) + '%';
+    dot.style.top = (y * 100) + '%';
+
+    const lpfVal = Math.round(x * 127);
+    const resVal = Math.round((1 - y) * 127);
+    manualCCChange('lpf', lpfVal);
+    manualCCChange('res', resVal);
+    const slLpf = document.getElementById('slider_lpf');
+    const slRes = document.getElementById('slider_res');
+    if (slLpf) slLpf.value = lpfVal;
+    if (slRes) slRes.value = resVal;
+  };
+
+  pad.addEventListener('mousedown', (e) => { active = true; updateXY(e); });
+  window.addEventListener('mousemove', (e) => { if (active) updateXY(e); });
+  window.addEventListener('mouseup', () => active = false);
+  pad.addEventListener('touchstart', (e) => { active = true; updateXY(e); });
+  pad.addEventListener('touchmove', (e) => { if (active) { e.preventDefault(); updateXY(e); } });
+  pad.addEventListener('touchend', () => active = false);
+}
+
+// === 7 AUTONOMIC AI BRAINS ===
+function toggle7BrainsSwarm() {
+  initAudio();
+  swarmActive = !swarmActive;
+  const btn = document.getElementById('swarmBtn');
+  btn.textContent = `🧠 RÓJ 7 MÓZGÓW AI: ${swarmActive ? 'AKTYWNY (AUTO-BUILD)' : 'OFF'}`;
+  btn.classList.toggle('active', swarmActive);
+
+  if (swarmActive) {
+    if (!isPlaying) togglePlay();
+    aiBrains.forEach(b => b.status = 'PRACUJE · PRO OPT');
+    renderBrains();
+    log('7 Autonomic AI Brains Swarm ENGAGED');
+    swarmTimer = setInterval(runSwarmCycle, 3500);
+  } else {
+    clearInterval(swarmTimer);
+    aiBrains.forEach(b => b.status = 'CZUWANIE');
+    renderBrains();
+  }
+}
+
+function runSwarmCycle() {
+  const bIdx = Math.floor(Math.random() * aiBrains.length);
+  const brain = aiBrains[bIdx];
+  brain.fixes++;
+
+  if (brain.id === 1 && compressor && masterGain) {
+    masterGain.gain.value = 0.8; compressor.threshold.value = -10;
+    brain.status = 'AUDIO ZOPTYMALIZOWANE';
+  } else if (brain.id === 2) {
+    patterns.t7 = euclideanRhythm(5 + Math.floor(Math.random() * 5), 16);
+    renderSequencer();
+    brain.status = 'NOWY RYTM EUCLIDEAN';
+  } else if (brain.id === 3) {
+    sendCircuitInitSnapshot();
+    brain.status = 'USB-C CLOCK SYNC OK';
+  } else if (brain.id === 4) {
+    generateCustomPluginModule(true);
+    brain.status = 'KOD DSP WYGENEROWANY';
+  } else if (brain.id === 5) {
+    const newCut = 60 + Math.floor(Math.random() * 60);
+    manualCCChange('lpf', newCut);
+    const sl = document.getElementById('slider_lpf');
+    if (sl) sl.value = newCut;
+    brain.status = `FILTR LPF -> ${newCut}`;
+  } else if (brain.id === 6) {
+    if (Math.random() > 0.6) triggerBuildFX(13);
+    brain.status = '13-BAR TENSION SYNC';
+  } else if (brain.id === 7) {
+    autoPaintWave();
+    brain.status = 'ORKIESTRACJA GROK OK';
+  }
+  renderBrains();
+  log(`[${brain.name}] -> ${brain.status} (Cykl #${brain.fixes})`);
+}
+
+function runSmartDiagnosticsAndFix() {
+  initAudio();
+  let repaired = 0;
+  if (audioCtx.state !== 'running') { audioCtx.resume(); repaired++; }
+  const totalHits = Object.values(patterns).flat().reduce((a, b) => a + b, 0);
+  if (totalHits === 0) { autoPaintBeat('four-on-floor'); repaired++; }
+  if (masterFilter && masterFilter.frequency.value < 400) {
+    masterFilter.frequency.setValueAtTime(16000, audioCtx.currentTime);
+    repaired++;
+  }
+  sendCircuitInitSnapshot();
+  repaired++;
+  aiBrains.forEach(b => { b.fixes++; b.status = 'NAPRAWIONO · 100%'; });
+  renderBrains();
+  document.getElementById('healthBadge').textContent = 'v9.0 PRO · 100% HEALED';
+  log(`🛠 SMART NAPRAWA ZAKOŃCZONA: zweryfikowano i naprawiono ${repaired} podsystemów.`);
+}
+
+function executeAICommand() {
+  initAudio();
+  const input = document.getElementById('aiPrompt');
+  const cmd = (input.value || '').toLowerCase();
+  if (!cmd) return;
+  log(`🧠 Rozkaz AI: "${input.value}"`);
+  if (cmd.includes('acid') || cmd.includes('bass') || cmd.includes('303')) {
+    applyGenrePreset('acid-303'); toggleSingleLFO('lpf');
+  } else if (cmd.includes('drop')) { triggerDrop(); }
+  else if (cmd.includes('13')) { triggerBuildFX(13); }
+  else if (cmd.includes('20')) { triggerBuildFX(20); }
+  else if (cmd.includes('riser') || cmd.includes('build')) { triggerBuildFX(8); }
+  else if (cmd.includes('napraw') || cmd.includes('fix')) { runSmartDiagnosticsAndFix(); }
+  else if (cmd.includes('trap') || cmd.includes('rap')) { applyGenrePreset('polish-rap'); }
+  else { autoPaintBeat('euclidean'); toggleAllLFO(); }
+  aiBrains[6].fixes++; aiBrains[6].status = 'ROZKAZ WYKONANY';
+  renderBrains();
+  input.value = '';
+}
+
+function generateCustomPluginModule(silent = false) {
+  const freq = 110 + Math.floor(Math.random() * 330);
+  const qVal = (2 + Math.random() * 10).toFixed(1);
+  const code = `// [AI Brain #4 Code-Forge + Brain #7 Grok-Supreme DSP Node]
+const grokOsc = audioCtx.createOscillator();
+const grokFilter = audioCtx.createBiquadFilter();
+grokOsc.type = 'sawtooth';
+grokOsc.frequency.value = ${freq};
+grokFilter.type = 'bandpass';
+grokFilter.frequency.value = ${freq * 2};
+grokFilter.Q.value = ${qVal};
+grokOsc.connect(grokFilter); grokFilter.connect(masterFilter);
+grokOsc.start(); grokOsc.stop(audioCtx.currentTime + 0.35);`;
+
+  document.getElementById('codeSandbox').value = code;
+  if (audioCtx && !silent) {
+    try {
+      new Function('audioCtx', 'masterFilter', code)(audioCtx, masterFilter);
+      log(`🧬 Brain #4 uruchomił na żywo moduł DSP (${freq} Hz, Q=${qVal})`);
+    } catch (e) { log('Sandbox error: ' + e.message); }
+  }
+}
+
+// === USB-C MIDI ===
+async function connectUSBMIDI() {
+  try {
+    if (!navigator.requestMIDIAccess) throw new Error('Brak obsługi Web MIDI');
+    midiAccess = await navigator.requestMIDIAccess({ sysex: false });
+    refreshMIDIPorts();
+    midiAccess.onstatechange = () => refreshMIDIPorts();
+  } catch (e) {
+    document.getElementById('usbStatus').textContent = 'USB-C MIDI: DSP FALLBACK';
+    log(`USB-C MIDI info: ${e.message}`);
+  }
+}
+
+function refreshMIDIPorts() {
+  midiOutputs = Array.from(midiAccess.outputs.values());
+  midiInputs = Array.from(midiAccess.inputs.values());
+  midiInputs.forEach(input => input.onmidimessage = handleIncomingMIDI);
+  const circuitOut = midiOutputs.find(o => o.name.toLowerCase().includes('circuit')) || midiOutputs[0];
+  document.getElementById('usbStatus').textContent = circuitOut ? `USB-C LINKED: ${circuitOut.name}` : `USB-C PORTS: ${midiOutputs.length}`;
+  log(`USB-C MIDI ports active -> Out: ${midiOutputs.length}, In: ${midiInputs.length}`);
+}
+
+function handleIncomingMIDI(msg) {
+  const [status, d1, d2] = msg.data;
+  if (status === 0xF8 && clockSlaveMode) {
+    const now = performance.now();
+    if (lastClockTime > 0) {
+      const instantBPM = 60000 / ((now - lastClockTime) * 24);
+      if (instantBPM >= 40 && instantBPM <= 240) {
+        params.bpm = Math.round(params.bpm * 0.9 + instantBPM * 0.1);
+        document.getElementById('bpm').value = params.bpm;
+      }
+    }
+    lastClockTime = now;
+    if (incomingClockCount % 6 === 0) tick();
+    incomingClockCount++;
+  } else if (status === 0xFA && clockSlaveMode) { currentStep = 0; isPlaying = true; }
+  else if (status === 0xFC && clockSlaveMode) { isPlaying = false; }
+  else if ((status & 0xF0) === 0xB0) {
+    const ctrl = ccControls.find(c => c.cc === d1);
+    if (ctrl) {
+      ctrl.val = d2;
+      const slider = document.getElementById('slider_' + ctrl.key);
+      if (slider) slider.value = d2;
+      applyAudioParam(ctrl.key, d2);
+    }
+  }
+}
+
+function toggleClockDirection() {
+  clockSlaveMode = !clockSlaveMode;
+  document.getElementById('clockModeBtn').textContent = clockSlaveMode ? '⏱ CLOCK: SLAVE (USB-C IN)' : '⏱ CLOCK: MASTER (OUT)';
+  if (isPlaying) {
+    if (clockSlaveMode) { clearInterval(stepTimer); clearInterval(midiClockTimer); }
+    else { startMasterClock(); }
+  }
+}
+
+function sendCC(ch, cc, val) {
+  if (!midiOutputs.length) return;
+  const v = Math.max(0, Math.min(127, val | 0));
+  midiOutputs.forEach(o => o.send([0xB0 + (ch - 1), cc, v]));
+}
+
+function sendMIDINote(ch, note, vel) {
+  if (!midiOutputs.length) return;
+  midiOutputs.forEach(o => {
+    o.send([0x90 + (ch - 1), note, vel]);
+    setTimeout(() => o.send([0x80 + (ch - 1), note, 0]), 75);
+  });
+}
+
+function sendCircuitInitSnapshot() {
+  const targetCh = parseInt(document.getElementById('midiChannel').value);
+  ccControls.forEach(c => {
+    if (targetCh === 0) { for (let ch = 1; ch <= 8; ch++) sendCC(ch, c.cc, c.val); }
+    else { sendCC(targetCh, c.cc, c.val); }
+  });
+}
+
+// === SEQUENCER & TRANSPORT ===
+function tick() {
+  const s = currentStep % 16;
+  const swingPct = parseInt(document.getElementById('swing').value) || 0;
+  const isOffbeat = s % 2 === 1;
+  const swingDelayMs = isOffbeat ? ((60 / params.bpm / 4) * 1000) * (swingPct / 100) : 0;
+
+  setTimeout(() => {
+    document.querySelectorAll('.step').forEach(el => el.classList.remove('now'));
+    document.querySelectorAll(`.step[data-step="${s}"]`).forEach(el => el.classList.add('now'));
+
+    trackDefs.forEach(tr => {
+      const val = patterns[tr.id][s];
+      if (val > 0) {
+        const isAcc = val === 2;
+        triggerInternalVoice(tr.id, s, isAcc);
+        if (isTrackAudible(tr)) sendMIDINote(tr.ch, tr.note, isAcc ? 125 : 92);
+      }
+    });
+  }, swingDelayMs);
+
+  lfoPhase += 0.25;
+  const targetCh = parseInt(document.getElementById('midiChannel').value);
+  ccControls.forEach(c => {
+    if (c.lfo) {
+      const wave = Math.round(64 + 55 * Math.sin(lfoPhase * c.speed * 4));
+      c.val = wave;
+      const slider = document.getElementById('slider_' + c.key);
+      if (slider) slider.value = wave;
+      applyAudioParam(c.key, wave);
+      if (targetCh === 0) { for (let ch = 1; ch <= 8; ch++) sendCC(ch, c.cc, wave); }
+      else { sendCC(targetCh, c.cc, wave); }
+    }
+  });
+
+  if (s === 0) {
+    autoBarCounter++;
+    if (liveAutoPaint && autoBarCounter % 2 === 0) autoPaintBeat('euclidean');
+  }
+  currentStep++;
+}
+
+function togglePlay() {
+  initAudio();
+  if (isPlaying) {
+    isPlaying = false;
+    clearInterval(stepTimer); clearInterval(midiClockTimer);
+    document.getElementById('playBtn').textContent = '▶ START PRO ENGINE';
+    document.getElementById('playBtn').classList.remove('active');
+    document.getElementById('status').textContent = 'PAUSED';
+    if (midiOutputs.length) midiOutputs.forEach(o => o.send([0xFC]));
+  } else {
+    isPlaying = true;
+    document.getElementById('playBtn').textContent = '⏸ PAUSE ENGINE';
+    document.getElementById('playBtn').classList.add('active');
+    document.getElementById('status').textContent = `PRO v9 LIVE · ${params.bpm} BPM`;
+    if (!clockSlaveMode) startMasterClock();
+    if (midiOutputs.length && !clockSlaveMode) midiOutputs.forEach(o => o.send([0xFA]));
+  }
+}
+
+function stopAll() {
+  isPlaying = false;
+  clearInterval(stepTimer); clearInterval(midiClockTimer);
+  currentStep = 0; autoBarCounter = 0;
+  document.getElementById('playBtn').textContent = '▶ START PRO ENGINE';
+  document.getElementById('playBtn').classList.remove('active');
+  document.querySelectorAll('.step').forEach(el => el.classList.remove('now'));
+  if (midiOutputs.length) midiOutputs.forEach(o => o.send([0xFC]));
+  document.getElementById('status').textContent = 'STOPPED';
+}
+
+function startMasterClock() {
+  clearInterval(stepTimer); clearInterval(midiClockTimer);
+  const stepMs = (60 / params.bpm / 4) * 1000;
+  stepTimer = setInterval(tick, stepMs);
+  const clockMs = (60 / params.bpm / 24) * 1000;
+  midiClockTimer = setInterval(() => {
+    if (midiOutputs.length && !clockSlaveMode) midiOutputs.forEach(o => o.send([0xF8]));
+  }, clockMs);
+}
+
+function updateBPM() {
+  params.bpm = Math.max(40, Math.min(240, parseInt(document.getElementById('bpm').value) || 128));
+  if (delayNode) delayNode.delayTime.value = (60 / params.bpm) * 0.75;
+  if (isPlaying && !clockSlaveMode) startMasterClock();
+}
+
+function tapTempo() {
+  const now = performance.now();
+  tapTimes.push(now);
+  if (tapTimes.length > 4) tapTimes.shift();
+  if (tapTimes.length >= 2) {
+    let sum = 0;
+    for (let i = 1; i < tapTimes.length; i++) sum += tapTimes[i] - tapTimes[i - 1];
+    const newBpm = Math.round(60000 / (sum / (tapTimes.length - 1)));
+    if (newBpm >= 40 && newBpm <= 240) { document.getElementById('bpm').value = newBpm; updateBPM(); }
+  }
+}
+
+function applyGenrePreset(style) {
+  if (style === 'techno-minimal') { document.getElementById('bpm').value = 128; autoPaintBeat('four-on-floor'); }
+  else if (style === 'acid-303') { document.getElementById('bpm').value = 136; autoPaintBeat('four-on-floor'); patterns.t4 = [2,1,2,0, 1,2,0,2, 1,0,2,1, 2,0,1,2]; }
+  else if (style === 'grok-cyber') { document.getElementById('bpm').value = 142; autoPaintBeat('euclidean'); }
+  else if (style === 'hiphop') { document.getElementById('bpm').value = 92; autoPaintBeat('breakbeat'); }
+  else if (style === 'polish-rap') { document.getElementById('bpm').value = 140; autoPaintBeat('trap'); }
+  else if (style === 'reggae-rasta') { document.getElementById('bpm').value = 78; autoPaintWave(); }
+  updateBPM();
+  renderSequencer();
+  log(`Preset loaded: ${style}`);
+}
+
+function cycleBrushMode() {
+  brushMode = brushMode === 1 ? 2 : brushMode === 2 ? 0 : 1;
+  const labels = { 1: '🖌 PĘDZEL: DRAG PAINT (HIT)', 2: '🖌 PĘDZEL: DRAG PAINT (ACCENT)', 0: '🧹 PĘDZEL: DRAG ERASE (GUMKA)' };
+  document.getElementById('paintModeBtn').textContent = labels[brushMode];
+}
+
+function euclideanRhythm(pulses, steps) {
+  const res = Array(steps).fill(0);
+  let bucket = 0;
+  for (let i = 0; i < steps; i++) {
+    bucket += pulses;
+    if (bucket >= steps) { bucket -= steps; res[i] = i % 4 === 0 ? 2 : 1; }
+  }
+  return res;
+}
+
+function autoPaintBeat(style) {
+  initAudio();
+  if (style === 'four-on-floor') {
+    patterns.t1 = [2,0,0,0, 1,0,0,0, 2,0,0,0, 1,0,1,0];
+    patterns.t2 = [0,0,0,0, 2,0,0,0, 0,0,0,0, 2,0,0,0];
+    patterns.t3 = [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,2,1];
+    patterns.t4 = [1,0,1,2, 0,1,0,1, 1,0,2,0, 1,1,0,2];
+  } else if (style === 'breakbeat') {
+    patterns.t1 = [2,0,0,0, 0,0,1,0, 0,0,2,0, 0,0,0,0];
+    patterns.t2 = [0,0,0,0, 2,0,0,1, 0,1,0,0, 2,0,0,0];
+    patterns.t3 = [1,1,1,1, 1,1,2,1, 1,1,1,1, 1,1,2,1];
+    patterns.t4 = [2,0,0,1, 0,0,2,0, 1,0,0,2, 0,1,0,0];
+  } else if (style === 'trap') {
+    patterns.t1 = [2,0,0,0, 0,0,0,1, 2,0,0,1, 0,0,0,0];
+    patterns.t2 = [0,0,0,0, 0,0,0,0, 2,0,0,0, 0,0,0,0];
+    patterns.t3 = [1,1,2,1, 1,1,1,1, 2,1,1,1, 2,2,2,1];
+    patterns.t4 = [2,0,0,0, 0,0,0,2, 1,0,0,0, 0,0,2,0];
+  } else if (style === 'euclidean') {
+    patterns.t1 = euclideanRhythm(4, 16);
+    patterns.t2 = euclideanRhythm(3, 16);
+    patterns.t3 = euclideanRhythm(7, 16);
+    patterns.t4 = euclideanRhythm(5, 16);
+    patterns.t5 = euclideanRhythm(6, 16);
+    patterns.t7 = euclideanRhythm(9, 16);
+  }
+  renderSequencer();
+}
+
+function autoPaintWave() {
+  Object.keys(patterns).forEach((tid, rIdx) => {
+    patterns[tid] = patterns[tid].map((_, colIdx) => {
+      const wave = Math.sin((colIdx + rIdx) * 0.6);
+      return wave > 0.65 ? 2 : wave > 0.1 ? 1 : 0;
+    });
+  });
+  renderSequencer();
+}
+
+function toggleLiveAutoPaint() {
+  liveAutoPaint = !liveAutoPaint;
+  const btn = document.getElementById('livePaintBtn');
+  btn.textContent = `⚡ LIVE AUTO-PAINT (2 TAKTY): ${liveAutoPaint ? 'ON' : 'OFF'}`;
+  btn.classList.toggle('active', liveAutoPaint);
+}
+
+function clearPatterns() {
+  Object.keys(patterns).forEach(k => patterns[k] = Array(16).fill(0));
+  renderSequencer();
+}
+
+function applyAudioParam(key, val) {
+  if (!audioCtx) return;
+  if (key === 'dist' && shaperNode) shaperNode.curve = makeDistortionCurve(val);
+  if (key === 'lpf' && masterFilter) masterFilter.frequency.value = 200 + (val / 127) * 16000;
+  if (key === 'res' && masterFilter) masterFilter.Q.value = 1 + (val / 127) * 15;
+  if (key === 'delay' && delayFeedback) delayFeedback.gain.value = (val / 127) * 0.65;
+}
+
+function toggleAllLFO() {
+  const anyOff = ccControls.some(c => !c.lfo);
+  ccControls.forEach(c => c.lfo = anyOff);
+  renderCCGrid();
+}
+
+function triggerBuildFX(bars) {
+  initAudio();
+  const dur = (60 / params.bpm) * 4 * bars;
+  masterFilter.frequency.setValueAtTime(260, audioCtx.currentTime);
+  masterFilter.frequency.exponentialRampToValueAtTime(17500, audioCtx.currentTime + dur);
+  log(`${bars}-Bar Long-Cycle Riser started (${dur.toFixed(1)}s)`);
+}
+
+function triggerDrop() {
+  initAudio();
+  masterFilter.frequency.cancelScheduledValues(audioCtx.currentTime);
+  masterFilter.frequency.setValueAtTime(18000, audioCtx.currentTime);
+  triggerInternalVoice('t1', 0, true);
+  log('DROP EXECUTED · Full spectrum unlocked');
+}
+
+function saveSet() {
+  const name = prompt('Nazwa setu Pro v9:', 'DragonX_v9_Set_' + Date.now());
+  if (!name) return;
+  const sets = JSON.parse(localStorage.getItem('d7_pro_sets') || '{}');
+  sets[name] = { bpm: params.bpm, patterns };
+  localStorage.setItem('d7_pro_sets', JSON.stringify(sets));
+  log(`Saved set: ${name}`);
+}
+
+function loadSet() {
+  const sets = JSON.parse(localStorage.getItem('d7_pro_sets') || '{}');
+  const names = Object.keys(sets);
+  if (!names.length) return log('Brak zapisanych setów');
+  const name = prompt('Wybierz set:\n' + names.join('\n'), names[0]);
+  if (sets[name]) {
+    document.getElementById('bpm').value = sets[name].bpm;
+    patterns = sets[name].patterns;
+    updateBPM(); renderSequencer();
+    log(`Loaded set: ${name}`);
+  }
+}
+
+function exportFullAppSnapshot() {
+  const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const blob = new Blob([html], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `DaX_DJ_7D_SuperPro_v9_1_${Date.now()}.html`;
+  a.click();
+  log('📦 Wyeksportowano snapshot HTML v9.1!');
+}
+
+// === UI RENDERERS ===
+function renderLooper() {
+  const grid = document.getElementById('looperGrid');
+  grid.innerHTML = '';
+  liveLoops.forEach((slot, idx) => {
+    const div = document.createElement('div');
+    div.className = 'loop-slot' + (slot.recording ? ' rec' : slot.playing ? ' play' : '');
+    div.innerHTML = `
+      <div style="font-weight:bold;color:var(--neon-cyan);margin-bottom:4px">LOOP ${idx + 1}</div>
+      <div style="font-size:9px;color:#94a3b8;margin-bottom:5px">
+        ${slot.recording ? 'NAGRYWA...' : slot.buffer ? (slot.buffer.duration.toFixed(1) + 's') : 'PUSTY'}
+      </div>
+      <div style="display:flex;gap:3px;justify-content:center">
+        <button style="padding:2px 5px;font-size:10px" class="${slot.recording ? 'mag active' : 'mag'}"
+          onclick="toggleLoopSlotRec(${idx})">${slot.recording ? '⏹' : '⏺'}</button>
+        <button style="padding:2px 5px;font-size:10px" class="${slot.playing ? 'active' : ''}"
+          onclick="playLoopSlot(${idx})" ${!slot.buffer ? 'disabled' : ''}>▶</button>
+        <button style="padding:2px 5px;font-size:10px" onclick="clearLoopSlot(${idx})" ${!slot.buffer ? 'disabled' : ''}>✕</button>
+      </div>
+    `;
+    grid.appendChild(div);
+  });
+}
+
+function renderMixer() {
+  const grid = document.getElementById('mixerGrid');
+  grid.innerHTML = '';
+  trackDefs.forEach((tr, idx) => {
+    const strip = document.createElement('div');
+    strip.className = 'ch-strip' + (tr.mute ? ' muted' : '') + (tr.solo ? ' soloed' : '');
+    strip.innerHTML = `
+      <div style="font-weight:bold;color:var(--neon-cyan);margin-bottom:4px">${tr.name}</div>
+      <div style="margin:6px 0">
+        <input type="range" min="0" max="150" value="${Math.round(tr.gain * 100)}" style="width:100%"
+          oninput="trackDefs[${idx}].gain = this.value / 100">
+      </div>
+      <div style="display:flex;gap:3px;justify-content:center">
+        <button style="padding:2px 6px;font-size:10px" class="${tr.mute ? 'mag active' : ''}"
+          onclick="trackDefs[${idx}].mute = !trackDefs[${idx}].mute; renderMixer()">M</button>
+        <button style="padding:2px 6px;font-size:10px" class="${tr.solo ? 'amber active' : ''}"
+          onclick="trackDefs[${idx}].solo = !trackDefs[${idx}].solo; renderMixer()">S</button>
+      </div>
+    `;
+    grid.appendChild(strip);
+  });
+}
+
+function renderBrains() {
+  const grid = document.getElementById('brainsGrid');
+  grid.innerHTML = '';
+  aiBrains.forEach(b => {
+    const card = document.createElement('div');
+    card.className = 'brain-card' + (swarmActive || b.fixes > 0 ? ' working' : '');
+    card.innerHTML = `
+      <div class="brain-title">${b.name}</div>
+      <div class="brain-role">${b.role}</div>
+      <div class="brain-stat">STATUS: ${b.status} | AKCJE: ${b.fixes}</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function renderMPCPads() {
+  const grid = document.getElementById('mpcPads');
+  grid.innerHTML = '';
+  trackDefs.forEach((tr, idx) => {
+    const pad = document.createElement('div');
+    pad.className = 'mpc-pad';
+    pad.id = 'pad_' + idx;
+    pad.innerHTML = `[${tr.keyHint}] ${tr.name.split(':')[1].trim()}`;
+    pad.onmousedown = () => hitMPCPad(idx);
+    grid.appendChild(pad);
+  });
+}
+
+function hitMPCPad(idx) {
+  initAudio();
+  const tr = trackDefs[idx];
+  triggerInternalVoice(tr.id, currentStep % 16, true);
+  sendMIDINote(tr.ch, tr.note, 127);
+  const el = document.getElementById('pad_' + idx);
+  if (el) { el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), 120); }
+}
+
+function renderSequencer() {
+  const el = document.getElementById('sequencer');
+  el.innerHTML = '';
+  trackDefs.forEach(tr => {
+    const row = document.createElement('div');
+    row.className = 'seq-row';
+    const label = document.createElement('div');
+    label.style.fontSize = '11px'; label.style.fontWeight = 'bold';
+    label.textContent = `${tr.name} (Ch${tr.ch})`;
+    row.appendChild(label);
+
+    patterns[tr.id].forEach((val, stepIdx) => {
+      const cell = document.createElement('div');
+      cell.className = 'step' + (val === 1 ? ' on' : val === 2 ? ' accent' : '');
+      cell.dataset.step = stepIdx;
+      const paintCell = () => {
+        initAudio();
+        patterns[tr.id][stepIdx] = brushMode;
+        cell.className = 'step' + (brushMode === 1 ? ' on' : brushMode === 2 ? ' accent' : '');
+      };
+      cell.onmousedown = (e) => {
+        e.preventDefault();
+        if (e.shiftKey) {
+          patterns[tr.id][stepIdx] = patterns[tr.id][stepIdx] === 2 ? 0 : 2;
+          renderSequencer();
+        } else { paintCell(); }
+      };
+      cell.onmouseenter = () => { if (isMouseDown) paintCell(); };
+      row.appendChild(cell);
+    });
+    el.appendChild(row);
+  });
+}
+
+function renderCCGrid() {
+  const grid = document.getElementById('ccGrid');
+  grid.innerHTML = '';
+  ccControls.forEach(c => {
+    const box = document.createElement('div');
+    box.className = 'cc-box' + (c.lfo ? ' auto-lfo' : '');
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+        <span><strong>${c.name}</strong> (CC${c.cc})</span>
+        <button style="padding:2px 6px;font-size:10px" class="${c.lfo ? 'amber active' : ''}" onclick="toggleSingleLFO('${c.key}')">
+          ${c.lfo ? 'LFO ON' : 'AUTO LFO'}
+        </button>
+      </div>
+      <input id="slider_${c.key}" type="range" min="0" max="127" value="${c.val}" style="width:100%"
+        oninput="manualCCChange('${c.key}', this.value)">
+    `;
+    grid.appendChild(box);
+  });
+}
+
+function manualCCChange(key, val) {
+  const v = parseInt(val);
+  const ctrl = ccControls.find(c => c.key === key);
+  if (!ctrl) return;
+  ctrl.val = v;
+  applyAudioParam(key, v);
+  const targetCh = parseInt(document.getElementById('midiChannel').value);
+  if (targetCh === 0) { for (let ch = 1; ch <= 8; ch++) sendCC(ch, ctrl.cc, v); }
+  else { sendCC(targetCh, ctrl.cc, v); }
+}
+
+function toggleSingleLFO(key) {
+  const ctrl = ccControls.find(c => c.key === key);
+  if (ctrl) { ctrl.lfo = !ctrl.lfo; renderCCGrid(); }
+}
+
+function renderDecks() {
+  const el = document.getElementById('decks');
+  el.innerHTML = '';
+  decks.forEach((active, i) => {
+    const d = document.createElement('div');
+    d.className = 'deck' + (active ? ' active' : '');
+    d.textContent = `DECK ${i + 1}`;
+    d.onclick = () => {
+      initAudio(); decks[i] = !decks[i]; renderDecks();
+      if (decks[i]) triggerInternalVoice('t5', i, true);
+    };
+    el.appendChild(d);
+  });
+}
+
+function startVisualizer() {
+  const canvas = document.getElementById('scope');
+  const ctx = canvas.getContext('2d');
+  const buf = new Uint8Array(analyser.frequencyBinCount);
+  function draw() {
+    requestAnimationFrame(draw);
+    analyser.getByteFrequencyData(buf);
+    ctx.fillStyle = '#020305';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const barW = canvas.width / buf.length;
+    for (let i = 0; i < buf.length; i++) {
+      const h = (buf[i] / 255) * canvas.height;
+      ctx.fillStyle = i % 2 === 0 ? '#00ff88' : '#00e5ff';
+      ctx.fillRect(i * barW, canvas.height - h, barW - 1, h);
+    }
+  }
+  draw();
+}
+
+renderLooper();
+renderMixer();
+initXYPad();
+renderBrains();
+renderMPCPads();
+renderSequencer();
+renderCCGrid();
+renderDecks();
+log('DRAGON X SUPER PRO STUDIO D7 (v9.0 ULTIMATE) online.');
+</script>
+
+</body></html>

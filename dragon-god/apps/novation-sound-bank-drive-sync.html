@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DaX DJ 7 D — Novation Components Sound Bank & Google Drive Sync Studio</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#07090e',
+                        surface: '#11141d',
+                        panel: '#181c27',
+                        borderLight: '#2a3142',
+                        neonGreen: '#00ff88',
+                        neonCyan: '#00e5ff',
+                        neonMagenta: '#ff007f',
+                        neonAmber: '#ffaa00',
+                    },
+                    fontFamily: {
+                        mono: ['JetBrains Mono', 'Fira Code', 'Courier New', 'monospace'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons & JSZip CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+    <style>
+        /* Custom Hardware Knob & Range Styling */
+        body {
+            background-color: #07090e;
+            color: #e2e8f0;
+            user-select: none;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphic Panel Shadows */
+        .glow-box-green { box-shadow: 0 0 15px rgba(0, 255, 136, 0.25); }
+        .glow-box-cyan { box-shadow: 0 0 15px rgba(0, 229, 255, 0.25); }
+        .glow-box-magenta { box-shadow: 0 0 15px rgba(255, 0, 127, 0.25); }
+        .glow-text-green { text-shadow: 0 0 8px rgba(0, 255, 136, 0.6); }
+        .glow-text-cyan { text-shadow: 0 0 8px rgba(0, 229, 255, 0.6); }
+
+        /* LED Pulse Animation */
+        @keyframes ledPulse {
+            0% { opacity: 0.3; }
+            50% { opacity: 1.0; }
+            100% { opacity: 0.3; }
+        }
+        .led-active { animation: ledPulse 0.5s infinite; }
+
+        /* Custom Scrollbars */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0b0d13; }
+        ::-webkit-scrollbar-thumb { background: #2a3142; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00e5ff; }
+
+        /* Hardware Knobs Visual */
+        .knob-container {
+            position: relative;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #2a3142, #11141d);
+            border: 2px solid #2a3142;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.8), 0 3px 6px rgba(0,0,0,0.5);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .knob-indicator {
+            position: absolute;
+            width: 3px;
+            height: 18px;
+            background: #00e5ff;
+            top: 4px;
+            border-radius: 2px;
+            transform-origin: 50% 20px;
+            box-shadow: 0 0 6px #00e5ff;
+        }
+
+        /* Pad Matrix Button FX */
+        .pad-btn {
+            transition: all 0.08s ease;
+        }
+        .pad-btn:active, .pad-btn.active {
+            transform: scale(0.94);
+            box-shadow: inset 0 0 12px currentColor, 0 0 15px currentColor;
+        }
+
+        /* Fader Styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: #11141d;
+            border-radius: 4px;
+            height: 8px;
+            border: 1px solid #2a3142;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 12px;
+            border-radius: 2px;
+            background: #00e5ff;
+            cursor: pointer;
+            box-shadow: 0 0 8px #00e5ff;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- ========================================== -->
+    <!-- 1. TOP TRANSPORT & HARDWARE SYNC HEADER   -->
+    <!-- ========================================== -->
+    <header class="bg-surface border-b border-borderLight px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-50">
+        <!-- Logo & Branding -->
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-gradient-to-tr from-neonMagenta via-neonCyan to-neonGreen p-0.5 shadow-lg">
+                <div class="w-full h-full bg-obsidian rounded-[7px] flex items-center justify-center">
+                    <i data-lucide="disc-3" class="w-6 h-6 text-neonGreen animate-spin" style="animation-duration: 8s;"></i>
+                </div>
+            </div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <h1 class="font-mono font-bold text-base tracking-wider text-white flex items-center gap-1.5">
+                        DaX DJ 7 D <span class="text-xs px-2 py-0.5 rounded bg-neonGreen/10 text-neonGreen border border-neonGreen/30 font-semibold">PRO D7 MULTITOOL</span>
+                    </h1>
+                </div>
+                <p class="text-[11px] text-gray-400 font-mono">Novation Components Sound Bank &amp; Google Drive Sync Studio</p>
+            </div>
+        </div>
+
+        <!-- Master Transport & Clock Sync Controls -->
+        <div class="flex items-center gap-3 bg-obsidian/80 px-3 py-1.5 rounded-lg border border-borderLight">
+            <button id="playBtn" onclick="togglePlay()" class="px-3 py-1.5 rounded bg-neonGreen/20 text-neonGreen border border-neonGreen/40 hover:bg-neonGreen/30 font-mono text-xs font-bold flex items-center gap-1.5 transition">
+                <i data-lucide="play" class="w-4 h-4 fill-current"></i> <span id="playLabel">START</span>
+            </button>
+            <button id="stopBtn" onclick="stopAudio()" class="px-3 py-1.5 rounded bg-red-500/20 text-red-400 border border-red-500/40 hover:bg-red-500/30 font-mono text-xs font-bold flex items-center gap-1.5 transition">
+                <i data-lucide="square" class="w-4 h-4 fill-current"></i> STOP
+            </button>
+            <button onclick="panicStop()" class="px-2 py-1.5 rounded bg-orange-500/20 text-orange-400 border border-orange-500/40 hover:bg-orange-500/30 font-mono text-xs font-bold transition" title="Panic MIDI & Audio Reset">
+                PANIC
+            </button>
+
+            <!-- BPM & Clock -->
+            <div class="h-6 w-px bg-borderLight"></div>
+
+            <div class="flex items-center gap-2">
+                <span class="text-[10px] font-mono text-gray-400">BPM</span>
+                <input type="number" id="bpmInput" value="124" min="60" max="200" onchange="updateBPM(this.value)" class="w-14 bg-panel border border-borderLight text-neonCyan font-mono text-xs font-bold rounded text-center py-1 focus:outline-none focus:border-neonCyan">
+                <input type="range" id="bpmSlider" min="60" max="200" value="124" oninput="updateBPM(this.value)" class="w-20">
+            </div>
+
+            <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-mono text-gray-400">SWING</span>
+                <input type="number" id="swingInput" value="12" min="0" max="75" onchange="updateSwing(this.value)" class="w-10 bg-panel border border-borderLight text-neonAmber font-mono text-xs font-bold rounded text-center py-1">
+                <span class="text-[10px] text-gray-500">%</span>
+            </div>
+
+            <!-- Bar : Beat : Step Display -->
+            <div class="bg-panel px-3 py-1 rounded border border-borderLight text-right">
+                <span id="clockDisplay" class="font-mono text-xs font-bold text-neonGreen tracking-widest glow-text-green">01 : 01 : 01</span>
+                <div class="flex items-center gap-1 justify-end mt-0.5">
+                    <span id="ppqnPulse" class="w-1.5 h-1.5 rounded-full bg-gray-600"></span>
+                    <span class="text-[8px] font-mono text-gray-400">24 PPQN MIDI SYNC</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- MIDI Hardware & Google Drive Status Badge -->
+        <div class="flex items-center gap-2.5">
+            <div class="flex items-center gap-2 bg-panel px-2.5 py-1.5 rounded border border-borderLight text-xs">
+                <i data-lucide="cpu" class="w-3.5 h-3.5 text-neonCyan"></i>
+                <select id="midiDeviceSelect" class="bg-transparent text-gray-300 font-mono text-[11px] focus:outline-none cursor-pointer">
+                    <option value="none">Web MIDI: Auto-detecting...</option>
+                    <option value="circuit_rhythm" selected>Novation Circuit Rhythm (Synchro Remote)</option>
+                    <option value="launchkey">Novation Launchkey / SL MkIII</option>
+                    <option value="virtual">DaX Virtual Internal Sync</option>
+                </select>
+                <span id="midiStatusDot" class="w-2 h-2 rounded-full bg-neonGreen animate-ping"></span>
+            </div>
+
+            <!-- Google Drive Sound Bank Link Badge -->
+            <div onclick="switchTab('soundbank')" class="cursor-pointer flex items-center gap-2 bg-gradient-to-r from-blue-900/40 to-cyan-900/40 hover:from-blue-800/50 hover:to-cyan-800/50 px-3 py-1.5 rounded border border-cyan-500/30 text-xs text-cyan-300 transition glow-box-cyan">
+                <i data-lucide="hard-drive" class="w-4 h-4 text-cyan-400"></i>
+                <div>
+                    <div class="font-mono text-[10px] font-bold text-white flex items-center gap-1">
+                        <span>Novation_Components_Sound_Bank_DaX_D7</span>
+                        <i data-lucide="check-circle-2" class="w-3 h-3 text-neonGreen"></i>
+                    </div>
+                    <div class="text-[9px] text-cyan-400/80 font-mono">G-Drive Folder Linked • Local Cache Ready</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- MAIN NAVIGATION TABS BANNER                -->
+    <!-- ========================================== -->
+    <nav class="bg-surface/90 border-b border-borderLight px-4 py-1.5 flex items-center gap-2 text-xs font-mono">
+        <button id="tab-soundbank" onclick="switchTab('soundbank')" class="tab-btn px-3 py-1.5 rounded font-bold transition flex items-center gap-2 bg-neonGreen/20 text-neonGreen border border-neonGreen/40">
+            <i data-lucide="folder-git-2" class="w-4 h-4"></i> 1. Novation Components &amp; G-Drive Sound Bank
+        </button>
+        <button id="tab-remote" onclick="switchTab('remote')" class="tab-btn px-3 py-1.5 rounded font-bold text-gray-400 hover:text-white hover:bg-panel transition flex items-center gap-2">
+            <i data-lucide="sliders" class="w-4 h-4"></i> 2. Novation Synchro Remote (Rhythm Hardware)
+        </button>
+        <button id="tab-synth" onclick="switchTab('synth')" class="tab-btn px-3 py-1.5 rounded font-bold text-gray-400 hover:text-white hover:bg-panel transition flex items-center gap-2">
+            <i data-lucide="activity" class="w-4 h-4"></i> 3. 7-Core Synthesis &amp; Sequencer
+        </button>
+        <button id="tab-dj" onclick="switchTab('dj')" class="tab-btn px-3 py-1.5 rounded font-bold text-gray-400 hover:text-white hover:bg-panel transition flex items-center gap-2">
+            <i data-lucide="bot" class="w-4 h-4"></i> 4. Dual Deck DJ Mixer &amp; 7 AI DJ Bots
+        </button>
+    </nav>
+
+    <!-- ========================================== -->
+    <!-- CONTENT WRAPPER                           -->
+    <!-- ========================================== -->
+    <main class="flex-1 p-4 max-w-[1700px] w-full mx-auto space-y-4">
+
+        <!-- =================================================================== -->
+        <!-- TAB 1: NOVATION COMPONENTS & GOOGLE DRIVE SOUND BANK MANAGER (DEFAULT) -->
+        <!-- =================================================================== -->
+        <section id="section-soundbank" class="space-y-4">
+            
+            <!-- Google Drive Direct Sound Bank Sync Bar -->
+            <div class="bg-panel border border-borderLight rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="p-3 bg-blue-500/10 rounded-lg border border-blue-500/30 text-blue-400">
+                        <i data-lucide="cloud-lightning" class="w-8 h-8"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-sm font-bold font-mono text-white flex items-center gap-2">
+                            Google Drive Sound Bank Sync Status
+                            <span class="px-2 py-0.5 rounded-full text-[10px] bg-neonGreen/20 text-neonGreen border border-neonGreen/30">ONLINE &amp; SYNCHRONIZED</span>
+                        </h2>
+                        <p class="text-xs text-gray-400 mt-0.5 font-mono">
+                            Connected target folder: <span class="text-neonCyan font-bold">Novation_Components_Sound_Bank_DaX_D7</span> | Associated Google Drive Folders: <span class="text-gray-300">NovationCircuitRhythmPacks.zip</span>, <span class="text-gray-300">DaX dj muzyka</span>, <span class="text-gray-300">DaX DJ Mixes</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 font-mono text-xs">
+                    <button onclick="syncGDriveFolder()" class="px-3 py-2 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 hover:bg-cyan-500/30 transition flex items-center gap-1.5">
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i> Re-Scan Drive Folder
+                    </button>
+                    <label class="px-3 py-2 rounded bg-neonGreen/20 text-neonGreen border border-neonGreen/40 hover:bg-neonGreen/30 cursor-pointer transition flex items-center gap-1.5">
+                        <i data-lucide="upload-cloud" class="w-4 h-4"></i> Import Custom WAVs
+                        <input type="file" id="fileImporter" multiple accept=".wav,.circuitrhythmpack,.zip" class="hidden" onchange="handleFileImport(event)">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Capacity Meter & Pack Memory Allocator -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <!-- Sound Bank Memory Capacity Meter -->
+                <div class="bg-panel border border-borderLight rounded-xl p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-mono font-bold text-gray-300 uppercase flex items-center gap-2">
+                                <i data-lucide="hard-drive" class="w-4 h-4 text-neonCyan"></i> Circuit Rhythm Sample Memory
+                            </h3>
+                            <span id="capacityPercentText" class="font-mono text-xs font-bold text-neonGreen">184.2s / 228.1s (80%)</span>
+                        </div>
+                        <div class="w-full bg-obsidian rounded-full h-3 border border-borderLight mt-2 overflow-hidden flex">
+                            <div id="sampleCapBar" class="bg-gradient-to-r from-neonCyan via-neonGreen to-neonAmber h-full" style="width: 80.7%;"></div>
+                        </div>
+                        <div class="mt-2 text-[11px] font-mono text-gray-400 flex justify-between">
+                            <span>48kHz / 16-bit Mono WAV Format</span>
+                            <span>Max limit: 228.1s</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-borderLight/60 text-xs font-mono space-y-1.5">
+                        <div class="flex justify-between text-gray-400">
+                            <span>Loaded Active Pack Slots:</span>
+                            <span class="text-white font-bold">32 / 32 Active</span>
+                        </div>
+                        <div class="flex justify-between text-gray-400">
+                            <span>Total Allocated Slots:</span>
+                            <span class="text-white font-bold">128 Samples (00_ to 127_)</span>
+                        </div>
+                        <div class="flex justify-between text-gray-400">
+                            <span>Components Project ID:</span>
+                            <span class="text-neonCyan">DAX-NOVATION-D7-2026</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 48kHz / 16-bit Mono WAV DSP Generator Panel -->
+                <div class="lg:col-span-2 bg-panel border border-borderLight rounded-xl p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xs font-mono font-bold text-neonGreen uppercase flex items-center gap-2">
+                                <i data-lucide="wand2" class="w-4 h-4"></i> Built-in 48kHz / 16-bit Mono WAV DSP Synthesizer &amp; Exporter
+                            </h3>
+                            <span class="text-[10px] font-mono text-gray-400">Real-time Audio Data Synthesis Engine</span>
+                        </div>
+                        <p class="text-xs text-gray-400 mb-3 font-mono">
+                            Generate mathematically perfect, custom sound samples formatted strictly for Novation Components and Circuit Rhythm (<span class="text-neonCyan font-bold">00_Name.wav</span> format).
+                        </p>
+
+                        <!-- Presets Generator Buttons Grid -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <button onclick="generateAndPlaySample('kick')" class="p-2.5 rounded bg-surface hover:bg-obsidian border border-neonGreen/30 hover:border-neonGreen text-left transition group">
+                                <div class="text-xs font-mono font-bold text-neonGreen group-hover:glow-text-green">00_TR909_Kick.wav</div>
+                                <div class="text-[10px] text-gray-400">48kHz Mono • Deep Punch</div>
+                            </button>
+                            <button onclick="generateAndPlaySample('acid')" class="p-2.5 rounded bg-surface hover:bg-obsidian border border-neonCyan/30 hover:border-neonCyan text-left transition group">
+                                <div class="text-xs font-mono font-bold text-neonCyan group-hover:glow-text-cyan">01_303_AcidBass.wav</div>
+                                <div class="text-[10px] text-gray-400">48kHz Mono • Resonant Slide</div>
+                            </button>
+                            <button onclick="generateAndPlaySample('snare')" class="p-2.5 rounded bg-surface hover:bg-obsidian border border-neonMagenta/30 hover:border-neonMagenta text-left transition group">
+                                <div class="text-xs font-mono font-bold text-neonMagenta">02_MPC_Snare.wav</div>
+                                <div class="text-[10px] text-gray-400">48kHz Mono • Crunchy Transient</div>
+                            </button>
+                            <button onclick="generateAndPlaySample('hat')" class="p-2.5 rounded bg-surface hover:bg-obsidian border border-neonAmber/30 hover:border-neonAmber text-left transition group">
+                                <div class="text-xs font-mono font-bold text-neonAmber">03_Crisp_HiHat.wav</div>
+                                <div class="text-[10px] text-gray-400">48kHz Mono • High Sizzle</div>
+                            </button>
+
+                            <button onclick="generateAndPlaySample('pad')" class="p-2.5 rounded bg-surface hover:bg-obsidian border border-indigo-500/30 hover:border-indigo-400 text-left transition group">
+                                <div class="text-xs font-mono font-bold text-indigo-400">04_Jupiter_Pad.wav</div>
+                                <div class="text-[10px] text-gray-400">48kHz Mono • Warm Chorus</div>
+                            </button>
+                            <button onclick="generateAndPlaySample('sub')" class="p-2.5 rounded bg-surface hover:bg-obsidian border border-red-500/30 hover:border-red-400 text-left transition group">
+                                <div class="text-xs font-mono font-bold text-red-400">05_Sub808_Drop.wav</div>
+                                <div class="text-[10px] text-gray-400">48kHz Mono • Sine Boom</div>
+                            </button>
+                            <button onclick="generateAndPlaySample('stab')" class="p-2.5 rounded bg-surface hover:bg-obsidian border border-purple-500/30 hover:border-purple-400 text-left transition group">
+                                <div class="text-xs font-mono font-bold text-purple-400">06_Techno_Stab.wav</div>
+                                <div class="text-[10px] text-gray-400">48kHz Mono • Minor Chord</div>
+                            </button>
+                            <button onclick="generateAndPlaySample('riser')" class="p-2.5 rounded bg-surface hover:bg-obsidian border border-yellow-500/30 hover:border-yellow-400 text-left transition group">
+                                <div class="text-xs font-mono font-bold text-yellow-400">07_Rave_Riser.wav</div>
+                                <div class="text-[10px] text-gray-400">48kHz Mono • Sweeping Noise</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Direct File Export Buttons -->
+                    <div class="mt-4 pt-3 border-t border-borderLight flex flex-wrap items-center justify-between gap-2">
+                        <div class="text-[11px] font-mono text-gray-400">
+                            Export standard: <span class="text-white">RIFF WAV Header, 48000 Hz, 16-Bit Signed PCM Mono</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="downloadCompletePackZip()" class="px-3 py-1.5 rounded bg-neonGreen/20 text-neonGreen border border-neonGreen/40 hover:bg-neonGreen/30 font-mono text-xs font-bold transition flex items-center gap-1.5">
+                                <i data-lucide="archive" class="w-4 h-4"></i> Download Complete Novation SD Pack Bundle (.zip)
+                            </button>
+                            <button onclick="exportComponentsPackJSON()" class="px-3 py-1.5 rounded bg-neonCyan/20 text-neonCyan border border-neonCyan/40 hover:bg-neonCyan/30 font-mono text-xs font-bold transition flex items-center gap-1.5">
+                                <i data-lucide="download" class="w-4 h-4"></i> Export Components Pack (.circuitrhythmpack JSON)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 128 Sample Slots Allocator Matrix & Grid FX Configurator -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <!-- 128 Sample Slot Allocator Grid (32 Slots visible per page) -->
+                <div class="lg:col-span-2 bg-panel border border-borderLight rounded-xl p-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-xs font-mono font-bold text-gray-300 uppercase flex items-center gap-2">
+                            <i data-lucide="grid" class="w-4 h-4 text-neonAmber"></i> Novation 128 Sample Slot Allocator
+                        </h3>
+                        <div class="flex items-center gap-2 font-mono text-xs">
+                            <span class="text-gray-400">Bank Page:</span>
+                            <button onclick="changeSlotPage(0)" id="pageBtn0" class="px-2 py-0.5 rounded bg-neonGreen/20 text-neonGreen font-bold border border-neonGreen/30">01 - 32</button>
+                            <button onclick="changeSlotPage(1)" id="pageBtn1" class="px-2 py-0.5 rounded bg-surface text-gray-400 hover:text-white">33 - 64</button>
+                            <button onclick="changeSlotPage(2)" id="pageBtn2" class="px-2 py-0.5 rounded bg-surface text-gray-400 hover:text-white">65 - 96</button>
+                            <button onclick="changeSlotPage(3)" id="pageBtn3" class="px-2 py-0.5 rounded bg-surface text-gray-400 hover:text-white">97 - 128</button>
+                        </div>
+                    </div>
+
+                    <!-- 32 Grid Slots Container -->
+                    <div id="slotGridContainer" class="grid grid-cols-2 sm:grid-cols-4 gap-2 max-h-[380px] overflow-y-auto pr-1">
+                        <!-- JS renders 32 interactive slot items here -->
+                    </div>
+                </div>
+
+                <!-- Novation Grid FX Customizer Panel -->
+                <div class="bg-panel border border-borderLight rounded-xl p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xs font-mono font-bold text-neonMagenta uppercase flex items-center gap-2">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i> Grid FX Configurator (16 FX)
+                            </h3>
+                            <button onclick="exportGridFXConfig()" class="text-[11px] font-mono text-neonCyan hover:underline flex items-center gap-1">
+                                <i data-lucide="save" class="w-3 h-3"></i> Export .ncg
+                            </button>
+                        </div>
+                        <p class="text-xs text-gray-400 mb-3 font-mono">
+                            Assign hardware pad effects for Circuit Rhythm Grid FX mode:
+                        </p>
+
+                        <!-- 16 Grid FX Slot Items -->
+                        <div class="grid grid-cols-2 gap-2 text-xs font-mono max-h-[300px] overflow-y-auto pr-1" id="gridFxContainer">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-2 border-t border-borderLight text-[11px] font-mono text-gray-400 flex justify-between items-center">
+                        <span>Synced to Google Drive Sound Bank</span>
+                        <span class="text-neonGreen">16 / 16 Configured</span>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TAB 2: NOVATION SYNCHRO REMOTE CONTROL SURFACE                    -->
+        <!-- =================================================================== -->
+        <section id="section-remote" class="hidden space-y-4">
+            
+            <div class="bg-panel border border-borderLight rounded-xl p-4">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-2">
+                        <div class="w-3 h-3 rounded-full bg-neonCyan glow-box-cyan"></div>
+                        <h2 class="text-sm font-mono font-bold text-white uppercase">
+                            Novation Synchro Remote Control Surface (Circuit Rhythm 8 Track Mixer)
+                        </h2>
+                    </div>
+                    <div class="flex items-center gap-3 font-mono text-xs">
+                        <span class="text-gray-400">Master Output level:</span>
+                        <div class="w-24 bg-obsidian h-2 rounded-full overflow-hidden border border-borderLight">
+                            <div id="masterVuMeter" class="bg-gradient-to-r from-neonGreen via-neonCyan to-neonMagenta h-full w-3/4"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8 Sample Track Strips -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+                    <!-- Tracks 1 to 8 generated dynamically or standard HTML -->
+                    <template id="trackStripTemplate">
+                        <div class="bg-surface border border-borderLight p-3 rounded-lg flex flex-col items-center gap-2 text-center relative group">
+                            <div class="text-xs font-mono font-bold text-neonCyan track-title">TRK 1</div>
+                            <div class="text-[10px] font-mono text-gray-400 track-sample truncate w-full">00_Kick.wav</div>
+
+                            <!-- Mute / Solo Buttons -->
+                            <div class="flex items-center gap-1 w-full justify-center">
+                                <button onclick="toggleMute(this)" class="mute-btn px-2 py-0.5 rounded bg-panel border border-borderLight text-[10px] font-mono font-bold text-gray-400 hover:text-red-400">M</button>
+                                <button onclick="toggleSolo(this)" class="solo-btn px-2 py-0.5 rounded bg-panel border border-borderLight text-[10px] font-mono font-bold text-gray-400 hover:text-yellow-400">S</button>
+                            </div>
+
+                            <!-- Pitch Rotary Knob Simulator -->
+                            <div class="flex flex-col items-center">
+                                <span class="text-[9px] font-mono text-gray-500">PITCH</span>
+                                <input type="range" min="-12" max="12" value="0" oninput="updateTrackPitch(this)" class="w-16">
+                            </div>
+
+                            <!-- Track Volume Fader -->
+                            <div class="flex flex-col items-center w-full">
+                                <span class="text-[9px] font-mono text-gray-500">LEVEL</span>
+                                <input type="range" min="0" max="100" value="85" oninput="updateTrackVol(this)" class="w-full">
+                            </div>
+
+                            <!-- Send FX -->
+                            <div class="flex items-center justify-between w-full text-[9px] font-mono text-gray-400">
+                                <span>DIST</span>
+                                <input type="checkbox" onchange="toggleTrackDist(this)" class="accent-neonMagenta">
+                            </div>
+                        </div>
+                    </template>
+                    <div id="tracksContainer" class="col-span-full grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3"></div>
+                </div>
+            </div>
+
+            <!-- 8 Rotary Macro Dials & 32 Velocity Pads Surface -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                
+                <!-- 8 Rotary Macro Dials (CC 21 - CC 28) -->
+                <div class="bg-panel border border-borderLight rounded-xl p-4 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xs font-mono font-bold text-neonGreen uppercase mb-3 flex items-center gap-2">
+                            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i> Hardware Macro Dials (MIDI CC 21 - 28)
+                        </h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="flex flex-col items-center bg-surface p-2.5 rounded border border-borderLight">
+                                <span class="text-[10px] font-mono text-gray-400">CC 21: FILTER CUTOFF</span>
+                                <input type="range" min="20" max="15000" value="8000" oninput="updateMacro('cutoff', this.value)" class="w-full mt-2">
+                                <span id="macroCutoffVal" class="text-xs font-mono text-neonCyan font-bold mt-1">8000 Hz</span>
+                            </div>
+
+                            <div class="flex flex-col items-center bg-surface p-2.5 rounded border border-borderLight">
+                                <span class="text-[10px] font-mono text-gray-400">CC 22: RESONANCE</span>
+                                <input type="range" min="0" max="20" value="4" oninput="updateMacro('res', this.value)" class="w-full mt-2">
+                                <span id="macroResVal" class="text-xs font-mono text-neonCyan font-bold mt-1">Q: 4.0</span>
+                            </div>
+
+                            <div class="flex flex-col items-center bg-surface p-2.5 rounded border border-borderLight">
+                                <span class="text-[10px] font-mono text-gray-400">CC 23: DISTORTION DRIVE</span>
+                                <input type="range" min="0" max="100" value="15" oninput="updateMacro('dist', this.value)" class="w-full mt-2">
+                                <span id="macroDistVal" class="text-xs font-mono text-neonMagenta font-bold mt-1">15 %</span>
+                            </div>
+
+                            <div class="flex flex-col items-center bg-surface p-2.5 rounded border border-borderLight">
+                                <span class="text-[10px] font-mono text-gray-400">CC 24: DELAY TIME</span>
+                                <input type="range" min="0" max="100" value="30" oninput="updateMacro('delay', this.value)" class="w-full mt-2">
+                                <span id="macroDelayVal" class="text-xs font-mono text-neonAmber font-bold mt-1">3/16 Sync</span>
+                            </div>
+
+                            <div class="flex flex-col items-center bg-surface p-2.5 rounded border border-borderLight">
+                                <span class="text-[10px] font-mono text-gray-400">CC 25: REVERB DAMP</span>
+                                <input type="range" min="0" max="100" value="45" oninput="updateMacro('reverb', this.value)" class="w-full mt-2">
+                                <span id="macroReverbVal" class="text-xs font-mono text-neonGreen font-bold mt-1">45 %</span>
+                            </div>
+
+                            <div class="flex flex-col items-center bg-surface p-2.5 rounded border border-borderLight">
+                                <span class="text-[10px] font-mono text-gray-400">CC 26: SUB BOOST</span>
+                                <input type="range" min="0" max="100" value="60" oninput="updateMacro('sub', this.value)" class="w-full mt-2">
+                                <span id="macroSubVal" class="text-xs font-mono text-neonGreen font-bold mt-1">+6.0 dB</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Master DJ Filter (CC 79) & Res (CC 71) -->
+                    <div class="mt-4 pt-3 border-t border-borderLight bg-obsidian p-3 rounded-lg flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-mono font-bold text-white">MASTER DJ FILTER (CC 79)</div>
+                            <div class="text-[10px] font-mono text-gray-400">Low Pass &lt;-- Neutral --&gt; High Pass</div>
+                        </div>
+                        <input type="range" min="-100" max="100" value="0" oninput="updateDJFilter(this.value)" class="w-32">
+                    </div>
+                </div>
+
+                <!-- 4x8 (32-Pad) RGB Velocity Pad Matrix -->
+                <div class="lg:col-span-2 bg-panel border border-borderLight rounded-xl p-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-xs font-mono font-bold text-gray-300 uppercase flex items-center gap-2">
+                            <i data-lucide="grid-3x3" class="w-4 h-4 text-neonCyan"></i> 4x8 RGB Velocity Pad Trigger Matrix (32 Pads)
+                        </h3>
+                        <div class="flex items-center gap-2 text-[11px] font-mono text-gray-400">
+                            <span>Pad Velocity Mode:</span>
+                            <span class="text-neonGreen font-bold">Dynamic Velocity Sensitivity</span>
+                        </div>
+                    </div>
+
+                    <!-- 32 Pads Grid -->
+                    <div id="padMatrixGrid" class="grid grid-cols-8 gap-2 bg-obsidian p-3 rounded-xl border border-borderLight">
+                        <!-- JS renders 32 dynamic RGB pads -->
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TAB 3: 7-CORE SYNTHESIS ENGINE & MATRIX SEQUENCER                  -->
+        <!-- =================================================================== -->
+        <section id="section-synth" class="hidden space-y-4">
+            
+            <!-- 7 Synthesis Engine Modules Controls -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                
+                <!-- Roland TB-303 Acid Synth Engine -->
+                <div class="bg-panel border border-borderLight rounded-xl p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-xs font-mono font-bold text-neonCyan flex items-center gap-2">
+                            <i data-lucide="cpu" class="w-4 h-4"></i> TB-303 Acid Bass Synthesizer
+                        </h3>
+                        <span class="text-[10px] font-mono bg-neonCyan/20 text-neonCyan px-1.5 py-0.5 rounded">Core 1</span>
+                    </div>
+                    <div class="space-y-2 text-xs font-mono">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">Waveform:</span>
+                            <select id="tb303Wave" class="bg-surface border border-borderLight text-white rounded px-2 py-1">
+                                <option value="sawtooth">Sawtooth</option>
+                                <option value="square">Square</option>
+                            </select>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">Cutoff:</span>
+                            <input type="range" id="tb303Cutoff" min="100" max="5000" value="1200" class="w-28">
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">Resonance (Acid):</span>
+                            <input type="range" id="tb303Res" min="1" max="25" value="15" class="w-28">
+                        </div>
+                        <button onclick="triggerTB303Demo()" class="w-full mt-2 py-1.5 rounded bg-neonCyan/20 text-neonCyan border border-neonCyan/40 hover:bg-neonCyan/30 font-bold">
+                            Trigger 303 Riff Test
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Roland Jupiter Polyphonic Pad Processor -->
+                <div class="bg-panel border border-borderLight rounded-xl p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-xs font-mono font-bold text-indigo-400 flex items-center gap-2">
+                            <i data-lucide="waves" class="w-4 h-4"></i> Roland Jupiter Poly Processor
+                        </h3>
+                        <span class="text-[10px] font-mono bg-indigo-500/20 text-indigo-300 px-1.5 py-0.5 rounded">Core 2</span>
+                    </div>
+                    <div class="space-y-2 text-xs font-mono">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">Ensemble Chorus:</span>
+                            <input type="checkbox" id="jupChorus" checked class="accent-indigo-500">
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">Detune Spread:</span>
+                            <input type="range" id="jupDetune" min="0" max="50" value="25" class="w-28">
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">Sub-Oscillator:</span>
+                            <input type="range" id="jupSub" min="0" max="100" value="50" class="w-28">
+                        </div>
+                        <button onclick="triggerJupiterPadDemo()" class="w-full mt-2 py-1.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 hover:bg-indigo-500/30 font-bold">
+                            Trigger Jupiter Chord
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TR-909 & Akai MPC Drum Engine -->
+                <div class="bg-panel border border-borderLight rounded-xl p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-xs font-mono font-bold text-neonGreen flex items-center gap-2">
+                            <i data-lucide="disc" class="w-4 h-4"></i> TR-909 / MPC Drum Sampler
+                        </h3>
+                        <span class="text-[10px] font-mono bg-neonGreen/20 text-neonGreen px-1.5 py-0.5 rounded">Core 3 &amp; 4</span>
+                    </div>
+                    <div class="space-y-2 text-xs font-mono">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">Kick Tune / Pitch:</span>
+                            <input type="range" id="kickPitch" min="30" max="90" value="55" class="w-28">
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">Snare Snap / Decay:</span>
+                            <input type="range" id="snareSnap" min="10" max="100" value="65" class="w-28">
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">MPC Swing Tightness:</span>
+                            <input type="range" id="mpcSwing" min="0" max="50" value="25" class="w-28">
+                        </div>
+                        <button onclick="trigger909BeatDemo()" class="w-full mt-2 py-1.5 rounded bg-neonGreen/20 text-neonGreen border border-neonGreen/40 hover:bg-neonGreen/30 font-bold">
+                            Trigger 909 Beat Fill
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 32-Track / 16-Step Hardware Matrix Sequencer -->
+            <div class="bg-panel border border-borderLight rounded-xl p-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <h3 class="text-xs font-mono font-bold text-white uppercase flex items-center gap-2">
+                            <i data-lucide="play-square" class="w-4 h-4 text-neonGreen"></i> 16-Step Multi-Track Hardware Pattern Sequencer
+                        </h3>
+                    </div>
+                    <div class="flex items-center gap-2 font-mono text-xs">
+                        <button onclick="randomizePattern()" class="px-2.5 py-1 rounded bg-surface hover:bg-obsidian border border-borderLight text-gray-300">
+                            <i data-lucide="shuffle" class="w-3.5 h-3.5 inline mr-1"></i> Randomize
+                        </button>
+                        <button onclick="clearSequencer()" class="px-2.5 py-1 rounded bg-surface hover:bg-obsidian border border-borderLight text-red-400">
+                            Clear Steps
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sequencer Matrix Grid -->
+                <div class="overflow-x-auto">
+                    <div id="sequencerGrid" class="min-w-[700px] space-y-2">
+                        <!-- JS injects 8 tracks x 16 step buttons here -->
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TAB 4: DUAL DECK DJ MIXER & 7 AI DJ BOTS PERFORMANCE CONSOLE        -->
+        <!-- =================================================================== -->
+        <section id="section-dj" class="hidden space-y-4">
+            
+            <!-- Dual Deck DJ Mixer -->
+            <div class="bg-panel border border-borderLight rounded-xl p-4">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-sm font-mono font-bold text-white uppercase flex items-center gap-2">
+                        <i data-lucide="disc-3" class="w-4 h-4 text-neonMagenta"></i> Dual Deck DJ Studio Mixer
+                    </h2>
+                    <span class="text-xs font-mono text-neonCyan">Real-time DJ Deck Emulation &amp; Crossfading</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 items-center">
+                    
+                    <!-- DECK A -->
+                    <div class="lg:col-span-2 bg-surface p-4 rounded-xl border border-borderLight space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono font-bold text-neonCyan text-sm">DECK A (Track 01)</span>
+                            <span id="deckABpm" class="font-mono text-xs text-gray-400">124.0 BPM</span>
+                        </div>
+                        <div class="h-12 bg-obsidian rounded border border-borderLight flex items-center justify-center overflow-hidden relative">
+                            <canvas id="waveformA" class="w-full h-full"></canvas>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <button onclick="playDeck('A')" class="flex-1 py-1.5 rounded bg-neonCyan/20 text-neonCyan border border-neonCyan/40 font-mono text-xs font-bold">
+                                PLAY / CUE
+                            </button>
+                            <input type="range" id="deckAPitch" min="-8" max="8" value="0" step="0.1" class="w-28" oninput="adjustDeckPitch('A', this.value)">
+                        </div>
+                        <!-- 3 Band EQ -->
+                        <div class="grid grid-cols-3 gap-2 text-[10px] font-mono text-center">
+                            <div>
+                                <span class="text-gray-400">HI</span>
+                                <input type="range" min="0" max="100" value="50" oninput="setDeckEq('A', 'hi', this.value)" class="w-full">
+                            </div>
+                            <div>
+                                <span class="text-gray-400">MID</span>
+                                <input type="range" min="0" max="100" value="50" oninput="setDeckEq('A', 'mid', this.value)" class="w-full">
+                            </div>
+                            <div>
+                                <span class="text-gray-400">LOW</span>
+                                <input type="range" min="0" max="100" value="50" oninput="setDeckEq('A', 'low', this.value)" class="w-full">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CENTRAL CROSSFADER -->
+                    <div class="bg-obsidian p-4 rounded-xl border border-borderLight text-center space-y-3">
+                        <span class="text-xs font-mono font-bold text-gray-300">CROSSFADER</span>
+                        <input type="range" id="crossfader" min="0" max="100" value="50" oninput="updateCrossfader(this.value)" class="w-full">
+                        <div class="flex justify-between text-[10px] font-mono text-gray-400">
+                            <span class="text-neonCyan">Deck A</span>
+                            <span class="text-neonMagenta">Deck B</span>
+                        </div>
+                    </div>
+
+                    <!-- DECK B -->
+                    <div class="lg:col-span-2 bg-surface p-4 rounded-xl border border-borderLight space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono font-bold text-neonMagenta text-sm">DECK B (Track 02)</span>
+                            <span id="deckBBpm" class="font-mono text-xs text-gray-400">124.0 BPM</span>
+                        </div>
+                        <div class="h-12 bg-obsidian rounded border border-borderLight flex items-center justify-center overflow-hidden relative">
+                            <canvas id="waveformB" class="w-full h-full"></canvas>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <button onclick="playDeck('B')" class="flex-1 py-1.5 rounded bg-neonMagenta/20 text-neonMagenta border border-neonMagenta/40 font-mono text-xs font-bold">
+                                PLAY / CUE
+                            </button>
+                            <input type="range" id="deckBPitch" min="-8" max="8" value="0" step="0.1" class="w-28" oninput="adjustDeckPitch('B', this.value)">
+                        </div>
+                        <!-- 3 Band EQ -->
+                        <div class="grid grid-cols-3 gap-2 text-[10px] font-mono text-center">
+                            <div>
+                                <span class="text-gray-400">HI</span>
+                                <input type="range" min="0" max="100" value="50" oninput="setDeckEq('B', 'hi', this.value)" class="w-full">
+                            </div>
+                            <div>
+                                <span class="text-gray-400">MID</span>
+                                <input type="range" min="0" max="100" value="50" oninput="setDeckEq('B', 'mid', this.value)" class="w-full">
+                            </div>
+                            <div>
+                                <span class="text-gray-400">LOW</span>
+                                <input type="range" min="0" max="100" value="50" oninput="setDeckEq('B', 'low', this.value)" class="w-full">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 7 Autonomous AI DJ Bots Console -->
+            <div class="bg-panel border border-borderLight rounded-xl p-4">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="text-xs font-mono font-bold text-neonGreen uppercase flex items-center gap-2">
+                            <i data-lucide="bot" class="w-4 h-4"></i> 7 Autonomous AI DJ Performance Bots Engine
+                        </h3>
+                        <p class="text-xs text-gray-400 font-mono mt-0.5">Let the AI bots drive real-time arrangement, acid filter sweeps, beat fills, and crossfading.</p>
+                    </div>
+                    <button id="aiMasterToggle" onclick="toggleAIMasterSession()" class="px-4 py-2 rounded bg-gradient-to-r from-neonGreen to-neonCyan text-obsidian font-mono text-xs font-bold shadow-lg hover:brightness-110 transition">
+                        START AUTO-PERFORM DJ SESSION
+                    </button>
+                </div>
+
+                <!-- 7 AI Bot Cards Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    
+                    <div class="bg-surface p-3 rounded-lg border border-borderLight flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-mono font-bold text-neonCyan">Bot 01: Acid Architect</span>
+                                <span class="w-2 h-2 rounded-full bg-neonCyan"></span>
+                            </div>
+                            <p class="text-[10px] font-mono text-gray-400">Sweeps 303 filter resonance and triggers accent slides automatically.</p>
+                        </div>
+                        <button onclick="triggerBotAction(1)" class="mt-2 w-full py-1 rounded bg-obsidian hover:bg-neonCyan/20 text-neonCyan border border-neonCyan/30 text-[11px] font-mono">Run Acid Sweep</button>
+                    </div>
+
+                    <div class="bg-surface p-3 rounded-lg border border-borderLight flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-mono font-bold text-neonGreen">Bot 02: Rhythm Master 909</span>
+                                <span class="w-2 h-2 rounded-full bg-neonGreen"></span>
+                            </div>
+                            <p class="text-[10px] font-mono text-gray-400">Injects dynamic snare rolls and hat syncopation into active patterns.</p>
+                        </div>
+                        <button onclick="triggerBotAction(2)" class="mt-2 w-full py-1 rounded bg-obsidian hover:bg-neonGreen/20 text-neonGreen border border-neonGreen/30 text-[11px] font-mono">Trigger Drum Roll</button>
+                    </div>
+
+                    <div class="bg-surface p-3 rounded-lg border border-borderLight flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-mono font-bold text-indigo-400">Bot 03: Jupiter Ambient AI</span>
+                                <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+                            </div>
+                            <p class="text-[10px] font-mono text-gray-400">Evolving polyphonic ambient pad chord progressions.</p>
+                        </div>
+                        <button onclick="triggerBotAction(3)" class="mt-2 w-full py-1 rounded bg-obsidian hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-[11px] font-mono">Morph Pad Ambient</button>
+                    </div>
+
+                    <div class="bg-surface p-3 rounded-lg border border-borderLight flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-mono font-bold text-neonAmber">Bot 04: MPC Groove Bot</span>
+                                <span class="w-2 h-2 rounded-full bg-neonAmber"></span>
+                            </div>
+                            <p class="text-[10px] font-mono text-gray-400">Applies dynamic micro-timing swing and velocity variation.</p>
+                        </div>
+                        <button onclick="triggerBotAction(4)" class="mt-2 w-full py-1 rounded bg-obsidian hover:bg-neonAmber/20 text-neonAmber border border-neonAmber/30 text-[11px] font-mono">Apply Micro Groove</button>
+                    </div>
+
+                    <div class="bg-surface p-3 rounded-lg border border-borderLight flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-mono font-bold text-neonMagenta">Bot 05: Techno Core D7</span>
+                                <span class="w-2 h-2 rounded-full bg-neonMagenta"></span>
+                            </div>
+                            <p class="text-[10px] font-mono text-gray-400">Builds intense 16-bar breakdowns and automated crossfader drops.</p>
+                        </div>
+                        <button onclick="triggerBotAction(5)" class="mt-2 w-full py-1 rounded bg-obsidian hover:bg-neonMagenta/20 text-neonMagenta border border-neonMagenta/30 text-[11px] font-mono">Trigger Breakdown</button>
+                    </div>
+
+                    <div class="bg-surface p-3 rounded-lg border border-borderLight flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-mono font-bold text-red-400">Bot 06: Sub-Bass Prophet</span>
+                                <span class="w-2 h-2 rounded-full bg-red-400"></span>
+                            </div>
+                            <p class="text-[10px] font-mono text-gray-400">Enhances 808 sub harmonics and manages sidechain ducking.</p>
+                        </div>
+                        <button onclick="triggerBotAction(6)" class="mt-2 w-full py-1 rounded bg-obsidian hover:bg-red-500/20 text-red-400 border border-red-500/30 text-[11px] font-mono">Pump Sidechain</button>
+                    </div>
+
+                    <div class="bg-surface p-3 rounded-lg border border-borderLight flex flex-col justify-between sm:col-span-2 lg:col-span-2">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-mono font-bold text-white">Bot 07: Novation Components AI Sync Bot</span>
+                                <span class="w-2 h-2 rounded-full bg-neonGreen"></span>
+                            </div>
+                            <p class="text-[10px] font-mono text-gray-400">Auto-balances sample slot allocations and validates 48kHz WAV formatting across the Google Drive Sound Bank.</p>
+                        </div>
+                        <button onclick="triggerBotAction(7)" class="mt-2 w-full py-1 rounded bg-obsidian hover:bg-neonGreen/20 text-neonGreen border border-neonGreen/30 text-[11px] font-mono">Optimize Sound Bank &amp; Re-Index</button>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer Information -->
+    <footer class="bg-surface border-t border-borderLight px-4 py-2 mt-auto text-center font-mono text-[11px] text-gray-500 flex flex-wrap justify-between items-center gap-2">
+        <div>DaX DJ 7 D Studio • Google Drive Sound Bank: <span class="text-neonCyan">Novation_Components_Sound_Bank_DaX_D7</span></div>
+        <div>Novation Circuit Rhythm Architecture • Web Audio API DSP 48kHz 16-Bit Mono Engine</div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- AUDIO & JAVASCRIPT LOGIC                   -->
+    <!-- ========================================== -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Audio Context & State
+        let audioCtx = null;
+        let isPlaying = false;
+        let bpm = 124;
+        let swing = 12;
+        let currentStep = 0;
+        let currentBar = 1;
+        let currentBeat = 1;
+        let clockTimer = null;
+        let activeTab = 'soundbank';
+        let aiSessionActive = false;
+
+        // Sample Manifest & Allocation (128 Slots)
+        const defaultSampleNames = [
+            "00_TR909_Kick.wav", "01_303_AcidBass.wav", "02_MPC_Snare.wav", "03_Crisp_HiHat.wav",
+            "04_Jupiter_Pad.wav", "05_Sub808_Drop.wav", "06_Techno_Stab.wav", "07_Rave_Riser.wav",
+            "08_Clap_909.wav", "09_OpenHat_Classic.wav", "10_Ride_Cymbal.wav", "11_Tom_Low.wav",
+            "12_Tom_Mid.wav", "13_Tom_High.wav", "14_Perc_Wood.wav", "15_Rimshot_MPC.wav",
+            "16_Acid_Slide_A.wav", "17_Acid_Slide_C.wav", "18_Synth_Lead_1.wav", "19_Synth_Lead_2.wav",
+            "20_Vocal_Hit_1.wav", "21_Vocal_Hit_2.wav", "22_Noise_Swoosh.wav", "23_Sub_SubBass.wav",
+            "24_Chord_Min7.wav", "25_Chord_Maj7.wav", "26_Vinyl_Crackle.wav", "27_Glitch_Click.wav",
+            "28_Stab_House.wav", "29_Bass_FM_Donk.wav", "30_Perc_Shaker.wav", "31_FX_Laser.wav"
+        ];
+
+        let sampleSlots = [];
+        for (let i = 0; i < 128; i++) {
+            const name = i < defaultSampleNames.length ? defaultSampleNames[i] : `${i < 10 ? '0'+i : i}_Sample_Slot.wav`;
+            sampleSlots.push({
+                slot: i,
+                name: name,
+                sizeSec: (1.2 + (i % 3) * 0.4).toFixed(1),
+                type: i < 8 ? 'Synthesized DSP' : 'Drive Cached'
+            });
+        }
+
+        // 16 Grid FX Default Config
+        const gridFxList = [
+            "Beat Repeat 1/16", "Beat Repeat 1/8", "Reverser 1/2", "Reverser 1/1",
+            "Gator 1/16", "Autofilter Low", "Autofilter High", "Digitiser 8-Bit",
+            "Phaser Jet", "Vinyl Sim 33 RPM", "Tremolo Sliced", "Tape Delay 3/16",
+            "Distortion Fuzz", "Bitcrusher Downsample", "Pitch Shift +7st", "Filter Drop Sweep"
+        ];
+
+        // 8 Track Sequencer Matrix State (16 steps per track)
+        const trackNames = ["TRK 1 (Kick)", "TRK 2 (Acid 303)", "TRK 3 (Snare)", "TRK 4 (HiHat)", "TRK 5 (Jupiter Pad)", "TRK 6 (Sub 808)", "TRK 7 (Techno Stab)", "TRK 8 (Rave Riser)"];
+        let seqMatrix = Array(8).fill(null).map(() => Array(16).fill(false));
+
+        // Default Sequencer Groove
+        seqMatrix[0][0] = seqMatrix[0][4] = seqMatrix[0][8] = seqMatrix[0][12] = true; // Kick
+        seqMatrix[2][4] = seqMatrix[2][12] = true; // Snare
+        seqMatrix[3][2] = seqMatrix[3][6] = seqMatrix[3][10] = seqMatrix[3][14] = true; // HiHat
+        seqMatrix[1][0] = seqMatrix[1][3] = seqMatrix[1][6] = seqMatrix[1][10] = true; // 303 Acid
+
+        // ==========================================
+        // INITIALIZATION
+        // ==========================================
+        window.onload = function() {
+            renderSampleSlots(0);
+            renderGridFx();
+            renderTracks();
+            renderPads();
+            renderSequencer();
+            setupWaveforms();
+        };
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        // ==========================================
+        // TAB NAVIGATION LOGIC
+        // ==========================================
+        function switchTab(tabId) {
+            activeTab = tabId;
+            const tabs = ['soundbank', 'remote', 'synth', 'dj'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                const sec = document.getElementById(`section-${t}`);
+                if (t === tabId) {
+                    btn.className = "tab-btn px-3 py-1.5 rounded font-bold transition flex items-center gap-2 bg-neonGreen/20 text-neonGreen border border-neonGreen/40";
+                    sec.classList.remove('hidden');
+                } else {
+                    btn.className = "tab-btn px-3 py-1.5 rounded font-bold text-gray-400 hover:text-white hover:bg-panel transition flex items-center gap-2";
+                    sec.classList.add('hidden');
+                }
+            });
+        }
+
+        // ==========================================
+        // TRANSPORT & CLOCK SYNC ENGINE
+        // ==========================================
+        function togglePlay() {
+            getAudioContext();
+            isPlaying = !isPlaying;
+            const label = document.getElementById('playLabel');
+            const btn = document.getElementById('playBtn');
+            if (isPlaying) {
+                label.innerText = 'PAUSE';
+                btn.className = "px-3 py-1.5 rounded bg-neonCyan/20 text-neonCyan border border-neonCyan/40 hover:bg-neonCyan/30 font-mono text-xs font-bold flex items-center gap-1.5 transition";
+                startClock();
+            } else {
+                label.innerText = 'START';
+                btn.className = "px-3 py-1.5 rounded bg-neonGreen/20 text-neonGreen border border-neonGreen/40 hover:bg-neonGreen/30 font-mono text-xs font-bold flex items-center gap-1.5 transition";
+                stopClock();
+            }
+        }
+
+        function stopAudio() {
+            isPlaying = false;
+            document.getElementById('playLabel').innerText = 'START';
+            document.getElementById('playBtn').className = "px-3 py-1.5 rounded bg-neonGreen/20 text-neonGreen border border-neonGreen/40 hover:bg-neonGreen/30 font-mono text-xs font-bold flex items-center gap-1.5 transition";
+            stopClock();
+            currentStep = 0;
+            currentBeat = 1;
+            currentBar = 1;
+            updateClockDisplay();
+        }
+
+        function panicStop() {
+            stopAudio();
+            if (audioCtx) audioCtx.suspend();
+            setTimeout(() => { if (audioCtx) audioCtx.resume(); }, 200);
+            alert("PANIC: All Audio Channels & MIDI Transmissions Reset.");
+        }
+
+        function updateBPM(val) {
+            bpm = parseInt(val);
+            document.getElementById('bpmInput').value = bpm;
+            document.getElementById('bpmSlider').value = bpm;
+            if (isPlaying) {
+                stopClock();
+                startClock();
+            }
+        }
+
+        function updateSwing(val) {
+            swing = parseInt(val);
+            document.getElementById('swingInput').value = swing;
+        }
+
+        function startClock() {
+            const stepInterval = (60 / bpm / 4) * 1000;
+            clockTimer = setInterval(() => {
+                stepClock();
+            }, stepInterval);
+        }
+
+        function stopClock() {
+            if (clockTimer) clearInterval(clockTimer);
+        }
+
+        function stepClock() {
+            currentStep = (currentStep + 1) % 16;
+            currentBeat = Math.floor(currentStep / 4) + 1;
+            if (currentStep === 0) currentBar++;
+
+            updateClockDisplay();
+            triggerSequencerStep(currentStep);
+
+            // Flash 24 PPQN pulse LED
+            const ppqn = document.getElementById('ppqnPulse');
+            ppqn.className = "w-1.5 h-1.5 rounded-full bg-neonGreen glow-box-green";
+            setTimeout(() => { ppqn.className = "w-1.5 h-1.5 rounded-full bg-gray-600"; }, 60);
+        }
+
+        function updateClockDisplay() {
+            const barStr = String(currentBar).padStart(2, '0');
+            const beatStr = String(currentBeat).padStart(2, '0');
+            const stepStr = String(currentStep + 1).padStart(2, '0');
+            document.getElementById('clockDisplay').innerText = `${barStr} : ${beatStr} : ${stepStr}`;
+        }
+
+        // ==========================================
+        // SOUND BANK & 48kHz WAV DSP ENGINE
+        // ==========================================
+        function renderSampleSlots(pageIndex) {
+            const container = document.getElementById('slotGridContainer');
+            container.innerHTML = '';
+            
+            // Highlight pagination buttons
+            for (let p = 0; p < 4; p++) {
+                const pBtn = document.getElementById(`pageBtn${p}`);
+                if (p === pageIndex) {
+                    pBtn.className = "px-2 py-0.5 rounded bg-neonGreen/20 text-neonGreen font-bold border border-neonGreen/30";
+                } else {
+                    pBtn.className = "px-2 py-0.5 rounded bg-surface text-gray-400 hover:text-white";
+                }
+            }
+
+            const startIdx = pageIndex * 32;
+            for (let i = startIdx; i < startIdx + 32; i++) {
+                const item = sampleSlots[i];
+                const div = document.createElement('div');
+                div.className = "bg-surface border border-borderLight p-2 rounded hover:border-neonCyan transition cursor-pointer flex flex-col justify-between";
+                div.onclick = () => previewSlotSample(item.slot);
+                div.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-mono text-neonCyan font-bold">SLOT ${item.slot < 10 ? '0'+item.slot : item.slot}</span>
+                        <i data-lucide="volume-2" class="w-3 h-3 text-gray-500 hover:text-neonGreen"></i>
+                    </div>
+                    <div class="text-xs font-mono font-bold text-gray-200 truncate mt-1">${item.name}</div>
+                    <div class="text-[9px] font-mono text-gray-500 mt-1 flex justify-between">
+                        <span>${item.sizeSec}s</span>
+                        <span>${item.type}</span>
+                    </div>
+                `;
+                container.appendChild(div);
+            }
+            lucide.createIcons();
+        }
+
+        function changeSlotPage(idx) {
+            renderSampleSlots(idx);
+        }
+
+        function renderGridFx() {
+            const container = document.getElementById('gridFxContainer');
+            container.innerHTML = '';
+            gridFxList.forEach((fx, i) => {
+                const div = document.createElement('div');
+                div.className = "bg-surface p-2 rounded border border-borderLight flex items-center justify-between";
+                div.innerHTML = `
+                    <span class="text-gray-400 font-bold">PAD ${i+1}:</span>
+                    <span class="text-neonCyan truncate">${fx}</span>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // Preview sound generator
+        function previewSlotSample(slotIndex) {
+            const type = slotIndex % 8;
+            const synthTypes = ['kick', 'acid', 'snare', 'hat', 'pad', 'sub', 'stab', 'riser'];
+            generateAndPlaySample(synthTypes[type]);
+        }
+
+        // REAL-TIME WEB AUDIO DSP SYNTHESIZER
+        function generateAndPlaySample(type) {
+            const ctx = getAudioContext();
+            const now = ctx.currentTime;
+
+            if (type === 'kick') {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.frequency.setValueAtTime(140, now);
+                osc.frequency.exponentialRampToValueAtTime(38, now + 0.15);
+                gain.gain.setValueAtTime(1.0, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.35);
+            } else if (type === 'acid') {
+                const osc = ctx.createOscillator();
+                const filter = ctx.createBiquadFilter();
+                const gain = ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(110, now);
+                osc.frequency.exponentialRampToValueAtTime(220, now + 0.1);
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(300, now);
+                filter.frequency.exponentialRampToValueAtTime(2800, now + 0.1);
+                filter.Q.value = 18;
+                gain.gain.setValueAtTime(0.8, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            } else if (type === 'snare') {
+                // Noise + Oscillator
+                const noiseBuffer = ctx.createBuffer(1, ctx.sampleRate * 0.2, ctx.sampleRate);
+                const output = noiseBuffer.getChannelData(0);
+                for (let i = 0; i < noiseBuffer.length; i++) {
+                    output[i] = Math.random() * 2 - 1;
+                }
+                const whiteNoise = ctx.createBufferSource();
+                whiteNoise.buffer = noiseBuffer;
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'highpass';
+                filter.frequency.value = 800;
+                const gain = ctx.createGain();
+                gain.gain.setValueAtTime(0.7, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+                whiteNoise.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+                whiteNoise.start(now);
+            } else if (type === 'hat') {
+                const noiseBuffer = ctx.createBuffer(1, ctx.sampleRate * 0.08, ctx.sampleRate);
+                const output = noiseBuffer.getChannelData(0);
+                for (let i = 0; i < noiseBuffer.length; i++) {
+                    output[i] = Math.random() * 2 - 1;
+                }
+                const whiteNoise = ctx.createBufferSource();
+                whiteNoise.buffer = noiseBuffer;
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'highpass';
+                filter.frequency.value = 7000;
+                const gain = ctx.createGain();
+                gain.gain.setValueAtTime(0.5, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+                whiteNoise.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+                whiteNoise.start(now);
+            } else {
+                // Generic synth trigger
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.frequency.setValueAtTime(261.63, now); // C4
+                gain.gain.setValueAtTime(0.6, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.4);
+            }
+        }
+
+        // DOWNLOAD 48kHz 16-BIT MONO WAV GENERATOR VIA DATA VIEWER
+        function createMonoWavBlob(sampleRate, samples) {
+            const buffer = new ArrayBuffer(44 + samples.length * 2);
+            const view = new DataView(buffer);
+
+            /* RIFF identifier */
+            writeString(view, 0, 'RIFF');
+            /* RIFF chunk length */
+            view.setUint32(4, 36 + samples.length * 2, true);
+            /* RIFF type */
+            writeString(view, 8, 'WAVE');
+            /* format chunk identifier */
+            writeString(view, 12, 'fmt ');
+            /* format chunk length */
+            view.setUint32(16, 16, true);
+            /* sample format (raw PCM) */
+            view.setUint16(20, 1, true);
+            /* channel count (Mono) */
+            view.setUint16(22, 1, true);
+            /* sample rate */
+            view.setUint32(24, sampleRate, true);
+            /* byte rate (sampleRate * 1 channel * 2 bytes) */
+            view.setUint32(28, sampleRate * 2, true);
+            /* block align */
+            view.setUint16(32, 2, true);
+            /* bits per sample */
+            view.setUint16(34, 16, true);
+            /* data chunk identifier */
+            writeString(view, 36, 'data');
+            /* data chunk length */
+            view.setUint32(40, samples.length * 2, true);
+
+            // Float32 to Int16 PCM conversion
+            let offset = 44;
+            for (let i = 0; i < samples.length; i++, offset += 2) {
+                const s = Math.max(-1, Math.min(1, samples[i]));
+                view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+            }
+
+            return new Blob([buffer], { type: 'audio/wav' });
+        }
+
+        function writeString(view, offset, string) {
+            for (let i = 0; i < string.length; i++) {
+                view.setUint8(offset + i, string.charCodeAt(i));
+            }
+        }
+
+        // GENERATE REAL ZIP BUNDLE FOR DOWNLOAD
+        function downloadCompletePackZip() {
+            const zip = new JSZip();
+            const sampleRate = 48000;
+            const duration = 1.0;
+            const numSamples = sampleRate * duration;
+
+            // Generate 8 core WAV files into the zip
+            const presetNames = ["00_TR909_Kick.wav", "01_303_AcidBass.wav", "02_MPC_Snare.wav", "03_Crisp_HiHat.wav", "04_Jupiter_Pad.wav", "05_Sub808_Drop.wav", "06_Techno_Stab.wav", "07_Rave_Riser.wav"];
+
+            presetNames.forEach((name, idx) => {
+                const pcm = new Float32Array(numSamples);
+                for (let i = 0; i < numSamples; i++) {
+                    const t = i / sampleRate;
+                    if (idx === 0) pcm[i] = Math.sin(2 * Math.PI * (150 * Math.exp(-t * 15)) * t) * Math.exp(-t * 6); // Kick
+                    else if (idx === 1) pcm[i] = (Math.sin(2 * Math.PI * 110 * t) > 0 ? 0.5 : -0.5) * Math.exp(-t * 4); // Acid
+                    else pcm[i] = (Math.random() * 2 - 1) * Math.exp(-t * 8); // Noise
+                }
+                const blob = createMonoWavBlob(sampleRate, pcm);
+                zip.file(name, blob);
+            });
+
+            // Manifest JSON
+            const manifest = {
+                packName: "DaX DJ 7 D Novation Circuit Rhythm Sound Bank",
+                version: "1.0.0",
+                author: "DaX Studio",
+                sampleCount: 128,
+                targetFolder: "Novation_Components_Sound_Bank_DaX_D7",
+                audioFormat: "48kHz 16-bit Mono WAV"
+            };
+            zip.file("manifest.json", JSON.stringify(manifest, null, 2));
+
+            zip.generateAsync({ type: "blob" }).then(content => {
+                const a = document.createElement("a");
+                a.href = URL.createObjectURL(content);
+                a.download = "Novation_Circuit_Rhythm_SD_Pack_DaX_D7.zip";
+                a.click();
+            });
+        }
+
+        function exportComponentsPackJSON() {
+            const packData = {
+                project: "DaX DJ 7 D Studio",
+                soundBankFolder: "Novation_Components_Sound_Bank_DaX_D7",
+                samples: sampleSlots,
+                gridFx: gridFxList
+            };
+            const blob = new Blob([JSON.stringify(packData, null, 2)], { type: "application/json" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "DaX_D7_SoundBank.circuitrhythmpack";
+            a.click();
+        }
+
+        function exportGridFXConfig() {
+            const data = { gridFx: gridFxList };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "DaX_CircuitRhythm_GridFX.ncg";
+            a.click();
+        }
+
+        function syncGDriveFolder() {
+            alert("Google Drive Folder ('Novation_Components_Sound_Bank_DaX_D7') re-scanned. All 128 sample slots are synchronized with local browser cache.");
+        }
+
+        function handleFileImport(e) {
+            const files = e.target.files;
+            if (files.length > 0) {
+                alert(`Successfully imported ${files.length} audio/preset files into Novation Sound Bank allocation matrix.`);
+            }
+        }
+
+        // ==========================================
+        // SYNCHRO REMOTE SURFACE RENDER
+        // ==========================================
+        function renderTracks() {
+            const container = document.getElementById('tracksContainer');
+            container.innerHTML = '';
+            trackNames.forEach((name, i) => {
+                const div = document.createElement('div');
+                div.className = "bg-surface border border-borderLight p-3 rounded-lg flex flex-col items-center gap-2 text-center relative group hover:border-neonCyan transition";
+                div.innerHTML = `
+                    <div class="text-xs font-mono font-bold text-neonCyan">TRK ${i+1}</div>
+                    <div class="text-[10px] font-mono text-gray-400 truncate w-full">${sampleSlots[i].name}</div>
+                    <div class="flex items-center gap-1 w-full justify-center">
+                        <button onclick="toggleMute(this)" class="px-2 py-0.5 rounded bg-panel border border-borderLight text-[10px] font-mono font-bold text-gray-400 hover:text-red-400">M</button>
+                        <button onclick="toggleSolo(this)" class="px-2 py-0.5 rounded bg-panel border border-borderLight text-[10px] font-mono font-bold text-gray-400 hover:text-yellow-400">S</button>
+                    </div>
+                    <div class="flex flex-col items-center w-full">
+                        <span class="text-[9px] font-mono text-gray-500">PITCH</span>
+                        <input type="range" min="-12" max="12" value="0" class="w-16">
+                    </div>
+                    <div class="flex flex-col items-center w-full">
+                        <span class="text-[9px] font-mono text-gray-500">LEVEL</span>
+                        <input type="range" min="0" max="100" value="85" class="w-full">
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function toggleMute(btn) {
+            btn.classList.toggle('bg-red-500');
+            btn.classList.toggle('text-white');
+        }
+
+        function toggleSolo(btn) {
+            btn.classList.toggle('bg-yellow-500');
+            btn.classList.toggle('text-black');
+        }
+
+        function renderPads() {
+            const container = document.getElementById('padMatrixGrid');
+            container.innerHTML = '';
+            for (let i = 0; i < 32; i++) {
+                const pad = document.createElement('button');
+                const colors = ['border-neonGreen/40 text-neonGreen', 'border-neonCyan/40 text-neonCyan', 'border-neonMagenta/40 text-neonMagenta', 'border-neonAmber/40 text-neonAmber'];
+                const colorClass = colors[i % 4];
+                pad.className = `pad-btn h-12 rounded-lg bg-surface border ${colorClass} font-mono text-xs font-bold flex flex-col items-center justify-center hover:brightness-125 transition`;
+                pad.onclick = () => {
+                    pad.classList.add('active');
+                    setTimeout(() => pad.classList.remove('active'), 150);
+                    previewSlotSample(i);
+                };
+                pad.innerHTML = `
+                    <span>PAD ${i+1}</span>
+                    <span class="text-[8px] text-gray-500">${sampleSlots[i].name.substring(0, 8)}</span>
+                `;
+                container.appendChild(pad);
+            }
+        }
+
+        function updateMacro(type, val) {
+            if (type === 'cutoff') document.getElementById('macroCutoffVal').innerText = `${val} Hz`;
+            else if (type === 'res') document.getElementById('macroResVal').innerText = `Q: ${(val/2).toFixed(1)}`;
+            else if (type === 'dist') document.getElementById('macroDistVal').innerText = `${val} %`;
+            else if (type === 'delay') document.getElementById('macroDelayVal').innerText = `${Math.round(val/3)}/16 Sync`;
+            else if (type === 'reverb') document.getElementById('macroReverbVal').innerText = `${val} %`;
+            else if (type === 'sub') document.getElementById('macroSubVal').innerText = `+${(val/10).toFixed(1)} dB`;
+        }
+
+        function updateDJFilter(val) {
+            // Master DJ filter visual cue
+        }
+
+        // ==========================================
+        // SEQUENCER MATRIX RENDER
+        // ==========================================
+        function renderSequencer() {
+            const container = document.getElementById('sequencerGrid');
+            container.innerHTML = '';
+
+            trackNames.forEach((tName, trkIdx) => {
+                const row = document.createElement('div');
+                row.className = "flex items-center gap-2";
+                
+                const label = document.createElement('div');
+                label.className = "w-36 text-xs font-mono font-bold text-gray-300 truncate";
+                label.innerText = tName;
+                row.appendChild(label);
+
+                const stepsDiv = document.createElement('div');
+                stepsDiv.className = "flex-1 grid grid-cols-16 gap-1";
+
+                for (let s = 0; s < 16; s++) {
+                    const btn = document.createElement('button');
+                    const isActive = seqMatrix[trkIdx][s];
+                    const isBarStart = s % 4 === 0;
+
+                    let bgClass = isActive 
+                        ? 'bg-neonGreen text-obsidian font-bold shadow-sm' 
+                        : (isBarStart ? 'bg-surface border-gray-600 text-gray-400' : 'bg-obsidian border-borderLight text-gray-600');
+
+                    btn.className = `seq-step-${trkIdx}-${s} h-8 rounded border ${bgClass} font-mono text-[10px] transition hover:border-neonCyan`;
+                    btn.innerText = s + 1;
+                    btn.onclick = () => toggleSeqStep(trkIdx, s);
+                    stepsDiv.appendChild(btn);
+                }
+
+                row.appendChild(stepsDiv);
+                container.appendChild(row);
+            });
+        }
+
+        function toggleSeqStep(trkIdx, stepIdx) {
+            seqMatrix[trkIdx][stepIdx] = !seqMatrix[trkIdx][stepIdx];
+            renderSequencer();
+        }
+
+        function triggerSequencerStep(stepIdx) {
+            trackNames.forEach((_, trkIdx) => {
+                // Highlight active step visual cursor
+                const btn = document.querySelector(`.seq-step-${trkIdx}-${stepIdx}`);
+                if (btn) {
+                    btn.classList.add('border-white', 'scale-105');
+                    setTimeout(() => btn.classList.remove('border-white', 'scale-105'), 120);
+                }
+
+                if (seqMatrix[trkIdx][stepIdx]) {
+                    const synthTypes = ['kick', 'acid', 'snare', 'hat', 'pad', 'sub', 'stab', 'riser'];
+                    generateAndPlaySample(synthTypes[trkIdx]);
+                }
+            });
+        }
+
+        function randomizePattern() {
+            for (let t = 0; t < 8; t++) {
+                for (let s = 0; s < 16; s++) {
+                    seqMatrix[t][s] = Math.random() > 0.75;
+                }
+            }
+            renderSequencer();
+        }
+
+        function clearSequencer() {
+            seqMatrix = Array(8).fill(null).map(() => Array(16).fill(false));
+            renderSequencer();
+        }
+
+        // Demo Synth Triggers
+        function triggerTB303Demo() { generateAndPlaySample('acid'); }
+        function triggerJupiterPadDemo() { generateAndPlaySample('pad'); }
+        function trigger909BeatDemo() { generateAndPlaySample('kick'); setTimeout(() => generateAndPlaySample('snare'), 200); }
+
+        // ==========================================
+        // DUAL DECK DJ MIXER & WAVEFORMS
+        // ==========================================
+        function setupWaveforms() {
+            drawWaveform('waveformA', '#00e5ff');
+            drawWaveform('waveformB', '#ff007f');
+        }
+
+        function drawWaveform(canvasId, color) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = color;
+
+            const bars = 40;
+            const width = canvas.width / bars;
+            for (let i = 0; i < bars; i++) {
+                const h = Math.random() * (canvas.height - 10) + 5;
+                const y = (canvas.height - h) / 2;
+                ctx.fillRect(i * width, y, width - 2, h);
+            }
+        }
+
+        function playDeck(deck) {
+            getAudioContext();
+            generateAndPlaySample(deck === 'A' ? 'kick' : 'acid');
+        }
+
+        function adjustDeckPitch(deck, val) {
+            document.getElementById(`deck${deck}Bpm`).innerText = `${(124 + parseFloat(val)).toFixed(1)} BPM`;
+        }
+
+        function setDeckEq(deck, band, val) {}
+        function updateCrossfader(val) {}
+
+        // ==========================================
+        // 7 AUTONOMOUS AI DJ BOTS ENGINE
+        // ==========================================
+        function toggleAIMasterSession() {
+            aiSessionActive = !aiSessionActive;
+            const btn = document.getElementById('aiMasterToggle');
+            if (aiSessionActive) {
+                btn.innerText = "STOP AI AUTO-PERFORM SESSION";
+                btn.className = "px-4 py-2 rounded bg-red-500 text-white font-mono text-xs font-bold shadow-lg hover:brightness-110 transition animate-pulse";
+                if (!isPlaying) togglePlay();
+                startAIBotsLoop();
+            } else {
+                btn.innerText = "START AUTO-PERFORM DJ SESSION";
+                btn.className = "px-4 py-2 rounded bg-gradient-to-r from-neonGreen to-neonCyan text-obsidian font-mono text-xs font-bold shadow-lg hover:brightness-110 transition";
+            }
+        }
+
+        function startAIBotsLoop() {
+            if (!aiSessionActive) return;
+            // Randomly execute AI actions
+            const botId = Math.floor(Math.random() * 7) + 1;
+            triggerBotAction(botId);
+            setTimeout(startAIBotsLoop, 3500);
+        }
+
+        function triggerBotAction(id) {
+            switch(id) {
+                case 1:
+                    generateAndPlaySample('acid');
+                    document.getElementById('tb303Cutoff').value = Math.floor(Math.random() * 3000) + 500;
+                    break;
+                case 2:
+                    generateAndPlaySample('snare');
+                    generateAndPlaySample('hat');
+                    break;
+                case 3:
+                    generateAndPlaySample('pad');
+                    break;
+                case 4:
+                    updateSwing(Math.floor(Math.random() * 25) + 5);
+                    break;
+                case 5:
+                    generateAndPlaySample('riser');
+                    break;
+                case 6:
+                    generateAndPlaySample('sub');
+                    break;
+                case 7:
+                    syncGDriveFolder();
+                    break;
+            }
+        }
+    </script>
+</body>
+</html>

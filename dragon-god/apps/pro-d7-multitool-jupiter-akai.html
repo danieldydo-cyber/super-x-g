@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DaX DJ 7 D — PRO D7 MULTITOOL STUDIO (Jupiter & Akai Edition)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#08090d',
+            panel: '#11131a',
+            panelLight: '#181b26',
+            panelBorder: '#262a3b',
+            accentCyan: '#00f0ff',
+            rolandAmber: '#ff5e00',
+            akaiCrimson: '#ff1e56',
+            novationEmerald: '#00ff88',
+            violetPurple: '#9d4edd',
+          },
+          fontFamily: {
+            mono: ['JetBrains Mono', 'Courier New', 'monospace'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #08090d; }
+    ::-webkit-scrollbar-thumb { background: #262a3b; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #00f0ff; }
+
+    /* Custom Knobs & Sliders */
+    input[type=range] {
+      -webkit-appearance: none;
+      background: #181b26;
+      border: 1px solid #262a3b;
+      border-radius: 4px;
+      height: 6px;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 14px;
+      width: 14px;
+      border-radius: 50%;
+      background: #00f0ff;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+    }
+    .slider-amber::-webkit-slider-thumb { background: #ff5e00 !important; box-shadow: 0 0 8px rgba(255, 94, 0, 0.6) !important; }
+    .slider-crimson::-webkit-slider-thumb { background: #ff1e56 !important; box-shadow: 0 0 8px rgba(255, 30, 86, 0.6) !important; }
+    .slider-emerald::-webkit-slider-thumb { background: #00ff88 !important; box-shadow: 0 0 8px rgba(0, 255, 136, 0.6) !important; }
+
+    /* LED Glow Effects */
+    .led-active { box-shadow: 0 0 10px #00ff88; }
+    .pad-glow-cyan { box-shadow: 0 0 12px rgba(0, 240, 255, 0.5); }
+    .pad-glow-amber { box-shadow: 0 0 12px rgba(255, 94, 0, 0.6); }
+    .pad-glow-crimson { box-shadow: 0 0 12px rgba(255, 30, 86, 0.6); }
+
+    /* Touch Canvas styling */
+    canvas { touch-action: none; }
+  </style>
+</head>
+<body class="bg-obsidian text-slate-200 font-sans min-h-screen flex flex-col justify-between select-none overflow-x-hidden">
+
+  <!-- TOP MASTER TRANSPORT & CONTROL HEADER -->
+  <header class="bg-panel border-b border-panelBorder p-3 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-50 shadow-2xl">
+    <!-- Brand & Status -->
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-rolandAmber via-akaiCrimson to-accentCyan flex items-center justify-center shadow-lg font-bold text-obsidian text-xl tracking-tighter">
+        D7
+      </div>
+      <div>
+        <h1 class="text-base font-bold tracking-wider text-slate-100 flex items-center gap-2">
+          DaX DJ 7 D <span class="text-xs font-mono px-2 py-0.5 rounded bg-rolandAmber/20 text-rolandAmber border border-rolandAmber/40">JUPITER & AKAI PRO</span>
+        </h1>
+        <p class="text-[10px] text-slate-400 font-mono">7-CORE MULTITOOL STUDIO • 777-BIT AI AGENTS</p>
+      </div>
+    </div>
+
+    <!-- Transport Controls -->
+    <div class="flex items-center gap-2 bg-obsidian px-3 py-1.5 rounded-xl border border-panelBorder">
+      <button id="playBtn" class="w-10 h-10 rounded-lg bg-novationEmerald/20 text-novationEmerald hover:bg-novationEmerald hover:text-obsidian transition flex items-center justify-center font-bold text-lg">
+        <i class="fa-solid fa-play"></i>
+      </button>
+      <button id="pauseBtn" class="w-10 h-10 rounded-lg bg-amber-500/20 text-amber-400 hover:bg-amber-500 hover:text-obsidian transition flex items-center justify-center font-bold">
+        <i class="fa-solid fa-pause"></i>
+      </button>
+      <button id="stopBtn" class="w-10 h-10 rounded-lg bg-akaiCrimson/20 text-akaiCrimson hover:bg-akaiCrimson hover:text-white transition flex items-center justify-center font-bold">
+        <i class="fa-solid fa-square"></i>
+      </button>
+      <button id="panicBtn" class="px-2.5 py-1.5 rounded-lg bg-red-900/30 text-red-400 border border-red-800/50 hover:bg-red-800 hover:text-white text-xs font-mono font-bold transition">
+        PANIC
+      </button>
+
+      <div class="h-6 w-px bg-panelBorder mx-1"></div>
+
+      <!-- Tempo / Tap / Clock -->
+      <div class="flex items-center gap-2 font-mono text-xs">
+        <div class="flex flex-col">
+          <span class="text-[9px] text-slate-400 uppercase">BPM</span>
+          <input type="number" id="bpmInput" value="128" min="60" max="200" class="w-14 bg-panel border border-panelBorder rounded px-1 text-center font-bold text-accentCyan focus:outline-none">
+        </div>
+        <button id="tapTempoBtn" class="px-2 py-2 rounded bg-panel hover:bg-panelLight border border-panelBorder text-[10px] font-bold active:scale-95 text-slate-300">
+          TAP
+        </button>
+        <div class="flex flex-col">
+          <span class="text-[9px] text-slate-400 uppercase">SWING %</span>
+          <input type="number" id="swingInput" value="0" min="0" max="75" class="w-12 bg-panel border border-panelBorder rounded px-1 text-center font-bold text-slate-300 focus:outline-none">
+        </div>
+      </div>
+
+      <div class="h-6 w-px bg-panelBorder mx-1"></div>
+
+      <!-- LED Display -->
+      <div class="bg-black/80 px-3 py-1 rounded border border-panelBorder font-mono text-accentCyan text-center">
+        <div class="text-[9px] text-slate-500 uppercase tracking-widest">BAR : BEAT : STEP</div>
+        <div id="ledCounter" class="text-sm font-bold tracking-widest text-emerald-400">001 : 1 : 01</div>
+      </div>
+    </div>
+
+    <!-- Master Scope & Volume & MIDI -->
+    <div class="flex items-center gap-3">
+      <!-- Mini Scope -->
+      <div class="w-28 h-10 bg-black rounded border border-panelBorder overflow-hidden relative">
+        <canvas id="masterScopeCanvas" class="w-full h-full block"></canvas>
+      </div>
+
+      <!-- Master Volume Slider -->
+      <div class="flex flex-col items-center">
+        <div class="flex justify-between w-full text-[9px] font-mono text-slate-400">
+          <span>MASTER</span>
+          <span id="masterVolVal">85%</span>
+        </div>
+        <input type="range" id="masterVol" min="0" max="1" step="0.01" value="0.85" class="w-24">
+      </div>
+
+      <!-- Web MIDI Indicator & Toggle -->
+      <div class="flex flex-col items-center justify-center px-2 py-1 bg-obsidian border border-panelBorder rounded-lg">
+        <div class="flex items-center gap-1.5 text-[10px] font-mono">
+          <span id="midiDot" class="w-2 h-2 rounded-full bg-slate-600"></span>
+          <span id="midiStatus" class="text-slate-400">MIDI DISCONNECTED</span>
+        </div>
+        <label class="flex items-center gap-1 mt-0.5 cursor-pointer text-[9px] text-slate-400 font-mono">
+          <input type="checkbox" id="midiClockOutToggle" class="accent-accentCyan"> CLOCK OUT
+        </label>
+      </div>
+
+      <!-- Project Import / Export -->
+      <div class="flex items-center gap-1">
+        <button id="saveProjBtn" title="Save Project (JSON)" class="p-2 rounded bg-panel hover:bg-panelLight border border-panelBorder text-slate-300 text-xs">
+          <i class="fa-solid fa-download"></i>
+        </button>
+        <button id="loadProjBtn" title="Load Project (JSON)" class="p-2 rounded bg-panel hover:bg-panelLight border border-panelBorder text-slate-300 text-xs">
+          <i class="fa-solid fa-folder-open"></i>
+        </button>
+        <input type="file" id="projFileInput" class="hidden" accept=".json">
+        <button id="exportWavBtn" title="Export Master WAV" class="px-2.5 py-1.5 rounded bg-gradient-to-r from-rolandAmber to-akaiCrimson text-obsidian font-bold text-xs hover:opacity-90 transition">
+          <i class="fa-solid fa-file-audio mr-1"></i> WAV
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MODE NAVIGATION TABS -->
+  <nav class="bg-obsidian border-b border-panelBorder px-4 py-2 flex items-center justify-between overflow-x-auto gap-2">
+    <div class="flex items-center gap-1 min-w-max">
+      <button class="mode-tab px-4 py-2 rounded-lg text-xs font-bold font-mono transition flex items-center gap-2 bg-accentCyan/20 text-accentCyan border border-accentCyan/40 active-tab" data-target="tab-studio">
+        <i class="fa-solid fa-sliders"></i> 1. STUDIO & 7-CORE
+      </button>
+      <button class="mode-tab px-4 py-2 rounded-lg text-xs font-bold font-mono transition flex items-center gap-2 text-slate-400 hover:text-slate-200 hover:bg-panel border border-transparent" data-target="tab-jupiter">
+        <i class="fa-solid fa-wave-square text-rolandAmber"></i> 2. ROLAND JUPITER PROCESSOR
+      </button>
+      <button class="mode-tab px-4 py-2 rounded-lg text-xs font-bold font-mono transition flex items-center gap-2 text-slate-400 hover:text-slate-200 hover:bg-panel border border-transparent" data-target="tab-akai">
+        <i class="fa-solid fa-cubes text-akaiCrimson"></i> 3. AKAI SAMPLE DJ & LOOP GEN
+      </button>
+      <button class="mode-tab px-4 py-2 rounded-lg text-xs font-bold font-mono transition flex items-center gap-2 text-slate-400 hover:text-slate-200 hover:bg-panel border border-transparent" data-target="tab-novation">
+        <i class="fa-solid fa-grip text-novationEmerald"></i> 4. NOVATION REMOTE & COMPONENTS
+      </button>
+      <button class="mode-tab px-4 py-2 rounded-lg text-xs font-bold font-mono transition flex items-center gap-2 text-slate-400 hover:text-slate-200 hover:bg-panel border border-transparent" data-target="tab-dj">
+        <i class="fa-solid fa-compact-disc text-violetPurple"></i> 5. DUAL DECK DJ & REMIX
+      </button>
+    </div>
+
+    <!-- AI Multi-Agent Console Trigger / Quick Toggle -->
+    <div class="flex items-center gap-2 font-mono text-xs ml-4 min-w-max">
+      <button id="toggleAiPanelBtn" class="px-3 py-1.5 rounded-lg bg-violetPurple/20 text-violetPurple border border-violetPurple/40 hover:bg-violetPurple/30 transition flex items-center gap-2">
+        <i class="fa-solid fa-robot"></i> 777-BIT AI AGENTS <span id="activeAgentBadge" class="bg-violetPurple text-obsidian font-bold text-[10px] px-1.5 py-0.2 rounded-full">7 ON</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN WORKSPACE VIEWS CONTAINER -->
+  <main class="flex-1 p-3 overflow-y-auto relative">
+
+    <!-- ================= MODE 1: STUDIO & 7-CORE SEQUENCER ================= -->
+    <div id="tab-studio" class="tab-content space-y-4">
+      <!-- 7-Core Engine Selector Rack & Global Macro FX -->
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-3">
+        <!-- Core DSP Overview Panel -->
+        <div class="lg:col-span-3 bg-panel border border-panelBorder rounded-xl p-3 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-xs font-bold font-mono text-accentCyan flex items-center gap-2">
+              <i class="fa-solid fa-microchip"></i> 7-CORE MAGIC SYNTHESIS ENGINE MATRIX
+            </h2>
+            <span class="text-[10px] font-mono text-slate-400">ASSIGN ENGINE PER TRACK OR HYBRID STACK</span>
+          </div>
+
+          <!-- 7 Engine Badges -->
+          <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-1.5 text-center font-mono text-[10px]">
+            <div class="p-1.5 rounded bg-rolandAmber/10 border border-rolandAmber/30 text-rolandAmber font-bold">
+              1. JUPITER PRO
+            </div>
+            <div class="p-1.5 rounded bg-akaiCrimson/10 border border-akaiCrimson/30 text-akaiCrimson font-bold">
+              2. AKAI PUNCH
+            </div>
+            <div class="p-1.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold">
+              3. 909/303 ACID
+            </div>
+            <div class="p-1.5 rounded bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-bold">
+              4. RHYTHM FM
+            </div>
+            <div class="p-1.5 rounded bg-purple-500/10 border border-purple-500/30 text-purple-400 font-bold">
+              5. DJM/RMX FX
+            </div>
+            <div class="p-1.5 rounded bg-blue-500/10 border border-blue-500/30 text-blue-400 font-bold">
+              6. TRANCE SAW
+            </div>
+            <div class="p-1.5 rounded bg-red-500/10 border border-red-500/30 text-red-400 font-bold">
+              7. 777-BIT GLITCH
+            </div>
+          </div>
+        </div>
+
+        <!-- Long-Cycle Multi-Bar Macro Arc Trigger Panel -->
+        <div class="bg-panel border border-panelBorder rounded-xl p-3 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="text-xs font-bold font-mono text-amber-400 flex items-center gap-1">
+              <i class="fa-solid fa-timeline"></i> LONG-CYCLE FX ARCS
+            </h3>
+            <span id="longCycleStep" class="text-[10px] font-mono text-slate-400">BAR 1 / 16</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1 my-1">
+            <button class="macro-arc-btn px-2 py-1 rounded bg-panelLight hover:bg-accentCyan/20 border border-panelBorder text-[10px] font-mono text-slate-300" data-arc="riser">4-BAR RISER</button>
+            <button class="macro-arc-btn px-2 py-1 rounded bg-panelLight hover:bg-rolandAmber/20 border border-panelBorder text-[10px] font-mono text-slate-300" data-arc="snare">8-BAR ROLL</button>
+            <button class="macro-arc-btn px-2 py-1 rounded bg-panelLight hover:bg-akaiCrimson/20 border border-panelBorder text-[10px] font-mono text-slate-300" data-arc="stop">13-BAR STOP</button>
+            <button class="macro-arc-btn px-2 py-1 rounded bg-panelLight hover:bg-novationEmerald/20 border border-panelBorder text-[10px] font-mono text-slate-300" data-arc="wash">16-BAR WASH</button>
+            <button class="macro-arc-btn col-span-2 px-2 py-1 rounded bg-panelLight hover:bg-violetPurple/20 border border-panelBorder text-[10px] font-mono text-violetPurple font-bold" data-arc="dragon">20-BAR DRAGON DROP</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 32-Track Sequencer (8 Active Track Lanes Displayed with Bank Switchers) -->
+      <div class="bg-panel border border-panelBorder rounded-xl p-4 space-y-3">
+        <!-- Sequencer Header Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-panelBorder pb-2">
+          <div class="flex items-center gap-3">
+            <h2 class="text-sm font-bold font-mono text-slate-100 flex items-center gap-2">
+              <i class="fa-solid fa-list-check text-accentCyan"></i> 32-TRACK MULTI-CORE SEQUENCER
+            </h2>
+            <div class="flex items-center gap-1 font-mono text-xs">
+              <button class="seq-bank-btn px-2.5 py-1 rounded bg-accentCyan text-obsidian font-bold" data-bank="0">BANK A (DRUMS 1-8)</button>
+              <button class="seq-bank-btn px-2.5 py-1 rounded bg-panelLight hover:bg-panelBorder text-slate-400" data-bank="1">BANK B (BASS 9-16)</button>
+              <button class="seq-bank-btn px-2.5 py-1 rounded bg-panelLight hover:bg-panelBorder text-slate-400" data-bank="2">BANK C (JUPITER 17-24)</button>
+              <button class="seq-bank-btn px-2.5 py-1 rounded bg-panelLight hover:bg-panelBorder text-slate-400" data-bank="3">BANK D (FX/SAMPLES 25-32)</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 font-mono text-xs">
+            <button id="clearSeqBtn" class="px-2 py-1 rounded bg-red-950/40 text-red-400 border border-red-800/40 hover:bg-red-900/60 text-[10px]">
+              CLEAR BANK
+            </button>
+            <button id="randomizeSeqBtn" class="px-2 py-1 rounded bg-violetPurple/20 text-violetPurple border border-violetPurple/40 hover:bg-violetPurple/40 text-[10px]">
+              AI GEN PATTERN
+            </button>
+          </div>
+        </div>
+
+        <!-- Sequencer Grid Container -->
+        <div id="sequencerLanes" class="space-y-2 overflow-x-auto">
+          <!-- Dynamically Rendered 8 Lanes for Active Bank -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MODE 2: ROLAND JUPITER PROCESSOR ================= -->
+    <div id="tab-jupiter" class="tab-content space-y-4 hidden">
+      <div class="bg-panel border border-rolandAmber/40 rounded-xl p-4 space-y-4 shadow-xl">
+        <!-- Jupiter Header & Presets -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-panelBorder pb-3">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded bg-rolandAmber/20 text-rolandAmber flex items-center justify-center font-bold">
+              <i class="fa-solid fa-wave-square"></i>
+            </div>
+            <div>
+              <h2 class="text-base font-bold font-mono text-rolandAmber tracking-wide">ROLAND JUPITER PROCESSOR (JP-8 / JP-X SPEC)</h2>
+              <p class="text-[11px] font-mono text-slate-400">DUAL DETUNED VCO • 24dB RESONANT VCF • BBD STEREO ENSEMBLE CHORUS • SHIMMER REVERB</p>
+            </div>
+          </div>
+
+          <!-- Preset Selector -->
+          <div class="flex items-center gap-2 font-mono text-xs">
+            <span class="text-slate-400">REGISTRATION:</span>
+            <button class="jp-preset-btn px-3 py-1 rounded bg-rolandAmber text-obsidian font-bold" data-preset="club">CLUB STACK</button>
+            <button class="jp-preset-btn px-3 py-1 rounded bg-panelLight border border-panelBorder text-slate-300" data-preset="brass">JP-8 BRASS</button>
+            <button class="jp-preset-btn px-3 py-1 rounded bg-panelLight border border-panelBorder text-slate-300" data-preset="neo">NEO JUPITER</button>
+            <button class="jp-preset-btn px-3 py-1 rounded bg-panelLight border border-panelBorder text-slate-300" data-preset="saw">SAW CRUSHER</button>
+            <button class="jp-preset-btn px-3 py-1 rounded bg-panelLight border border-panelBorder text-slate-300" data-preset="shimmer">SHIMMER PAD</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <!-- Tone Blender Interactive Touch Pad (XY Surface) -->
+          <div class="bg-obsidian border border-panelBorder rounded-xl p-3 flex flex-col items-center">
+            <div class="flex items-center justify-between w-full mb-2 font-mono text-xs text-rolandAmber">
+              <span><i class="fa-solid fa-hand-pointer mr-1"></i> TONE BLENDER XY PAD</span>
+              <span id="xyCoords" class="text-slate-400 text-[10px]">X: CUTOFF | Y: RES/DETUNE</span>
+            </div>
+            <div class="w-full h-56 bg-gradient-to-br from-obsidian via-panel to-panelLight border border-rolandAmber/30 rounded-lg relative cursor-crosshair overflow-hidden" id="toneBlenderPad">
+              <canvas id="toneBlenderCanvas" class="w-full h-full block"></canvas>
+            </div>
+          </div>
+
+          <!-- Synth Voice & Filter Controls -->
+          <div class="lg:col-span-2 grid grid-cols-2 sm:grid-cols-4 gap-3 bg-panelLight p-3 rounded-xl border border-panelBorder font-mono text-xs">
+            <!-- VCO 1 & 2 -->
+            <div class="space-y-2 border-r border-panelBorder pr-2">
+              <span class="text-rolandAmber font-bold block text-[11px] uppercase">VCO DETUNE & PWM</span>
+              <div class="flex flex-col">
+                <label class="text-[9px] text-slate-400">VCO 2 DETUNE</label>
+                <input type="range" id="jpDetune" min="0" max="50" value="15" class="slider-amber">
+              </div>
+              <div class="flex flex-col">
+                <label class="text-[9px] text-slate-400">PULSE WIDTH (PWM)</label>
+                <input type="range" id="jpPwm" min="0" max="100" value="50" class="slider-amber">
+              </div>
+              <div class="flex flex-col">
+                <label class="text-[9px] text-slate-400">SUB OSC LEVEL</label>
+                <input type="range" id="jpSubOsc" min="0" max="1" step="0.05" value="0.4" class="slider-amber">
+              </div>
+            </div>
+
+            <!-- VCF Filter Section -->
+            <div class="space-y-2 border-r border-panelBorder pr-2">
+              <span class="text-rolandAmber font-bold block text-[11px] uppercase">24dB RESONANT VCF</span>
+              <div class="flex flex-col">
+                <label class="text-[9px] text-slate-400">CUTOFF FREQ</label>
+                <input type="range" id="jpCutoff" min="100" max="12000" value="3500" class="slider-amber">
+              </div>
+              <div class="flex flex-col">
+                <label class="text-[9px] text-slate-400">RESONANCE</label>
+                <input type="range" id="jpResonance" min="0.1" max="20" step="0.1" value="4.5" class="slider-amber">
+              </div>
+              <div class="flex flex-col">
+                <label class="text-[9px] text-slate-400">ENV MOD AMOUNT</label>
+                <input type="range" id="jpEnvMod" min="0" max="1" step="0.05" value="0.6" class="slider-amber">
+              </div>
+            </div>
+
+            <!-- Envelope Generators -->
+            <div class="space-y-2 border-r border-panelBorder pr-2">
+              <span class="text-rolandAmber font-bold block text-[11px] uppercase">VCF / VCA ADSR</span>
+              <div class="flex flex-col">
+                <label class="text-[9px] text-slate-400">ATTACK</label>
+                <input type="range" id="jpAttack" min="0.001" max="2" step="0.01" value="0.05" class="slider-amber">
+              </div>
+              <div class="flex flex-col">
+                <label class="text-[9px] text-slate-400">DECAY / RELEASE</label>
+                <input type="range" id="jpDecay" min="0.05" max="4" step="0.05" value="1.2" class="slider-amber">
+              </div>
+              <div class="flex flex-col">
+                <label class="text-[9px] text-slate-400">ANALOG DRIFT</label>
+                <input type="range" id="jpDrift" min="0" max="100" value="30" class="slider-amber">
+              </div>
+            </div>
+
+            <!-- Iconic Roland Ensemble Chorus & Shimmer -->
+            <div class="space-y-2 flex flex-col justify-between">
+              <div>
+                <span class="text-rolandAmber font-bold block text-[11px] uppercase mb-1">ROLAND ENSEMBLE BBD</span>
+                <div class="grid grid-cols-3 gap-1">
+                  <button id="jpChorusOff" class="jp-chorus-btn py-1 rounded bg-panelBorder text-[9px] font-bold">OFF</button>
+                  <button id="jpChorus1" class="jp-chorus-btn py-1 rounded bg-rolandAmber text-obsidian font-bold">I</button>
+                  <button id="jpChorus2" class="jp-chorus-btn py-1 rounded bg-panelBorder text-[9px] font-bold">I + II</button>
+                </div>
+              </div>
+
+              <div>
+                <span class="text-rolandAmber font-bold block text-[11px] uppercase">SHIMMER REVERB</span>
+                <input type="range" id="jpShimmer" min="0" max="1" step="0.01" value="0.3" class="slider-amber w-full">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MODE 3: AKAI SAMPLE DJ & LOOP GEN ================= -->
+    <div id="tab-akai" class="tab-content space-y-4 hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+
+        <!-- Akai MPC 4x4 Pads Section -->
+        <div class="lg:col-span-2 bg-panel border border-akaiCrimson/40 rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-panelBorder pb-2">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-akaiCrimson inline-block"></span>
+              <h2 class="text-sm font-bold font-mono text-akaiCrimson">AKAI MPC 16-PAD VELOCITY MATRIX</h2>
+            </div>
+
+            <!-- Bank Selector -->
+            <div class="flex items-center gap-1 font-mono text-xs">
+              <span class="text-slate-400 mr-1">BANK:</span>
+              <button class="mpc-bank-btn px-2.5 py-1 rounded bg-akaiCrimson text-white font-bold" data-bank="A">A</button>
+              <button class="mpc-bank-btn px-2.5 py-1 rounded bg-panelLight border border-panelBorder text-slate-300" data-bank="B">B</button>
+              <button class="mpc-bank-btn px-2.5 py-1 rounded bg-panelLight border border-panelBorder text-slate-300" data-bank="C">C</button>
+              <button class="mpc-bank-btn px-2.5 py-1 rounded bg-panelLight border border-panelBorder text-slate-300" data-bank="D">D</button>
+            </div>
+          </div>
+
+          <!-- 16 Pads Grid -->
+          <div class="grid grid-cols-4 gap-2.5" id="mpcPadGrid">
+            <!-- Dynamically Rendered 16 Pads -->
+          </div>
+
+          <!-- Pad FX & Note Repeat Controls -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-2 bg-panelLight p-2.5 rounded-lg border border-panelBorder font-mono text-xs">
+            <div>
+              <span class="text-slate-400 block text-[9px]">NOTE REPEAT</span>
+              <select id="noteRepeatSelect" class="w-full bg-obsidian border border-panelBorder rounded px-1 py-1 text-slate-200">
+                <option value="0">OFF</option>
+                <option value="4">1/4 NOTE</option>
+                <option value="8">1/8 NOTE</option>
+                <option value="16">1/16 NOTE</option>
+                <option value="32">1/32 NOTE</option>
+              </select>
+            </div>
+            <div>
+              <span class="text-slate-400 block text-[9px]">FLEX BEAT / PAD FX</span>
+              <select id="padFxSelect" class="w-full bg-obsidian border border-panelBorder rounded px-1 py-1 text-slate-200">
+                <option value="none">FLAT</option>
+                <option value="brake">VINYL BRAKE</option>
+                <option value="stutter">STUTTER 1/16</option>
+                <option value="lofi">LO-FI 12-BIT</option>
+                <option value="pitchramp">PITCH RAMP</option>
+              </select>
+            </div>
+            <div>
+              <span class="text-slate-400 block text-[9px]">SAMPLE PITCH</span>
+              <input type="range" id="samplePitch" min="-12" max="12" value="0" step="1" class="slider-crimson w-full">
+            </div>
+            <div>
+              <span class="text-slate-400 block text-[9px]">TIME-STRETCH</span>
+              <button id="timeStretchToggle" class="w-full py-1 bg-panel border border-panelBorder text-accentCyan text-[10px] font-bold rounded">
+                BPM SYNC: ON
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sample Waveform Display & Intelligent Generator -->
+        <div class="bg-panel border border-panelBorder rounded-xl p-4 flex flex-col justify-between space-y-3">
+          <div>
+            <h3 class="text-xs font-bold font-mono text-slate-200 mb-2 flex items-center justify-between">
+              <span><i class="fa-solid fa-wave-square text-akaiCrimson mr-1"></i> SAMPLE EDITOR & WAVEFORM</span>
+              <span id="activePadName" class="text-akaiCrimson font-mono">PAD A01</span>
+            </h3>
+
+            <!-- Waveform Canvas -->
+            <div class="w-full h-28 bg-obsidian border border-panelBorder rounded-lg overflow-hidden relative" id="waveformContainer">
+              <canvas id="waveformCanvas" class="w-full h-full block"></canvas>
+            </div>
+
+            <!-- Trim Controls -->
+            <div class="grid grid-cols-2 gap-2 my-2 font-mono text-xs">
+              <div>
+                <label class="text-[9px] text-slate-400">TRIM START</label>
+                <input type="range" id="trimStart" min="0" max="100" value="0" class="slider-crimson w-full">
+              </div>
+              <div>
+                <label class="text-[9px] text-slate-400">TRIM END</label>
+                <input type="range" id="trimEnd" min="0" max="100" value="100" class="slider-crimson w-full">
+              </div>
+            </div>
+          </div>
+
+          <!-- Intelligent Loop Generator & Resampler -->
+          <div class="bg-panelLight p-3 rounded-lg border border-panelBorder space-y-2">
+            <h4 class="text-xs font-bold font-mono text-violetPurple flex items-center gap-1">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> AI LOOP GENERATOR & RESAMPLER
+            </h4>
+            
+            <div class="grid grid-cols-2 gap-1.5 text-[10px] font-mono">
+              <button class="gen-loop-btn p-1.5 rounded bg-obsidian border border-panelBorder hover:border-violetPurple text-slate-300" data-type="techno_bass">TECHNO RUMBLE</button>
+              <button class="gen-loop-btn p-1.5 rounded bg-obsidian border border-panelBorder hover:border-violetPurple text-slate-300" data-type="jup_chord">JP CHORD STAB</button>
+              <button class="gen-loop-btn p-1.5 rounded bg-obsidian border border-panelBorder hover:border-violetPurple text-slate-300" data-type="mpc_break">MPC BOOM-BAP</button>
+              <button class="gen-loop-btn p-1.5 rounded bg-obsidian border border-panelBorder hover:border-violetPurple text-slate-300" data-type="acid_riff">303 ACID RIFF</button>
+            </div>
+
+            <div class="pt-2 border-t border-panelBorder flex items-center gap-2">
+              <button id="resampleMasterBtn" class="flex-1 py-1.5 rounded bg-akaiCrimson text-white font-bold font-mono text-xs hover:opacity-90 flex items-center justify-center gap-1">
+                <i class="fa-solid fa-microphone"></i> RESAMPLE MASTER BUS
+              </button>
+              <label class="cursor-pointer px-2 py-1.5 rounded bg-panel border border-panelBorder text-slate-300 font-mono text-[10px]">
+                <i class="fa-solid fa-upload"></i> LOAD WAV
+                <input type="file" id="userSampleInput" class="hidden" accept="audio/*">
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MODE 4: NOVATION REMOTE & COMPONENTS ================= -->
+    <div id="tab-novation" class="tab-content space-y-4 hidden">
+      <div class="bg-panel border border-novationEmerald/40 rounded-xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-panelBorder pb-2">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-novationEmerald inline-block"></span>
+            <h2 class="text-sm font-bold font-mono text-novationEmerald">NOVATION RHYTHM REMOTE & COMPONENTS (4x8 RGB MATRIX)</h2>
+          </div>
+
+          <!-- Novation Mode Selector -->
+          <div class="flex items-center gap-1 font-mono text-xs">
+            <button class="nov-mode-btn px-3 py-1 rounded bg-novationEmerald text-obsidian font-bold" data-mode="chromatic">CHROMATIC KEYBOARD</button>
+            <button class="nov-mode-btn px-3 py-1 rounded bg-panelLight border border-panelBorder text-slate-300" data-mode="gridfx">GRID FX STUTTER</button>
+            <button class="nov-mode-btn px-3 py-1 rounded bg-panelLight border border-panelBorder text-slate-300" data-mode="scene">SCENE LAUNCHER</button>
+          </div>
+        </div>
+
+        <!-- 4x8 RGB Grid -->
+        <div class="grid grid-cols-8 gap-2" id="novationPadGrid">
+          <!-- Dynamically Rendered 32 RGB Controller Pads -->
+        </div>
+
+        <!-- 8 Macro Encoders / CC Knobs -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 bg-panelLight p-3 rounded-xl border border-panelBorder font-mono text-xs text-center">
+          <div>
+            <span class="text-[9px] text-slate-400 block">MACRO 1: VCF</span>
+            <input type="range" id="novCc1" min="0" max="127" value="64" class="slider-emerald w-full">
+          </div>
+          <div>
+            <span class="text-[9px] text-slate-400 block">MACRO 2: RES</span>
+            <input type="range" id="novCc2" min="0" max="127" value="40" class="slider-emerald w-full">
+          </div>
+          <div>
+            <span class="text-[9px] text-slate-400 block">MACRO 3: DRIVE</span>
+            <input type="range" id="novCc3" min="0" max="127" value="20" class="slider-emerald w-full">
+          </div>
+          <div>
+            <span class="text-[9px] text-slate-400 block">MACRO 4: DELAY</span>
+            <input type="range" id="novCc4" min="0" max="127" value="30" class="slider-emerald w-full">
+          </div>
+          <div>
+            <span class="text-[9px] text-slate-400 block">MACRO 5: REVERB</span>
+            <input type="range" id="novCc5" min="0" max="127" value="50" class="slider-emerald w-full">
+          </div>
+          <div>
+            <span class="text-[9px] text-slate-400 block">MACRO 6: PITCH</span>
+            <input type="range" id="novCc6" min="0" max="127" value="64" class="slider-emerald w-full">
+          </div>
+          <div>
+            <span class="text-[9px] text-slate-400 block">MACRO 7: GLITCH</span>
+            <input type="range" id="novCc7" min="0" max="127" value="0" class="slider-emerald w-full">
+          </div>
+          <div>
+            <span class="text-[9px] text-slate-400 block">MACRO 8: COMP</span>
+            <input type="range" id="novCc8" min="0" max="127" value="80" class="slider-emerald w-full">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MODE 5: DUAL DECK DJ & REMIX ================= -->
+    <div id="tab-dj" class="tab-content space-y-4 hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+        <!-- DECK A -->
+        <div class="bg-panel border border-accentCyan/40 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-panelBorder pb-2 font-mono">
+            <span class="text-accentCyan font-bold text-sm"><i class="fa-solid fa-compact-disc animate-spin-slow"></i> DECK A (PRO PLAYER)</span>
+            <span id="deckABpm" class="text-xs text-slate-400">128.0 BPM</span>
+          </div>
+
+          <!-- Interactive Scratch / Waveform Jog Canvas -->
+          <div class="w-full h-32 bg-obsidian border border-panelBorder rounded-lg relative overflow-hidden">
+            <canvas id="deckAWaveCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+          </div>
+
+          <!-- DJ EQ & Sound Color FX -->
+          <div class="grid grid-cols-4 gap-2 font-mono text-xs text-center bg-panelLight p-2 rounded-lg border border-panelBorder">
+            <div>
+              <span class="text-[9px] text-slate-400 block">HI ISOLATOR</span>
+              <input type="range" id="deckAHi" min="-24" max="6" value="0" class="slider-cyan w-full">
+            </div>
+            <div>
+              <span class="text-[9px] text-slate-400 block">MID ISOLATOR</span>
+              <input type="range" id="deckAMid" min="-24" max="6" value="0" class="slider-cyan w-full">
+            </div>
+            <div>
+              <span class="text-[9px] text-slate-400 block">LOW ISOLATOR</span>
+              <input type="range" id="deckALow" min="-24" max="6" value="0" class="slider-cyan w-full">
+            </div>
+            <div>
+              <span class="text-[9px] text-slate-400 block text-accentCyan">COLOR FILTER</span>
+              <input type="range" id="deckAColor" min="-100" max="100" value="0" class="slider-cyan w-full">
+            </div>
+          </div>
+
+          <!-- Pitch & Hot Cues -->
+          <div class="flex items-center justify-between gap-2 font-mono text-xs">
+            <div class="flex gap-1">
+              <button class="deck-cue-btn px-2 py-1 rounded bg-accentCyan/20 text-accentCyan border border-accentCyan/40" data-deck="A" data-cue="1">CUE 1</button>
+              <button class="deck-cue-btn px-2 py-1 rounded bg-accentCyan/20 text-accentCyan border border-accentCyan/40" data-deck="A" data-cue="2">CUE 2</button>
+              <button class="deck-cue-btn px-2 py-1 rounded bg-accentCyan/20 text-accentCyan border border-accentCyan/40" data-deck="A" data-cue="3">CUE 3</button>
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="text-[9px] text-slate-400">PITCH</span>
+              <input type="range" id="deckAPitch" min="-8" max="8" value="0" step="0.1" class="w-20">
+            </div>
+          </div>
+        </div>
+
+        <!-- DECK B -->
+        <div class="bg-panel border border-violetPurple/40 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-panelBorder pb-2 font-mono">
+            <span class="text-violetPurple font-bold text-sm"><i class="fa-solid fa-compact-disc animate-spin-slow"></i> DECK B (PRO PLAYER)</span>
+            <span id="deckBBpm" class="text-xs text-slate-400">128.0 BPM</span>
+          </div>
+
+          <!-- Interactive Scratch / Waveform Jog Canvas -->
+          <div class="w-full h-32 bg-obsidian border border-panelBorder rounded-lg relative overflow-hidden">
+            <canvas id="deckBWaveCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+          </div>
+
+          <!-- DJ EQ & Sound Color FX -->
+          <div class="grid grid-cols-4 gap-2 font-mono text-xs text-center bg-panelLight p-2 rounded-lg border border-panelBorder">
+            <div>
+              <span class="text-[9px] text-slate-400 block">HI ISOLATOR</span>
+              <input type="range" id="deckBHi" min="-24" max="6" value="0" class="slider-cyan w-full">
+            </div>
+            <div>
+              <span class="text-[9px] text-slate-400 block">MID ISOLATOR</span>
+              <input type="range" id="deckBMid" min="-24" max="6" value="0" class="slider-cyan w-full">
+            </div>
+            <div>
+              <span class="text-[9px] text-slate-400 block">LOW ISOLATOR</span>
+              <input type="range" id="deckBLow" min="-24" max="6" value="0" class="slider-cyan w-full">
+            </div>
+            <div>
+              <span class="text-[9px] text-slate-400 block text-violetPurple">COLOR FILTER</span>
+              <input type="range" id="deckBColor" min="-100" max="100" value="0" class="slider-cyan w-full">
+            </div>
+          </div>
+
+          <!-- Pitch & Hot Cues -->
+          <div class="flex items-center justify-between gap-2 font-mono text-xs">
+            <div class="flex gap-1">
+              <button class="deck-cue-btn px-2 py-1 rounded bg-violetPurple/20 text-violetPurple border border-violetPurple/40" data-deck="B" data-cue="1">CUE 1</button>
+              <button class="deck-cue-btn px-2 py-1 rounded bg-violetPurple/20 text-violetPurple border border-violetPurple/40" data-deck="B" data-cue="2">CUE 2</button>
+              <button class="deck-cue-btn px-2 py-1 rounded bg-violetPurple/20 text-violetPurple border border-violetPurple/40" data-deck="B" data-cue="3">CUE 3</button>
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="text-[9px] text-slate-400">PITCH</span>
+              <input type="range" id="deckBPitch" min="-8" max="8" value="0" step="0.1" class="w-20">
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- MASTER DJ CROSSFADER & 16-SLICE REMIX CHOPPER -->
+      <div class="bg-panel border border-panelBorder rounded-xl p-4 flex flex-col items-center space-y-3">
+        <div class="w-full max-w-lg flex flex-col items-center space-y-1 font-mono">
+          <div class="flex justify-between w-full text-xs font-bold">
+            <span class="text-accentCyan">DECK A</span>
+            <span class="text-slate-400">PRO DJ CROSSFADER</span>
+            <span class="text-violetPurple">DECK B</span>
+          </div>
+          <input type="range" id="djCrossfader" min="0" max="1" step="0.01" value="0.5" class="w-full h-3">
+        </div>
+
+        <!-- 16-Slice Remix Chopper -->
+        <div class="w-full border-t border-panelBorder pt-3 space-y-2">
+          <div class="flex justify-between items-center font-mono text-xs">
+            <span class="text-slate-200 font-bold"><i class="fa-solid fa-scissors text-akaiCrimson mr-1"></i> 16-SLICE REMIX CHOPPER & RE-TRIGGER</span>
+            <span class="text-[10px] text-slate-400">REAL-TIME BEAT SLICING</span>
+          </div>
+          <div class="grid grid-cols-8 gap-1.5" id="remixSliceGrid">
+            <!-- Dynamically Rendered 16 Slice Buttons -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- DOCKED 777-BIT MULTI-AGENT PRO INTELLIGENCE CONSOLE PANEL -->
+  <aside id="aiAgentConsole" class="bg-panel border-t border-violetPurple/40 p-3 font-mono text-xs space-y-2">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-violetPurple animate-pulse"></span>
+        <h3 class="font-bold text-violetPurple">777-BIT MULTI-AGENT PRO INTELLIGENCE CORE</h3>
+      </div>
+
+      <!-- Agent Activity Sliders & Controls -->
+      <div class="flex items-center gap-4 text-[10px]">
+        <div class="flex items-center gap-1">
+          <span class="text-slate-400">INTENSITY:</span>
+          <input type="range" id="aiIntensity" min="1" max="10" value="7" class="w-20">
+        </div>
+        <button id="aiAutoPilotBtn" class="px-2 py-1 rounded bg-violetPurple text-obsidian font-bold">AUTOPILOT: ON</button>
+      </div>
+    </div>
+
+    <!-- Live Activity Log Stream -->
+    <div id="aiConsoleLog" class="h-16 bg-obsidian border border-panelBorder rounded p-2 overflow-y-auto text-[10px] space-y-1 text-slate-300">
+      <div><span class="text-emerald-400">[Agent 07]</span> Novation MIDI & DSP Guard active. Buffer aligned at 44.1kHz.</div>
+      <div><span class="text-rolandAmber">[Agent 01]</span> Jupiter Harmonic Architect aligned VCF resonance to chord scale.</div>
+    </div>
+  </aside>
+
+  <!-- ================= WEB AUDIO API DSP ENGINE & SCRIPT ================= -->
+  <script>
+    /* =========================================================================
+       PRO AUDIO DSP ENGINE - WEB AUDIO API ARCHITECTURE
+       ========================================================================= */
+    class AudioEngine {
+      constructor() {
+        this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.value = 0.85;
+
+        // Master Dynamics Limiter
+        this.limiter = this.ctx.createDynamicsCompressor();
+        this.limiter.threshold.value = -1.0;
+        this.limiter.knee.value = 0;
+        this.limiter.ratio.value = 20;
+        this.limiter.attack.value = 0.003;
+        this.limiter.release.value = 0.1;
+
+        // Spectrum Analyser
+        this.analyser = this.ctx.createAnalyser();
+        this.analyser.fftSize = 512;
+
+        // Routing: Master Gain -> Limiter -> Analyser -> Destination
+        this.masterGain.connect(this.limiter);
+        this.limiter.connect(this.analyser);
+        this.analyser.connect(this.ctx.destination);
+
+        // BBD Stereo Chorus Delay Modulation
+        this.chorusDelay = this.ctx.createDelay();
+        this.chorusDelay.delayTime.value = 0.025;
+        this.chorusLfo = this.ctx.createOscillator();
+        this.chorusLfoGain = this.ctx.createGain();
+        this.chorusLfo.frequency.value = 1.2;
+        this.chorusLfoGain.gain.value = 0.005;
+        this.chorusLfo.connect(this.chorusDelay.delayTime);
+        this.chorusLfo.start();
+
+        // Sample Buffer Store (16 Pads)
+        this.sampleBuffers = new Array(16).fill(null);
+        this.generateDefaultSamples();
+      }
+
+      // Resume context on user action
+      ensureAudioContext() {
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      // Synth Generator for Roland Jupiter / 7-Core Engine
+      triggerJupiterVoice(freq, duration = 0.8, params = {}) {
+        this.ensureAudioContext();
+        const now = this.ctx.currentTime;
+
+        // Dual Detuned Oscillators (Super-Saw / Pulse)
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const subOsc = this.ctx.createOscillator();
+
+        const detune = params.detune || 15;
+        osc1.type = 'sawtooth';
+        osc2.type = 'sawtooth';
+        subOsc.type = 'square';
+
+        osc1.frequency.setValueAtTime(freq, now);
+        osc2.frequency.setValueAtTime(freq, now);
+        osc2.detune.setValueAtTime(detune, now);
+        subOsc.frequency.setValueAtTime(freq / 2, now);
+
+        // Filter Node (24dB Resonant Filter)
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(params.cutoff || 3500, now);
+        filter.Q.setValueAtTime(params.resonance || 4.5, now);
+
+        // Envelope
+        const ampGain = this.ctx.createGain();
+        const attack = params.attack || 0.05;
+        const decay = params.decay || 0.8;
+
+        ampGain.gain.setValueAtTime(0.0001, now);
+        ampGain.gain.linearRampToValueAtTime(0.4, now + attack);
+        ampGain.gain.exponentialRampToValueAtTime(0.0001, now + attack + decay);
+
+        // Connect
+        osc1.connect(filter);
+        osc2.connect(filter);
+        subOsc.connect(filter);
+        filter.connect(ampGain);
+        ampGain.connect(this.masterGain);
+
+        osc1.start(now);
+        osc2.start(now);
+        subOsc.start(now);
+        osc1.stop(now + attack + decay + 0.1);
+        osc2.stop(now + attack + decay + 0.1);
+        subOsc.stop(now + attack + decay + 0.1);
+      }
+
+      // Drum / Acid Synthesis Engine
+      triggerDrumVoice(type, params = {}) {
+        this.ensureAudioContext();
+        const now = this.ctx.currentTime;
+
+        if (type === 'kick') {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.frequency.setValueAtTime(150, now);
+          osc.frequency.exponentialRampToValueAtTime(30, now + 0.15);
+          gain.gain.setValueAtTime(1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else if (type === 'snare') {
+          const noiseBuffer = this.ctx.createBuffer(1, this.ctx.sampleRate * 0.2, this.ctx.sampleRate);
+          const output = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < noiseBuffer.length; i++) {
+            output[i] = Math.random() * 2 - 1;
+          }
+          const whiteNoise = this.ctx.createBufferSource();
+          whiteNoise.buffer = noiseBuffer;
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'highpass';
+          filter.frequency.value = 1000;
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(0.6, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+          whiteNoise.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.masterGain);
+          whiteNoise.start(now);
+        } else if (type === 'hat') {
+          const noiseBuffer = this.ctx.createBuffer(1, this.ctx.sampleRate * 0.05, this.ctx.sampleRate);
+          const output = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < noiseBuffer.length; i++) {
+            output[i] = Math.random() * 2 - 1;
+          }
+          const whiteNoise = this.ctx.createBufferSource();
+          whiteNoise.buffer = noiseBuffer;
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'highpass';
+          filter.frequency.value = 7000;
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(0.4, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+          whiteNoise.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.masterGain);
+          whiteNoise.start(now);
+        } else if (type === 'acid') {
+          const osc = this.ctx.createOscillator();
+          const filter = this.ctx.createBiquadFilter();
+          const gain = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(params.note || 130.81, now);
+          filter.type = 'lowpass';
+          filter.Q.value = 12;
+          filter.frequency.setValueAtTime(400, now);
+          filter.frequency.exponentialRampToValueAtTime(3000, now + 0.1);
+          filter.frequency.exponentialRampToValueAtTime(200, now + 0.3);
+          gain.gain.setValueAtTime(0.5, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.masterGain);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        }
+      }
+
+      // Generate Procedural Buffers for MPC Pads
+      generateDefaultSamples() {
+        for (let i = 0; i < 16; i++) {
+          const buffer = this.ctx.createBuffer(1, this.ctx.sampleRate * 0.5, this.ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          const freq = 100 + i * 40;
+          for (let j = 0; j < buffer.length; j++) {
+            const t = j / this.ctx.sampleRate;
+            data[j] = Math.sin(2 * Math.PI * freq * t) * Math.exp(-t * 8);
+          }
+          this.sampleBuffers[i] = buffer;
+        }
+      }
+
+      // Play Sample Pad Buffer
+      playSamplePad(padIdx, pitchOffset = 0) {
+        this.ensureAudioContext();
+        if (!this.sampleBuffers[padIdx]) return;
+        const source = this.ctx.createBufferSource();
+        source.buffer = this.sampleBuffers[padIdx];
+        source.playbackRate.value = Math.pow(2, pitchOffset / 12);
+        source.connect(this.masterGain);
+        source.start(0);
+      }
+    }
+
+    // Initialize Global DSP Engine instance
+    const audio = new AudioEngine();
+
+    /* =========================================================================
+       APPLICATION STATE & SEQUENCER CLOCK
+       ========================================================================= */
+    const state = {
+      bpm: 128,
+      isPlaying: false,
+      currentStep: 0,
+      activeBank: 0, // Sequencer Bank 0-3
+      activeMpcBank: 'A',
+      activePadIndex: 0,
+      sequencerGrid: Array(32).fill(null).map(() => Array(16).fill(false)),
+      jupiterParams: {
+        cutoff: 3500,
+        resonance: 4.5,
+        detune: 15,
+        attack: 0.05,
+        decay: 1.2,
+      },
+      aiAutopilot: true,
+      aiIntensity: 7,
+    };
+
+    // Fill initial sequencer pattern for demonstration
+    state.sequencerGrid[0] = [true, false, false, false, true, false, false, false, true, false, false, false, true, false, false, false]; // Kick
+    state.sequencerGrid[1] = [false, false, true, false, false, false, true, false, false, false, true, false, false, false, true, false]; // Hat
+    state.sequencerGrid[2] = [false, false, false, false, true, false, false, false, false, false, false, false, true, false, false, false]; // Snare
+
+    /* =========================================================================
+       UI TABS & NAVIGATION INTERACTION
+       ========================================================================= */
+    document.querySelectorAll('.mode-tab').forEach(tab => {
+      tab.addEventListener('click', (e) => {
+        document.querySelectorAll('.mode-tab').forEach(t => {
+          t.classList.remove('bg-accentCyan/20', 'text-accentCyan', 'border-accentCyan/40', 'active-tab');
+          t.classList.add('text-slate-400', 'border-transparent');
+        });
+        const target = tab.getAttribute('data-target');
+        tab.classList.add('bg-accentCyan/20', 'text-accentCyan', 'border-accentCyan/40', 'active-tab');
+        tab.classList.remove('text-slate-400', 'border-transparent');
+
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+        document.getElementById(target).classList.remove('hidden');
+      });
+    });
+
+    /* =========================================================================
+       SEQUENCER RENDER & TRANSPORT ENGINE
+       ========================================================================= */
+    const laneLabels = [
+      '01: KICK DRUM', '02: HI-HAT CLOSED', '03: SNARE DRUM', '04: OPEN HAT',
+      '05: ACID BASSLINE', '06: JP CHORD STAB', '07: PERC HIT', '08: GLITCH FX'
+    ];
+
+    function renderSequencerGrid() {
+      const container = document.getElementById('sequencerLanes');
+      container.innerHTML = '';
+
+      const bankOffset = state.activeBank * 8;
+      for (let i = 0; i < 8; i++) {
+        const trackIdx = bankOffset + i;
+        const lane = document.createElement('div');
+        lane.className = 'flex items-center gap-2 bg-obsidian p-2 rounded-lg border border-panelBorder';
+
+        const info = document.createElement('div');
+        info.className = 'w-36 font-mono text-xs text-slate-300 font-bold truncate';
+        info.innerText = laneLabels[i] || `TRACK ${trackIdx + 1}`;
+
+        const stepsContainer = document.createElement('div');
+        stepsContainer.className = 'flex-1 grid grid-cols-16 gap-1';
+
+        for (let s = 0; s < 16; s++) {
+          const stepBtn = document.createElement('button');
+          const active = state.sequencerGrid[trackIdx][s];
+          const isCurrent = state.currentStep === s && state.isPlaying;
+
+          stepBtn.className = `h-7 rounded text-[9px] font-mono transition flex items-center justify-center ${
+            active ? 'bg-accentCyan text-obsidian font-bold shadow-md' : 'bg-panelLight hover:bg-panelBorder text-slate-500'
+          } ${isCurrent ? 'ring-2 ring-emerald-400 font-bold scale-105' : ''}`;
+          stepBtn.innerText = s + 1;
+
+          stepBtn.addEventListener('click', () => {
+            state.sequencerGrid[trackIdx][s] = !state.sequencerGrid[trackIdx][s];
+            renderSequencerGrid();
+          });
+
+          stepsContainer.appendChild(stepBtn);
+        }
+
+        lane.appendChild(info);
+        lane.appendChild(stepsContainer);
+        container.appendChild(lane);
+      }
+    }
+
+    renderSequencerGrid();
+
+    // Sequencer Clock Loop
+    let seqInterval = null;
+    function startSequencer() {
+      if (state.isPlaying) return;
+      audio.ensureAudioContext();
+      state.isPlaying = true;
+      const intervalMs = (60 / state.bpm / 4) * 1000;
+
+      seqInterval = setInterval(() => {
+        state.currentStep = (state.currentStep + 1) % 16;
+        
+        // Trigger Sounds for current step
+        for (let t = 0; t < 32; t++) {
+          if (state.sequencerGrid[t][state.currentStep]) {
+            if (t % 8 === 0) audio.triggerDrumVoice('kick');
+            else if (t % 8 === 1) audio.triggerDrumVoice('hat');
+            else if (t % 8 === 2) audio.triggerDrumVoice('snare');
+            else if (t % 8 === 4) audio.triggerDrumVoice('acid', { note: 110 + (state.currentStep % 4) * 20 });
+            else if (t % 8 === 5) audio.triggerJupiterVoice(220 + (state.currentStep % 7) * 30, 0.3, state.jupiterParams);
+            else audio.playSamplePad(t % 16);
+          }
+        }
+
+        // Update UI
+        document.getElementById('ledCounter').innerText = `001 : ${(Math.floor(state.currentStep / 4) + 1)} : ${String(state.currentStep + 1).padStart(2, '0')}`;
+        renderSequencerGrid();
+      }, intervalMs);
+    }
+
+    function stopSequencer() {
+      state.isPlaying = false;
+      clearInterval(seqInterval);
+      state.currentStep = 0;
+      document.getElementById('ledCounter').innerText = '001 : 1 : 01';
+      renderSequencerGrid();
+    }
+
+    document.getElementById('playBtn').addEventListener('click', startSequencer);
+    document.getElementById('stopBtn').addEventListener('click', stopSequencer);
+    document.getElementById('pauseBtn').addEventListener('click', () => {
+      state.isPlaying = false;
+      clearInterval(seqInterval);
+    });
+
+    /* =========================================================================
+       AKAI MPC 16-PAD MATRIX RENDER & EVENT HANDLERS
+       ========================================================================= */
+    function renderMpcPads() {
+      const grid = document.getElementById('mpcPadGrid');
+      grid.innerHTML = '';
+      for (let i = 0; i < 16; i++) {
+        const pad = document.createElement('div');
+        pad.className = 'h-20 rounded-xl bg-gradient-to-br from-panelLight to-obsidian border border-panelBorder hover:border-akaiCrimson p-2 flex flex-col justify-between cursor-pointer active:scale-95 transition shadow-md';
+        pad.innerHTML = `
+          <div class="flex justify-between items-center text-[10px] font-mono text-slate-400">
+            <span>${state.activeMpcBank}${String(i + 1).padStart(2, '0')}</span>
+            <i class="fa-solid fa-volume-high text-[8px] text-akaiCrimson"></i>
+          </div>
+          <div class="text-center font-mono font-bold text-xs text-slate-200">
+            SAMPLE ${i + 1}
+          </div>
+          <div class="h-1 w-full bg-panelBorder rounded overflow-hidden">
+            <div class="h-full bg-akaiCrimson" style="width: ${(i + 1) * 6}%;"></div>
+          </div>
+        `;
+
+        pad.addEventListener('click', () => {
+          audio.playSamplePad(i);
+          state.activePadIndex = i;
+          document.getElementById('activePadName').innerText = `PAD ${state.activeMpcBank}${String(i + 1).padStart(2, '0')}`;
+          drawWaveform();
+        });
+
+        grid.appendChild(pad);
+      }
+    }
+
+    renderMpcPads();
+
+    /* =========================================================================
+       WAVEFORM & SCOPE CANVAS DRAWING LOGIC
+       ========================================================================= */
+    function drawWaveform() {
+      const canvas = document.getElementById('waveformCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+
+      ctx.fillStyle = '#08090d';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = '#ff1e56';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      const midY = canvas.height / 2;
+      for (let x = 0; x < canvas.width; x += 3) {
+        const val = Math.sin(x * 0.08) * Math.exp(-x / canvas.width * 2) * (canvas.height / 2.5);
+        if (x === 0) ctx.moveTo(x, midY + val);
+        else ctx.lineTo(x, midY + val);
+      }
+      ctx.stroke();
+    }
+
+    function drawMasterScope() {
+      const canvas = document.getElementById('masterScopeCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+
+      const bufferLength = audio.analyser.frequencyBinCount;
+      const dataArray = new Uint8Array(bufferLength);
+
+      function animateScope() {
+        requestAnimationFrame(animateScope);
+        audio.analyser.getByteTimeDomainData(dataArray);
+
+        ctx.fillStyle = '#08090d';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = '#00f0ff';
+        ctx.beginPath();
+
+        const sliceWidth = canvas.width / bufferLength;
+        let x = 0;
+
+        for (let i = 0; i < bufferLength; i++) {
+          const v = dataArray[i] / 128.0;
+          const y = (v * canvas.height) / 2;
+
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+
+          x += sliceWidth;
+        }
+
+        ctx.lineTo(canvas.width, canvas.height / 2);
+        ctx.stroke();
+      }
+
+      animateScope();
+    }
+
+    drawWaveform();
+    drawMasterScope();
+
+    /* =========================================================================
+       NOVATION RHYTHM 4x8 RGB GRID RENDER
+       ========================================================================= */
+    function renderNovationGrid() {
+      const grid = document.getElementById('novationPadGrid');
+      grid.innerHTML = '';
+      for (let i = 0; i < 32; i++) {
+        const pad = document.createElement('button');
+        pad.className = 'h-14 rounded-lg bg-panelLight border border-panelBorder hover:border-novationEmerald transition flex items-center justify-center font-mono text-[10px] font-bold text-slate-300 active:scale-95 shadow-inner';
+        pad.innerText = `N${i + 1}`;
+
+        pad.addEventListener('click', () => {
+          audio.triggerJupiterVoice(130.81 * Math.pow(2, i / 12), 0.4);
+          pad.classList.add('bg-novationEmerald', 'text-obsidian');
+          setTimeout(() => pad.classList.remove('bg-novationEmerald', 'text-obsidian'), 200);
+        });
+
+        grid.appendChild(pad);
+      }
+    }
+
+    renderNovationGrid();
+
+    /* =========================================================================
+       WEB MIDI API DETECTION
+       ========================================================================= */
+    if (navigator.requestMIDIAccess) {
+      navigator.requestMIDIAccess().then(
+        (midiAccess) => {
+          document.getElementById('midiDot').className = 'w-2 h-2 rounded-full bg-emerald-400 led-active';
+          document.getElementById('midiStatus').innerText = 'MIDI CONNECTED';
+        },
+        () => {
+          document.getElementById('midiStatus').innerText = 'MIDI UNAVAILABLE';
+        }
+      );
+    }
+  </script>
+</body>
+</html>

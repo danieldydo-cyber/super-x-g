@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dragon God · Max G 7 Space X · DJ DaX</title>
+<meta name="description" content="Dragon God · Max G 7 Space X — hub wszystkich aplikacji DJ DaX: generatory, studio, Novation, Akai, Roland, D BOT, G BOT.">
+<meta name="theme-color" content="#05010d">
+<link rel="icon" href="../favicon.png">
+<style>
+:root{--bg:#05010d;--p:#ff2a6d;--c:#05d9e8;--g:#ffd166;--v:#9d4edd;--t:#e8e6ff;--m:#8a86a8;--card:rgba(20,10,40,.72)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--t);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{min-height:100vh;overflow-x:hidden}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:18px 14px 60px}
+header{text-align:center;padding:22px 8px 10px}
+.logo{font-size:54px;line-height:1;filter:drop-shadow(0 0 18px #ff2a6d)}
+h1{margin:8px 0 4px;font-size:clamp(26px,5vw,48px);letter-spacing:2px;background:linear-gradient(90deg,var(--g),var(--p),var(--v),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 30px rgba(255,42,109,.25)}
+.sub{color:var(--m);font-size:14px;letter-spacing:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.chip{font-size:12px;padding:4px 10px;border:1px solid #3a2a5a;border-radius:99px;background:rgba(157,78,221,.12)}
+section.panel{background:var(--card);border:1px solid #2c1d4d;border-radius:16px;padding:16px;margin:18px 0;box-shadow:0 0 30px rgba(157,78,221,.12);backdrop-filter:blur(6px)}
+h2{margin:0 0 12px;font-size:20px;color:var(--g);letter-spacing:1px}
+.gen-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.style-btn{background:#160b2b;color:var(--t);border:1px solid #4b2f7a;border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600;font-size:14px}
+.style-btn.on{border-color:var(--p);box-shadow:0 0 14px rgba(255,42,109,.5);background:#2a0f3a}
+.big{font-size:18px;font-weight:800;padding:12px 22px;border-radius:12px;border:0;cursor:pointer}
+#gPlay{background:linear-gradient(90deg,var(--p),var(--v));color:#fff}
+#gStop{background:#222;color:#fff;border:1px solid #555}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:12px;font-size:13px;color:var(--m)}
+.row label{display:flex;gap:6px;align-items:center}
+#gViz{width:100%;height:110px;margin-top:12px;border-radius:10px;background:#07020f;border:1px solid #241640;display:block}
+#gStatus{margin-top:8px;font-family:ui-monospace,monospace;font-size:13px;color:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:linear-gradient(160deg,rgba(40,16,70,.85),rgba(10,6,25,.9));border:1px solid #33215a;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--p)}
+.card h3{margin:0;font-size:15px;color:#fff}
+.card p{margin:0;font-size:12.5px;color:var(--m);flex:1}
+.card .tag{font-size:11px;color:var(--c);text-transform:uppercase;letter-spacing:1px}
+.card .acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:#1d0f36;color:#fff;border:1px solid #5a3a90;border-radius:9px;padding:8px 12px;font-size:13px;cursor:pointer;text-decoration:none;font-weight:600}
+.btn.pri{background:linear-gradient(90deg,#ff2a6d,#9d4edd);border:0}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 10px}
+.tip{font-size:13px;color:var(--m);line-height:1.5}
+.tip b{color:var(--g)}
+footer{text-align:center;color:var(--m);font-size:12px;margin-top:26px;line-height:1.6}
+/* single window overlay */
+#ov{position:fixed;inset:0;z-index:50;background:rgba(3,0,10,.82);display:none;align-items:center;justify-content:center;padding:14px}
+#ov.open{display:flex}
+#win{width:min(1280px,100%);height:min(860px,100%);background:#0a0416;border:1px solid var(--p);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 40px rgba(255,42,109,.35)}
+#ov.max{padding:0}
+#ov.max #win{width:100%;height:100%;border-radius:0;border:0}
+#wbar{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#140827;border-bottom:1px solid #33215a}
+#wtitle{flex:1;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wbar a,#wbar button{background:#22113f;color:#fff;border:1px solid #5a3a90;border-radius:8px;padding:6px 10px;font-size:14px;cursor:pointer;text-decoration:none}
+#wClose{background:#5a0f24!important;border-color:#ff2a6d!important}
+#frame{flex:1;width:100%;border:0;background:#000}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="wrap">
+<header>
+  <div class="logo">🐉✨🚀</div>
+  <h1>DRAGON GOD · MAX G 7 SPACE X</h1>
+  <div class="sub">DJ DaX · D7 DJ Studio · wszystkie aplikacje w jednym hubie</div>
+  <div class="chips"><span class="chip">West Coast G-Funk 94</span><span class="chip">Dragon Mix 120</span><span class="chip">Berlin Techno 128</span><span class="chip">Trance 138</span><span class="chip">Novation · Akai · Roland</span><span class="chip">100% oryginalne brzmienia</span></div>
+</header>
+
+<section class="panel" id="gen">
+  <h2>🐲 Dragon God 7-Core Beat &amp; Synth Generator</h2>
+  <div class="gen-top" id="styles"></div>
+  <div class="row">
+    <button class="big" id="gPlay">▶ PLAY</button>
+    <button class="big" id="gStop">■ STOP</button>
+    <button class="btn" id="gNew">🎲 Nowy wariant</button>
+    <label>Głośność <input type="range" id="gVol" min="0" max="1" step="0.01" value="0.8"></label>
+    <label>BPM <input type="range" id="gBpm" min="80" max="150" step="1" value="94"> <span id="gBpmV">94</span></label>
+  </div>
+  <canvas id="gViz" width="1100" height="110"></canvas>
+  <div id="gStatus">Gotowy · wybierz styl i naciśnij PLAY (gra zawsze tylko 1 track naraz)</div>
+  <div class="tip" style="margin-top:6px">Wszystko syntezowane na żywo w Web Audio (808, bas West Coast, lead, pady) — własne, oryginalne patterny, zero cudzych sampli i tekstów.</div>
+</section>
+
+<section class="panel">
+  <h2>🎛️ Zintegrowane aplikacje (<span id="appCount">0</span>)</h2>
+  <div class="grid" id="apps"></div>
+</section>
+
+<section class="panel">
+  <h2>🌐 Twoje aplikacje live</h2>
+  <div class="grid" id="live"></div>
+</section>
+
+<section class="panel" id="pobierz">
+  <h2>📲 Pobierz aplikację</h2>
+  <div class="dl">
+    <a class="btn pri" href="../downloads/DBOT.apk" download>⬇ D BOT (Android APK)</a>
+    <a class="btn pri" href="../downloads/GBOT.apk" download>⬇ G BOT (Android APK)</a>
+    <a class="btn" href="../dbot.html">ℹ D BOT &amp; G BOT — strona</a>
+  </div>
+  <div class="tip">
+    <b>Android:</b> otwórz link w <b>Chrome</b> (nie w przeglądarce Facebooka/Messengera — tam pobieranie może się nie udać). Jeśli Chrome ostrzeże, wybierz <b>„Pobierz mimo to”</b>, potem zezwól na instalację z tego źródła.<br>
+    <b>iPhone / iPad:</b> otwórz tę stronę w Safari → Udostępnij → <b>„Do ekranu początkowego”</b> — hub działa jak aplikacja.
+  </div>
+</section>
+
+<section class="panel">
+  <h2>🔥 Wesprzyj DJ DaX</h2>
+  <div class="tip">BLIK: <b>730 377 357</b><br>IBAN: <b>PL45 1870 1045 2083 1058 7576 0001</b> (Nest Bank · Daniel Dydo)</div>
+</section>
+
+<footer>Dragon God · Max G 7 Space X · DJ DaX · Kraków · hip-hop × Berlin techno × trance<br>Wszystkie dźwięki generatora są oryginalne i syntezowane w przeglądarce.</footer>
+</div>
+
+<div id="ov" aria-hidden="true">
+  <div id="win" role="dialog" aria-modal="true" aria-labelledby="wtitle">
+    <div id="wbar">
+      <span id="wtitle">—</span>
+      <a id="wNew" href="#" target="_blank" rel="noopener">↗ Otwórz w nowej karcie</a>
+      <button id="wMax" title="Pełny ekran">⛶</button>
+      <button id="wClose" title="Zamknij (Esc)">✕</button>
+    </div>
+    <iframe id="frame" title="App" allow="autoplay; midi; fullscreen; microphone; clipboard-write" allowfullscreen src="about:blank"></iframe>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var APPS=[
+ {f:'dax-autonomic-bot7-ultimate.html',t:'DaX DJ 7 D — Autonomic Studio DJ Bot 7 (Ultimate)',tag:'Novation Rhythm · 7-Core',d:'Największa wersja Autonomic Studio DJ Bot 7 — 7-Core, Novation Circuit Rhythm, sekwencer, wizualizacje.'},
+ {f:'dax-autonomic-bot7-classic.html',t:'DaX DJ 7 D — Autonomic Studio DJ Bot 7 (Classic)',tag:'Novation Rhythm · 7-Core',d:'Wcześniejsza, lżejsza wersja Autonomic Studio DJ Bot 7.'},
+ {f:'pro-d7-multitool-jupiter-akai.html',t:'PRO D7 Multitool Studio (Jupiter & Akai)',tag:'Roland Jupiter · Akai MPC',d:'7-Core Magic Synthesis, 32-track sekwencer, procesor JP-8/JP-X, 16 padów MPC, Novation 4×8.'},
+ {f:'novation-sound-bank-drive-sync.html',t:'Novation Components Sound Bank & Drive Sync',tag:'Novation · Dual Deck',d:'Bank dźwięków Novation Components, status synchronizacji Google Drive, Synchro Remote i mikser 2 decków.'},
+ {f:'circuit-rhythm-synchro-remote.html',t:'Full Smart Synchro Remote (Circuit Rhythm Pro)',tag:'Novation · MIDI',d:'Pilot / synchro dla Novation Circuit Rhythm przez Web MIDI.'},
+ {f:'novation-usbc-midi-fix.html',t:'Novation USB-C MIDI Fix & 24 PPQN Sync Bridge',tag:'USB-C MIDI · Clock',d:'Połączenie USB-C, wybór portów, matryca padów 4×8, monitor MIDI i zegar 24 PPQN.'},
+ {f:'super-pro-v8.html',t:'Dragon X · Super Pro Studio D7 v8.0',tag:'7 AI Brains · USB-C',d:'Master Studio, 7 AI Brains, Circuit Rhythm przez USB-C.'},
+ {f:'super-pro-v9-remixer.html',t:'Dragon X · Super Pro Studio D7 v9.0 (Remixer Full)',tag:'MP3 Loop Remixer · 8-Track',d:'Pełna v9.0: MP3 Loop Remixer, 8-ścieżkowy looper, 7 AI Brains, USB-C.'},
+ {f:'super-pro-v9-lite.html',t:'Dragon X · Super Pro Studio D7 v9.0 (Lite)',tag:'MP3 Loop Remixer · 8-Track',d:'Lżejszy wariant v9.0 (inny plik niż pełna wersja).'},
+ {f:'d7-gemini-v12.html',t:'D7 Gemini · Super Smart Autonomic Studio v12.0',tag:'77 Fix Workers · Sound Engines',d:'Autonomic Studio v12: 77 Fix Workers, silniki Roland/Akai/Novation, MP3, looper.'},
+ {f:'d7-gemini-v16-finish.html',t:'D7 Gemini v16.0 Finish · 7GHz',tag:'7 Mega-Brains · 7-Min Live',d:'Wszystkie funkcje odblokowane: 7 Mega-Brains ×7, 7-Min Live, Roland · Akai · Circuit.'},
+ {f:'dj-pro-synth-7-loop77.html',t:'DJ Pro Synth 7 — LOOP77 (snapshot UI)',tag:'Snapshot · tylko wygląd',d:'Odtworzony z zapisu .mht — zawiera wygląd 13-track sekwencera, decków A/B i wizualizacji, ale zapis .mht nie zawierał skryptów, więc przyciski nie grają.'}
+];
+var LIVE=[
+ {f:'../superapp.html',t:'7D · Super G 🐲',tag:'Super App',d:'Główna Super G aplikacja.'},
+ {f:'../dloop.html',t:'DLoop X D DJ',tag:'Looper',d:'D7 DJ Studio looper.'},
+ {f:'../superdj.html',t:'Super DJ Loops',tag:'DJ Loops',d:'Super DJ Loops · DJ DaX.'},
+ {f:'../hiphopx.html',t:'HipHop X · 7D',tag:'Hip-Hop',d:'HipHop X (Dragon).'},
+ {f:'../dbot.html',t:'D BOT & G BOT',tag:'Pobierz',d:'Strona D BOT & G BOT z APK.'},
+ {f:'../dbot/',t:'D BOT (web)',tag:'AI Bot',d:'D BOT w przeglądarce.'},
+ {f:'../dbot/gbot.html',t:'G BOT (web)',tag:'AI Bot',d:'G BOT w przeglądarce.'}
+];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function render(el,list,prefix){
+  el.innerHTML=list.map(function(a,i){var u=prefix+a.f;return '<div class="card"><span class="tag">'+esc(a.tag)+'</span><h3>'+esc(a.t)+'</h3><p>'+esc(a.d)+'</p><div class="acts"><button class="btn pri" data-open="'+esc(u)+'" data-title="'+esc(a.t)+'">▶ Otwórz</button><a class="btn" href="'+esc(u)+'" target="_blank" rel="noopener">↗ Nowa karta</a></div></div>'}).join('');
+}
+render(document.getElementById('apps'),APPS,'apps/');
+render(document.getElementById('live'),LIVE,'');
+document.getElementById('appCount').textContent=APPS.length;
+
+/* ===== single window ===== */
+var ov=document.getElementById('ov'),fr=document.getElementById('frame'),wt=document.getElementById('wtitle'),wn=document.getElementById('wNew');
+function isFs(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
+function exitFs(){try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){});else if(document.webkitFullscreenElement&&document.webkitExitFullscreen)document.webkitExitFullscreen()}catch(e){}}
+function openApp(url,title){
+  if(ov.classList.contains('open'))closeApp(true); // only ONE window
+  Gen.stop(true);
+  wt.textContent=title;wn.href=url;fr.src=url;
+  ov.classList.add('open');ov.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  window.__openUrl=url;
+}
+function closeApp(silent){
+  if(isFs())exitFs();
+  ov.classList.remove('open','max');ov.setAttribute('aria-hidden','true');
+  fr.src='about:blank';document.body.style.overflow='';window.__openUrl=null;
+}
+function toggleMax(){
+  var on=!ov.classList.contains('max');ov.classList.toggle('max',on);
+  try{if(on&&ov.requestFullscreen&&!isFs())ov.requestFullscreen().catch(function(){});else if(!on&&isFs())exitFs()}catch(e){}
+}
+document.addEventListener('fullscreenchange',function(){if(!isFs())ov.classList.remove('max')});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-open]');if(b){e.preventDefault();openApp(b.getAttribute('data-open'),b.getAttribute('data-title'))}});
+document.getElementById('wClose').onclick=function(){closeApp()};
+document.getElementById('wMax').onclick=toggleMax;
+ov.addEventListener('click',function(e){if(e.target===ov)closeApp()});
+function onKey(e){if(e.key==='Escape'&&ov.classList.contains('open')){if(isFs()){ov.classList.remove('max');exitFs()}else closeApp()}}
+document.addEventListener('keydown',onKey);
+fr.addEventListener('load',function(){try{fr.contentWindow.document.addEventListener('keydown',onKey)}catch(e){}});
+window.DragonHub={openApp:openApp,closeApp:closeApp,toggleMax:toggleMax,apps:APPS,live:LIVE};
+
+/* ===== starfield ===== */
+var sc=document.getElementById('stars'),sx=sc.getContext('2d'),S=[];
+function rs(){sc.width=innerWidth;sc.height=innerHeight}rs();addEventListener('resize',rs);
+for(var i=0;i<160;i++)S.push({x:Math.random(),y:Math.random(),z:Math.random()*0.8+0.2});
+var hue=0;
+function star(){hue=(hue+0.15)%360;sx.fillStyle='rgba(5,1,13,0.35)';sx.fillRect(0,0,sc.width,sc.height);
+  for(var i=0;i<S.length;i++){var s=S[i];s.y+=0.0006*s.z*(Gen.playing?3:1);if(s.y>1){s.y=0;s.x=Math.random()}
+    sx.fillStyle='hsla('+((hue+s.x*120)%360)+',90%,'+(55+s.z*30)+'%,'+s.z+')';sx.fillRect(s.x*sc.width,s.y*sc.height,s.z*2.2,s.z*2.2)}
+  requestAnimationFrame(star)}
+
+/* ===== Dragon God 7-Core generator (original Web Audio) ===== */
+var Gen=(function(){
+  var STY={
+   gfunk:{n:'West Coast G-Funk',bpm:94,sw:0.14,root:43,scale:[0,3,5,7,10],chords:[[0,3,7,10],[5,8,12,15],[3,7,10,14],[-2,2,5,9]],
+     k:'x.....x...x..x..',s:'....x.......x...',h:'x.x.x.x.x.x.x.xx',lead:'whistle'},
+   dragon:{n:'Dragon Mix 120 (hip-hop × techno × trance)',bpm:120,sw:0.06,root:45,scale:[0,3,5,7,10],chords:[[0,3,7,10],[-4,0,3,7],[-2,2,5,9],[-5,-2,2,5]],
+     k:'x...x.....x.x...',s:'....x.......x...',h:'..x...x...x...x.',lead:'arp'},
+   techno:{n:'Berlin Techno',bpm:128,sw:0,root:36,scale:[0,1,3,5,7,8,10],chords:[[0,3,7],[0,3,7],[1,5,8],[0,3,7]],
+     k:'x...x...x...x...',s:'....x.......x...',h:'..x...x...x...x.',lead:'acid'},
+   trance:{n:'Trance',bpm:138,sw:0,root:45,scale:[0,2,3,5,7,8,10],chords:[[0,3,7],[-4,0,3],[-9,-5,-2],[-2,2,5]],
+     k:'x...x...x...x...',s:'....x.......x...',h:'..x...x...x...x.',lead:'super'}
+  };
+  var ctx=null,master=null,comp=null,an=null,noise=null,timer=null,step=0,nextT=0,style='gfunk',bpm=94,seed=1,vol=0.8,cur=null,melody=[];
+  function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
+  function mtof(m){return 440*Math.pow(2,(m-69)/12)}
+  function ensure(){
+    if(!ctx){var AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();
+      an=ctx.createAnalyser();an.fftSize=1024;an.connect(ctx.destination);
+      var len=ctx.sampleRate;noise=ctx.createBuffer(1,len,ctx.sampleRate);var d=noise.getChannelData(0);for(var i=0;i<len;i++)d[i]=Math.random()*2-1;}
+    if(ctx.state==='suspended')ctx.resume();
+  }
+  function newMaster(){comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;
+    master=ctx.createGain();master.gain.value=vol;master.connect(comp);comp.connect(an);}
+  function env(g,t,a,peak,dec){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec)}
+  function kick(t,big){var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';
+    o.frequency.setValueAtTime(big?140:160,t);o.frequency.exponentialRampToValueAtTime(big?38:48,t+0.12);
+    env(g,t,0.002,1.0,big?0.7:0.32);o.connect(g);g.connect(master);o.start(t);o.stop(t+(big?0.8:0.4))}
+  function nz(t,dur,f,type,amp){var s=ctx.createBufferSource(),fl=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise;fl.type=type;fl.frequency.value=f;
+    env(g,t,0.001,amp,dur);s.connect(fl);fl.connect(g);g.connect(master);s.start(t,Math.random()*0.5);s.stop(t+dur+0.05)}
+  function snare(t){nz(t,0.18,1800,'bandpass',0.55);var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=190;env(g,t,0.001,0.35,0.09);o.connect(g);g.connect(master);o.start(t);o.stop(t+0.15)}
+  function clap(t){for(var i=0;i<3;i++)nz(t+i*0.011,0.12,1400,'bandpass',0.35)}
+  function hat(t,open){nz(t,open?0.22:0.04,8000,'highpass',open?0.22:0.16)}
+  function tone(t,midi,dur,type,amp,opt){opt=opt||{};var o=ctx.createOscillator(),g=ctx.createGain(),fl=ctx.createBiquadFilter();o.type=type;
+    var f=mtof(midi);if(opt.glideFrom){o.frequency.setValueAtTime(mtof(opt.glideFrom),t);o.frequency.exponentialRampToValueAtTime(f,t+0.09)}else o.frequency.setValueAtTime(f,t);
+    if(opt.det)o.detune.value=opt.det;
+    fl.type='lowpass';fl.Q.value=opt.q||1;var c=opt.cut||3000;fl.frequency.setValueAtTime(opt.fenv?c*4:c,t);if(opt.fenv)fl.frequency.exponentialRampToValueAtTime(c,t+dur*0.8);
+    if(opt.vib){var l=ctx.createOscillator(),lg=ctx.createGain();l.frequency.value=5.5;lg.gain.value=f*0.012;l.connect(lg);lg.connect(o.frequency);l.start(t);l.stop(t+dur+0.1)}
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(amp,t+(opt.att||0.01));g.gain.setValueAtTime(amp,t+Math.max(dur-0.05,0.02));g.gain.exponentialRampToValueAtTime(0.0001,t+dur+(opt.rel||0.08));
+    o.connect(fl);fl.connect(g);g.connect(opt.out||master);o.start(t);o.stop(t+dur+(opt.rel||0.08)+0.05)}
+  function makeMelody(){var S=STY[style];melody=[];for(var i=0;i<64;i++){melody.push(rnd()<(style==='gfunk'?0.28:0.55)?S.scale[Math.floor(rnd()*S.scale.length)]+12*Math.floor(rnd()*2):null)}}
+  function sched(t,st){
+    var S=STY[style],p=st%16,bar=Math.floor(st/16)%4,ch=S.chords[bar],r=S.root,sp=60/bpm/4;
+    if(S.k[p]==='x')kick(t,style==='gfunk'||style==='dragon');
+    if(S.s[p]==='x'){style==='gfunk'||style==='dragon'?snare(t):clap(t)}
+    if(S.h[p]==='x')hat(t,style!=='gfunk'&&p%4===2&&style!=='dragon');
+    if(style==='techno'&&p%2===1)hat(t,false);
+    if(style==='gfunk'){
+      if(p===0||p===3||p===7||p===10||p===14){var bn=r+ch[p===10?2:0]-12+(p===14?12:0);tone(t,bn,sp*(p===0?2.5:1.3),'sine',0.55,{cut:500,glideFrom:p===7?bn+5:null})}
+      if(p===0)ch.forEach(function(n,i){tone(t,r+24+n,sp*14,'sawtooth',0.035,{cut:1400,att:0.25,rel:0.4,det:(i-1.5)*9})});
+      var m=melody[(bar*16+p)%64];if(m!==null&&p%2===0)tone(t,r+36+ch[0]+m,sp*1.8,'sine',0.12,{vib:true,glideFrom:r+36+ch[0]+m-2,att:0.03});
+    }else if(style==='techno'){
+      if(p%4!==0)tone(t,r+ch[0]-0+(p%4===2?12:0),sp*0.9,'sawtooth',0.18,{cut:180,q:6});
+      var a=melody[(bar*16+p)%64];if(a!==null)tone(t,r+24+a,sp*0.8,'sawtooth',0.07,{cut:600+400*Math.sin(st/12),q:14,fenv:true});
+      if(p===0&&bar%2===0)tone(t,r+24+ch[1],sp*3,'square',0.04,{cut:900,rel:0.6});
+    }else if(style==='trance'){
+      if(p%4===2)tone(t,r+ch[0]-12,sp*1.6,'sawtooth',0.2,{cut:400});
+      if(p%2===0)ch.forEach(function(n){[-12,0,12].forEach(function(d){tone(t,r+24+n,sp*0.9,'sawtooth',0.02,{cut:2600,det:d})})});
+      var ar=[0,1,2,1][p%4];tone(t,r+36+ch[ar%ch.length]+(p>=8?12:0),sp*0.7,'square',0.05,{cut:3200});
+    }else{ // dragon mix 120
+      if(p%4===2)tone(t,r+ch[0]-12,sp*1.5,'sawtooth',0.18,{cut:300,q:4});
+      if(p===0||p===10)tone(t,r+ch[0]-12,sp*3,'sine',0.4,{cut:300});
+      var q=[0,2,1,3][p%4];tone(t,r+36+ch[q%ch.length],sp*0.6,'triangle',0.07,{cut:4000});
+      var w=melody[(bar*16+p)%64];if(w!==null&&p%4===0)tone(t,r+36+ch[0]+w,sp*2,'sine',0.08,{vib:true});
+    }
+  }
+  function tick(){var sp=60/bpm/4,S=STY[style];while(nextT<ctx.currentTime+0.12){var sw=(step%2===1)?sp*S.sw*2:0;sched(nextT+sw,step);step++;nextT+=sp}}
+  function play(){
+    stop(true); // exactly one track at a time
+    ensure();newMaster();makeMelody();step=0;nextT=ctx.currentTime+0.06;
+    timer=setInterval(tick,25);tick();cur=style;G.playing=true;
+    status('▶ GRA: '+STY[style].n+' · '+bpm+' BPM · wariant #'+seed%1000);
+  }
+  function stop(quiet){
+    if(timer){clearInterval(timer);timer=null}
+    if(master&&ctx){var m=master,c=comp;try{m.gain.cancelScheduledValues(ctx.currentTime);m.gain.setTargetAtTime(0,ctx.currentTime,0.03)}catch(e){}
+      setTimeout(function(){try{m.disconnect();c.disconnect()}catch(e){}},250)}
+    master=null;comp=null;var was=G.playing;G.playing=false;cur=null;
+    if(!quiet||was)status(was?'■ Stop':'Gotowy · wybierz styl i naciśnij PLAY (gra zawsze tylko 1 track naraz)');
+  }
+  function status(s){var el=document.getElementById('gStatus');if(el)el.textContent=s}
+  function setStyle(s){style=s;bpm=STY[s].bpm;document.getElementById('gBpm').value=bpm;document.getElementById('gBpmV').textContent=bpm;
+    [].forEach.call(document.querySelectorAll('.style-btn'),function(b){b.classList.toggle('on',b.dataset.s===s)});if(G.playing)play()}
+  var G={playing:false,play:play,stop:stop,setStyle:setStyle,styles:STY,
+    get style(){return style},get bpm(){return bpm},get ctx(){return ctx},get active(){return cur},
+    setBpm:function(v){bpm=v},setVol:function(v){vol=v;if(master)master.gain.setTargetAtTime(v,ctx.currentTime,0.02)},
+    reseed:function(){seed=(Math.floor(Math.random()*1e6)+1);if(G.playing)play()},
+    analyser:function(){return an}};
+  return G;
+})();
+window.DragonGen=Gen;
+var sb=document.getElementById('styles');
+Object.keys(Gen.styles).forEach(function(k){var b=document.createElement('button');b.className='style-btn'+(k==='gfunk'?' on':'');b.dataset.s=k;b.textContent=Gen.styles[k].n+' · '+Gen.styles[k].bpm;b.onclick=function(){Gen.setStyle(k)};sb.appendChild(b)});
+document.getElementById('gPlay').onclick=function(){Gen.play()};
+document.getElementById('gStop').onclick=function(){Gen.stop()};
+document.getElementById('gNew').onclick=function(){Gen.reseed()};
+document.getElementById('gVol').oninput=function(){Gen.setVol(+this.value)};
+document.getElementById('gBpm').oninput=function(){Gen.setBpm(+this.value);document.getElementById('gBpmV').textContent=this.value};
+var gv=document.getElementById('gViz'),gx=gv.getContext('2d'),buf=new Uint8Array(512);
+function viz(){var W=gv.width,H=gv.height;gx.fillStyle='rgba(7,2,15,0.4)';gx.fillRect(0,0,W,H);var a=Gen.analyser();
+  if(a&&Gen.playing){a.getByteFrequencyData(buf);var n=96,bw=W/n;for(var i=0;i<n;i++){var v=buf[i*2]/255;gx.fillStyle='hsl('+(300-i*2.5)+',95%,'+(45+v*25)+'%)';gx.fillRect(i*bw,H-v*H,bw-2,v*H)}}
+  else{gx.strokeStyle='#3a2a5a';gx.beginPath();gx.moveTo(0,H/2);gx.lineTo(W,H/2);gx.stroke()}
+  requestAnimationFrame(viz)}
+star();viz();
+})();
+</script>
+</body>
+</html>

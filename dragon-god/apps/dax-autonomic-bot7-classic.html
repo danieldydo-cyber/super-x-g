@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en" class="dark h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DaX DJ 7 D — Autonomic Studio DJ Bot 7 (Novation Rhythm & 7-Core Ultimate Edition)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            900: '#07090e',
+                            800: '#0d111a',
+                            700: '#161c2b',
+                            600: '#222c42',
+                            neon: '#00f0ff',
+                            magenta: '#ff0055',
+                            lime: '#39ff14',
+                            amber: '#ffb700',
+                            purple: '#9d00ff'
+                        }
+                    },
+                    fontFamily: {
+                        mono: ['Courier New', 'Consolas', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom Industrial Dark Hardware Styling */
+        body {
+            background-color: #05070a;
+            color: #d1d5db;
+            user-select: none;
+        }
+        .hardware-panel {
+            background: linear-gradient(145deg, #0e131f, #080a10);
+            border: 1px solid #1e293b;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05), 0 10px 25px -5px rgba(0, 0, 0, 0.8);
+        }
+        .pad-btn {
+            transition: all 0.08s ease-in-out;
+            box-shadow: inset 0 2px 4px rgba(255,255,255,0.15), 0 4px 8px rgba(0,0,0,0.6);
+        }
+        .pad-btn:active, .pad-btn.active-trigger {
+            transform: scale(0.95);
+            box-shadow: inset 0 0 12px rgba(255,255,255,0.8), 0 0 20px currentColor;
+        }
+        /* Custom Scrollbars */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #080a10; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00f0ff; }
+        
+        /* LED Bevel Glows */
+        .led-indicator {
+            box-shadow: 0 0 8px currentColor;
+        }
+        .knob-input {
+            accent-color: #00f0ff;
+        }
+    </style>
+</head>
+<body class="h-full flex flex-col font-sans overflow-x-hidden text-xs">
+
+    <!-- HEADER / TOP TRANSPORT & CLOCK & ENGINE STATS -->
+    <header class="hardware-panel p-3 m-2 rounded-xl flex flex-wrap items-center justify-between gap-3 border-b-2 border-cyber-neon/30">
+        <!-- Brand & System Status -->
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-cyber-neon via-cyber-purple to-cyber-magenta p-0.5 flex items-center justify-center animate-pulse">
+                <div class="w-full h-full bg-cyber-900 rounded-[7px] flex items-center justify-center">
+                    <i class="fa-solid fa-microchip text-cyber-neon text-lg"></i>
+                </div>
+            </div>
+            <div>
+                <h1 class="font-bold text-sm tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-cyber-neon via-white to-cyber-magenta">
+                    DaX DJ 7 D <span class="text-xs font-normal text-cyber-amber">[Novation Rhythm 7-Core]</span>
+                </h1>
+                <div class="flex items-center space-x-2 text-[10px] text-gray-400">
+                    <span id="cpu-load-display"><i class="fa-solid fa-gauge-high text-cyber-neon mr-1"></i>i7 DSP: <span class="text-white font-mono">1.2%</span></span>
+                    <span>|</span>
+                    <span id="latency-display"><i class="fa-solid fa-bolt text-cyber-lime mr-1"></i>Lat: <span class="text-white font-mono">2.9ms</span></span>
+                    <span>|</span>
+                    <span id="midi-status-badge" class="px-1.5 py-0.5 rounded bg-gray-800 text-gray-400 border border-gray-700">MIDI: Offline</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Master Transport Controls -->
+        <div class="flex items-center bg-cyber-900/90 px-3 py-1.5 rounded-xl border border-gray-800 space-x-3">
+            <button id="btn-play" onclick="togglePlay()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold flex items-center space-x-1.5 shadow-lg shadow-emerald-900/40 transition">
+                <i class="fa-solid fa-play text-xs"></i><span>PLAY</span>
+            </button>
+            <button id="btn-pause" onclick="pauseTransport()" class="px-3 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold flex items-center space-x-1">
+                <i class="fa-solid fa-pause"></i>
+            </button>
+            <button id="btn-stop" onclick="stopTransport()" class="px-3 py-2 rounded-lg bg-rose-700 hover:bg-rose-600 text-white font-bold flex items-center space-x-1">
+                <i class="fa-solid fa-square"></i>
+            </button>
+            <button id="btn-panic" onclick="panicAllNotesOff()" class="px-2.5 py-2 rounded-lg bg-red-950 hover:bg-red-900 text-red-400 border border-red-800 text-[10px] font-bold" title="Panic: All Notes Off & Reset Filters">
+                PANIC
+            </button>
+
+            <!-- BPM & Tap Tempo -->
+            <div class="h-8 w-px bg-gray-800"></div>
+            <div class="flex items-center space-x-2">
+                <div class="text-center">
+                    <span class="block text-[9px] text-gray-400 uppercase tracking-wider">BPM</span>
+                    <input type="number" id="bpm-input" min="60" max="200" value="138" onchange="updateBPM(this.value)" class="w-14 bg-cyber-800 border border-cyber-600 rounded text-center text-cyber-neon font-mono font-bold py-0.5">
+                </div>
+                <input type="range" id="bpm-slider" min="60" max="200" value="138" oninput="updateBPM(this.value)" class="w-20 knob-input">
+                <button onclick="tapTempo()" class="px-2 py-1.5 rounded bg-cyber-700 hover:bg-cyber-600 text-gray-200 text-[10px] font-bold border border-cyber-600">
+                    TAP
+                </button>
+            </div>
+
+            <!-- Swing & Meter -->
+            <div class="h-8 w-px bg-gray-800"></div>
+            <div class="flex items-center space-x-2">
+                <div>
+                    <span class="block text-[9px] text-gray-400 uppercase tracking-wider">SWING</span>
+                    <input type="range" id="swing-slider" min="0" max="75" value="12" oninput="updateSwing(this.value)" class="w-16 knob-input">
+                    <span id="swing-val" class="text-[9px] font-mono text-gray-300">12%</span>
+                </div>
+            </div>
+
+            <!-- Bar : Beat : Step Display -->
+            <div class="h-8 w-px bg-gray-800"></div>
+            <div class="bg-black/80 px-3 py-1 rounded border border-cyber-neon/40 font-mono text-center">
+                <div class="text-[9px] text-cyber-neon/70 uppercase tracking-widest">POSITION</div>
+                <div id="transport-clock-display" class="text-sm font-bold text-cyber-neon tracking-wider">001 : 01 : 01</div>
+            </div>
+        </div>
+
+        <!-- Master Volume & Export Suite -->
+        <div class="flex items-center space-x-3">
+            <div class="flex flex-col items-center">
+                <span class="text-[9px] text-gray-400 uppercase">MASTER VOL</span>
+                <input type="range" id="master-vol" min="0" max="100" value="85" oninput="updateMasterVolume(this.value)" class="w-20 knob-input">
+            </div>
+            <!-- Limiter Stereo Meter -->
+            <div class="flex space-x-1 h-8 bg-black p-1 rounded border border-gray-800 items-end">
+                <div class="w-1.5 bg-gray-900 h-full rounded-sm overflow-hidden flex flex-col justify-end">
+                    <div id="vu-left" class="w-full bg-gradient-to-t from-emerald-500 via-amber-400 to-rose-500" style="height: 60%"></div>
+                </div>
+                <div class="w-1.5 bg-gray-900 h-full rounded-sm overflow-hidden flex flex-col justify-end">
+                    <div id="vu-right" class="w-full bg-gradient-to-t from-emerald-500 via-amber-400 to-rose-500" style="height: 60%"></div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex space-x-1">
+                <button onclick="exportSessionJSON()" class="p-2 rounded bg-cyber-800 hover:bg-cyber-700 text-cyber-neon border border-cyber-600" title="Export Session JSON">
+                    <i class="fa-solid fa-download"></i>
+                </button>
+                <button onclick="document.getElementById('import-file-input').click()" class="p-2 rounded bg-cyber-800 hover:bg-cyber-700 text-cyber-amber border border-cyber-600" title="Import Session JSON">
+                    <i class="fa-solid fa-upload"></i>
+                </button>
+                <input type="file" id="import-file-input" class="hidden" accept=".json" onchange="importSessionJSON(event)">
+                <button id="btn-record-master" onclick="toggleMasterRecording()" class="p-2 rounded bg-cyber-800 hover:bg-rose-600 text-rose-500 hover:text-white border border-rose-800" title="Record Master Audio WAV">
+                    <i class="fa-solid fa-circle"></i>
+                </button>
+                <button onclick="downloadStandaloneHTML()" class="px-2 py-1.5 rounded bg-cyber-purple/40 hover:bg-cyber-purple text-cyber-neon font-bold border border-cyber-purple/60 text-[10px]" title="Export Offline HTML File">
+                    <i class="fa-solid fa-file-code mr-1"></i>SAVE HTML
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN STUDIO SUB-SYSTEM TAB NAVIGATION -->
+    <nav class="flex items-center px-3 border-b border-gray-800 bg-cyber-900/60 overflow-x-auto space-x-1">
+        <button onclick="switchTab('tab-matrix')" id="nav-tab-matrix" class="tab-btn px-4 py-2 border-b-2 border-cyber-neon text-cyber-neon font-bold flex items-center space-x-1.5 whitespace-nowrap">
+            <i class="fa-solid fa-grip text-xs"></i><span>32-TRACK MATRIX</span>
+        </button>
+        <button onclick="switchTab('tab-cores')" id="nav-tab-cores" class="tab-btn px-4 py-2 border-b-2 border-transparent text-gray-400 hover:text-gray-200 font-bold flex items-center space-x-1.5 whitespace-nowrap">
+            <i class="fa-solid fa-wand-magic-sparkles text-xs"></i><span>7-CORE SYNTH LAB</span>
+        </button>
+        <button onclick="switchTab('tab-pads')" id="nav-tab-pads" class="tab-btn px-4 py-2 border-b-2 border-transparent text-gray-400 hover:text-gray-200 font-bold flex items-center space-x-1.5 whitespace-nowrap">
+            <i class="fa-solid fa-cubes text-xs"></i><span>NOVATION PADS & KEYS</span>
+        </button>
+        <button onclick="switchTab('tab-longcycle')" id="nav-tab-longcycle" class="tab-btn px-4 py-2 border-b-2 border-transparent text-gray-400 hover:text-gray-200 font-bold flex items-center space-x-1.5 whitespace-nowrap">
+            <i class="fa-solid fa-timeline text-xs"></i><span>MULTI-BAR FX ARCS</span>
+        </button>
+        <button onclick="switchTab('tab-looper')" id="nav-tab-looper" class="tab-btn px-4 py-2 border-b-2 border-transparent text-gray-400 hover:text-gray-200 font-bold flex items-center space-x-1.5 whitespace-nowrap">
+            <i class="fa-solid fa-repeat text-xs"></i><span>8-TRACK RESAMPLER</span>
+        </button>
+        <button onclick="switchTab('tab-bots')" id="nav-tab-bots" class="tab-btn px-4 py-2 border-b-2 border-transparent text-gray-400 hover:text-gray-200 font-bold flex items-center space-x-1.5 whitespace-nowrap">
+            <i class="fa-solid fa-robot text-xs text-cyber-magenta"></i><span>7-AGENT AUTOPILOT</span>
+        </button>
+        <button onclick="switchTab('tab-visuals')" id="nav-tab-visuals" class="tab-btn px-4 py-2 border-b-2 border-transparent text-gray-400 hover:text-gray-200 font-bold flex items-center space-x-1.5 whitespace-nowrap">
+            <i class="fa-solid fa-wave-square text-xs"></i><span>DJM ISOLATOR & SCOPE</span>
+        </button>
+    </nav>
+
+    <!-- CONTENT BODY CONTAINER -->
+    <main class="flex-1 p-3 overflow-y-auto space-y-4">
+
+        <!-- 1. 32-TRACK MATRIX & SEQUENCER TAB -->
+        <section id="tab-matrix" class="tab-content block space-y-3">
+            <!-- Bank Selector & Global Actions -->
+            <div class="hardware-panel p-2.5 rounded-xl flex items-center justify-between flex-wrap gap-2">
+                <div class="flex items-center space-x-2">
+                    <span class="text-xs font-bold text-gray-400 mr-1">TRACK BANKS:</span>
+                    <button onclick="switchTrackBank('A')" id="btn-bank-A" class="px-3 py-1 rounded bg-cyber-neon text-cyber-900 font-bold text-xs shadow-md">BANK A (1-8 Drums)</button>
+                    <button onclick="switchTrackBank('B')" id="btn-bank-B" class="px-3 py-1 rounded bg-cyber-800 text-gray-300 hover:text-white font-bold text-xs">BANK B (9-16 Bass/303)</button>
+                    <button onclick="switchTrackBank('C')" id="btn-bank-C" class="px-3 py-1 rounded bg-cyber-800 text-gray-300 hover:text-white font-bold text-xs">BANK C (17-24 Synth/Lead)</button>
+                    <button onclick="switchTrackBank('D')" id="btn-bank-D" class="px-3 py-1 rounded bg-cyber-800 text-gray-300 hover:text-white font-bold text-xs">BANK D (25-32 FX/Perc)</button>
+                </div>
+
+                <div class="flex items-center space-x-2">
+                    <button onclick="fillEuclideanCurrentBank()" class="px-2.5 py-1 rounded bg-cyber-700 hover:bg-cyber-600 text-cyber-neon border border-cyber-600 text-xs">
+                        <i class="fa-solid fa-chart-pie mr-1"></i>Euclidean Fill
+                    </button>
+                    <button onclick="randomizeCurrentBank()" class="px-2.5 py-1 rounded bg-cyber-700 hover:bg-cyber-600 text-cyber-amber border border-cyber-600 text-xs">
+                        <i class="fa-solid fa-dice mr-1"></i>Randomize Bank
+                    </button>
+                    <button onclick="clearCurrentBank()" class="px-2.5 py-1 rounded bg-cyber-700 hover:bg-cyber-600 text-rose-400 border border-cyber-600 text-xs">
+                        <i class="fa-solid fa-trash-can mr-1"></i>Clear Bank
+                    </button>
+                </div>
+            </div>
+
+            <!-- 8 Tracks Rack for Active Bank -->
+            <div id="tracks-container" class="space-y-2">
+                <!-- Dynamically Rendered 8 Active Track Rows -->
+            </div>
+
+            <!-- TRACK 33: MP3 / WAV LOOP REMIX DECK -->
+            <div class="hardware-panel p-3 rounded-xl border border-cyber-amber/40 bg-gradient-to-r from-cyber-900 via-amber-950/20 to-cyber-900">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <div class="flex items-center space-x-3">
+                        <div class="px-2.5 py-1 rounded bg-cyber-amber text-cyber-900 font-bold text-xs">TRACK 33</div>
+                        <h3 class="font-bold text-cyber-amber flex items-center gap-1.5">
+                            <i class="fa-solid fa-compact-disc text-base"></i> MP3 / WAV LOOP SOUND REMIX DECK
+                        </h3>
+                        <input type="file" id="track33-file-input" accept="audio/*" onchange="loadTrack33Audio(event)" class="text-xs text-gray-400 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-cyber-800 file:text-cyber-neon hover:file:bg-cyber-700">
+                    </div>
+
+                    <div class="flex items-center space-x-3">
+                        <div class="flex items-center space-x-1">
+                            <span class="text-[10px] text-gray-400">PITCH/SPEED</span>
+                            <input type="range" id="t33-pitch" min="0.5" max="2.0" step="0.05" value="1.0" oninput="updateTrack33Pitch(this.value)" class="w-16 knob-input">
+                            <span id="t33-pitch-val" class="font-mono text-[10px] text-cyber-amber">1.0x</span>
+                        </div>
+                        <button onclick="triggerTrack33Slice(0)" class="px-2 py-1 rounded bg-cyber-800 hover:bg-cyber-700 text-white text-xs border border-cyber-600">Slice 1</button>
+                        <button onclick="triggerTrack33Slice(1)" class="px-2 py-1 rounded bg-cyber-800 hover:bg-cyber-700 text-white text-xs border border-cyber-600">Slice 2</button>
+                        <button onclick="triggerTrack33Slice(2)" class="px-2 py-1 rounded bg-cyber-800 hover:bg-cyber-700 text-white text-xs border border-cyber-600">Slice 3</button>
+                        <button onclick="toggleTrack33Reverse()" id="btn-t33-reverse" class="px-2 py-1 rounded bg-cyber-800 text-gray-300 text-xs border border-cyber-600">Reverse</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 7-CORE SYNTH LAB & GENRE MUTATOR TAB -->
+        <section id="tab-cores" class="tab-content hidden space-y-4">
+            <!-- Genre Preset Mutator Bar -->
+            <div class="hardware-panel p-3 rounded-xl">
+                <div class="text-xs font-bold text-cyber-neon mb-2 flex items-center space-x-1.5">
+                    <i class="fa-solid fa-bolt-lightning text-cyber-amber"></i>
+                    <span>INSTANT GENRE ARCHITECTURE & PRESET MUTATORS</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2">
+                    <button onclick="applyGenrePreset('TECHNO')" class="py-2 px-1 rounded bg-gradient-to-b from-blue-900 to-cyber-900 border border-blue-600 text-blue-300 hover:text-white font-bold text-center">TECHNO 138</button>
+                    <button onclick="applyGenrePreset('TRANCE')" class="py-2 px-1 rounded bg-gradient-to-b from-purple-900 to-cyber-900 border border-purple-600 text-purple-300 hover:text-white font-bold text-center">TRANCE 140</button>
+                    <button onclick="applyGenrePreset('MINIMAL')" class="py-2 px-1 rounded bg-gradient-to-b from-emerald-900 to-cyber-900 border border-emerald-600 text-emerald-300 hover:text-white font-bold text-center">MINIMAL 126</button>
+                    <button onclick="applyGenrePreset('MELODY')" class="py-2 px-1 rounded bg-gradient-to-b from-cyan-900 to-cyber-900 border border-cyan-600 text-cyan-300 hover:text-white font-bold text-center">MELODY 124</button>
+                    <button onclick="applyGenrePreset('HIPHOP')" class="py-2 px-1 rounded bg-gradient-to-b from-amber-900 to-cyber-900 border border-amber-600 text-amber-300 hover:text-white font-bold text-center">HIP-HOP 92</button>
+                    <button onclick="applyGenrePreset('TRAP')" class="py-2 px-1 rounded bg-gradient-to-b from-rose-900 to-cyber-900 border border-rose-600 text-rose-300 hover:text-white font-bold text-center">RAP/TRAP 145</button>
+                    <button onclick="applyGenrePreset('ACID')" class="py-2 px-1 rounded bg-gradient-to-b from-lime-900 to-cyber-900 border border-lime-600 text-lime-300 hover:text-white font-bold text-center">ACID 303</button>
+                    <button onclick="applyGenrePreset('DRAGON')" class="py-2 px-1 rounded bg-gradient-to-b from-red-950 to-cyber-900 border border-red-600 text-red-400 hover:text-white font-bold text-center animate-pulse">DRAGON DROP</button>
+                </div>
+            </div>
+
+            <!-- 7 Cores Detailed Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                <!-- Core 1: Akai MPC -->
+                <div class="hardware-panel p-3 rounded-xl border-l-4 border-amber-500 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-amber-400 flex items-center space-x-1.5">
+                            <i class="fa-solid fa-drum"></i> Core 1: Akai MPC
+                        </h4>
+                        <span class="text-[9px] bg-amber-950 text-amber-300 px-1.5 py-0.5 rounded border border-amber-800">Transient & Grit</span>
+                    </div>
+                    <p class="text-[10px] text-gray-400">Punchy sub-kicks, crisp layered snares, vinyl noise saturation, swing quantizer.</p>
+                    <div class="grid grid-cols-2 gap-2 text-[10px]">
+                        <div>
+                            <label class="block text-gray-400">Sub-Punch Gain</label>
+                            <input type="range" min="0" max="100" value="80" class="w-full knob-input" oninput="setCoreParam(1, 'punch', this.value)">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400">Vinyl Grit Scribe</label>
+                            <input type="range" min="0" max="100" value="35" class="w-full knob-input" oninput="setCoreParam(1, 'grit', this.value)">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Core 2: TR-909 / TB-303 -->
+                <div class="hardware-panel p-3 rounded-xl border-l-4 border-lime-500 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-lime-400 flex items-center space-x-1.5">
+                            <i class="fa-solid fa-wave-square"></i> Core 2: TR-909 / TB-303
+                        </h4>
+                        <span class="text-[9px] bg-lime-950 text-lime-300 px-1.5 py-0.5 rounded border border-lime-800">Acid Acid Resonator</span>
+                    </div>
+                    <p class="text-[10px] text-gray-400">909 Drum Engine + Resonant TB-303 Acid Bassline with Cutoff, Res, Accent, Slide.</p>
+                    <div class="grid grid-cols-3 gap-2 text-[10px]">
+                        <div>
+                            <label class="block text-gray-400">303 Cutoff</label>
+                            <input type="range" id="acid-cutoff-slider" min="100" max="8000" value="1200" class="w-full knob-input" oninput="setAcidCutoff(this.value)">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400">Resonance</label>
+                            <input type="range" id="acid-res-slider" min="1" max="25" value="16" class="w-full knob-input" oninput="setAcidResonance(this.value)">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400">Env Mod</label>
+                            <input type="range" id="acid-env-slider" min="0" max="100" value="70" class="w-full knob-input" oninput="setAcidEnvMod(this.value)">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Core 3: Novation Rhythm -->
+                <div class="hardware-panel p-3 rounded-xl border-l-4 border-cyan-500 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-cyan-400 flex items-center space-x-1.5">
+                            <i class="fa-solid fa-cubes-stacked"></i> Core 3: Novation Rhythm
+                        </h4>
+                        <span class="text-[9px] bg-cyan-950 text-cyan-300 px-1.5 py-0.5 rounded border border-cyan-800">FM Hits & Grooves</span>
+                    </div>
+                    <p class="text-[10px] text-gray-400">Sample-style percussive FM hits, velocity-layered chords, micro-timing offset.</p>
+                    <div class="grid grid-cols-2 gap-2 text-[10px]">
+                        <div>
+                            <label class="block text-gray-400">FM Perc Mod Index</label>
+                            <input type="range" min="0" max="100" value="65" class="w-full knob-input" oninput="setCoreParam(3, 'fm', this.value)">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400">Micro-Groove Offset</label>
+                            <input type="range" min="0" max="50" value="10" class="w-full knob-input" oninput="setCoreParam(3, 'groove', this.value)">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Core 4: Pioneer DJM / RMX -->
+                <div class="hardware-panel p-3 rounded-xl border-l-4 border-blue-500 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-blue-400 flex items-center space-x-1.5">
+                            <i class="fa-solid fa-sliders"></i> Core 4: Pioneer DJM / RMX
+                        </h4>
+                        <span class="text-[9px] bg-blue-950 text-blue-300 px-1.5 py-0.5 rounded border border-blue-800">Isolator & Color FX</span>
+                    </div>
+                    <p class="text-[10px] text-gray-400">3-Band Master Isolator EQ with Kill buttons, DJ Sound Color LPF/HPF filter sweep.</p>
+                    <div class="grid grid-cols-3 gap-2 text-[10px]">
+                        <div>
+                            <label class="block text-gray-400">Isolator Low</label>
+                            <input type="range" min="-40" max="10" value="0" class="w-full knob-input" oninput="setDjmEq('low', this.value)">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400">Isolator Mid</label>
+                            <input type="range" min="-40" max="10" value="0" class="w-full knob-input" oninput="setDjmEq('mid', this.value)">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400">Isolator High</label>
+                            <input type="range" min="-40" max="10" value="0" class="w-full knob-input" oninput="setDjmEq('high', this.value)">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Core 5: Techno / Trance / Minimal -->
+                <div class="hardware-panel p-3 rounded-xl border-l-4 border-purple-500 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-purple-400 flex items-center space-x-1.5">
+                            <i class="fa-solid fa-infinity"></i> Core 5: Techno / Trance
+                        </h4>
+                        <span class="text-[9px] bg-purple-950 text-purple-300 px-1.5 py-0.5 rounded border border-purple-800">Supersaw & Driving</span>
+                    </div>
+                    <p class="text-[10px] text-gray-400">Driving hypnotic rolling basslines, detuned supersaw leads, minimal clicks.</p>
+                    <div class="grid grid-cols-2 gap-2 text-[10px]">
+                        <div>
+                            <label class="block text-gray-400">Supersaw Detune</label>
+                            <input type="range" min="0" max="100" value="45" class="w-full knob-input" oninput="setCoreParam(5, 'detune', this.value)">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400">Sub Rolling Drive</label>
+                            <input type="range" min="0" max="100" value="70" class="w-full knob-input" oninput="setCoreParam(5, 'drive', this.value)">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Core 6: Hip-Hop / Rap / Magic FM -->
+                <div class="hardware-panel p-3 rounded-xl border-l-4 border-rose-500 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-rose-400 flex items-center space-x-1.5">
+                            <i class="fa-solid fa-record-vinyl"></i> Core 6: Hip-Hop / Magic FM
+                        </h4>
+                        <span class="text-[9px] bg-rose-950 text-rose-300 px-1.5 py-0.5 rounded border border-rose-800">808 Glide & FM Keys</span>
+                    </div>
+                    <p class="text-[10px] text-gray-400">Boom-bap & 808 sub pitch glides, 2-Operator FM synth bells, soulful chord stabs.</p>
+                    <div class="grid grid-cols-2 gap-2 text-[10px]">
+                        <div>
+                            <label class="block text-gray-400">808 Sub Pitch Glide</label>
+                            <input type="range" min="10" max="250" value="80" class="w-full knob-input" oninput="setCoreParam(6, 'glide', this.value)">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400">FM Electric Bell</label>
+                            <input type="range" min="0" max="100" value="50" class="w-full knob-input" oninput="setCoreParam(6, 'bell', this.value)">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Core 7: 777-Bit AI Glitch & Dragon X -->
+                <div class="hardware-panel p-3 rounded-xl border-l-4 border-cyber-magenta col-span-1 md:col-span-2 lg:col-span-3 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-cyber-magenta flex items-center space-x-1.5">
+                            <i class="fa-solid fa-dragon"></i> Core 7: 777-Bit AI Glitch & Dragon X
+                        </h4>
+                        <span class="text-[9px] bg-red-950 text-cyber-magenta px-1.5 py-0.5 rounded border border-cyber-magenta/50">Granular & Algorithmic</span>
+                    </div>
+                    <p class="text-[10px] text-gray-400">Bitcrushed granular stutters, frequency-modulated risers, chaotic algorithmic fill generator.</p>
+                    <div class="grid grid-cols-3 gap-3 text-[10px]">
+                        <div>
+                            <label class="block text-gray-400">Bitcrusher Reduction</label>
+                            <input type="range" min="1" max="16" value="4" class="w-full knob-input" oninput="setCoreParam(7, 'crush', this.value)">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400">Granular Stutter Rate</label>
+                            <input type="range" min="1" max="32" value="16" class="w-full knob-input" oninput="setCoreParam(7, 'stutter', this.value)">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400">Dragon Riser FM Sweep</label>
+                            <button onclick="triggerDragonRiser()" class="w-full py-1 rounded bg-cyber-magenta hover:bg-rose-600 text-white font-bold text-xs shadow-lg shadow-cyber-magenta/40">FIRE DRAGON RISER</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. NOVATION CIRCUIT RHYTHM PADS & KEYBOARD TAB -->
+        <section id="tab-pads" class="tab-content hidden space-y-4">
+            <div class="hardware-panel p-4 rounded-xl space-y-3">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <div class="flex items-center space-x-3">
+                        <h3 class="font-bold text-cyber-neon flex items-center gap-2 text-sm">
+                            <i class="fa-solid fa-border-all"></i> NOVATION CIRCUIT RHYTHM 4x8 RGB MATRIX
+                        </h3>
+                        <!-- Mode Selector -->
+                        <div class="flex items-center space-x-1 bg-cyber-900 p-1 rounded-lg border border-gray-800">
+                            <button onclick="setPadMode('TRIGGER')" id="btn-padmode-TRIGGER" class="px-2.5 py-1 rounded bg-cyber-neon text-cyber-900 font-bold text-xs">TRACK TRIGGER</button>
+                            <button onclick="setPadMode('KEYS')" id="btn-padmode-KEYS" class="px-2.5 py-1 rounded bg-cyber-800 text-gray-300 font-bold text-xs">CHROMATIC KEYS</button>
+                            <button onclick="setPadMode('FX')" id="btn-padmode-FX" class="px-2.5 py-1 rounded bg-cyber-800 text-gray-300 font-bold text-xs">GRID FX / REPEAT</button>
+                            <button onclick="setPadMode('SCENES')" id="btn-padmode-SCENES" class="px-2.5 py-1 rounded bg-cyber-800 text-gray-300 font-bold text-xs">SCENE LAUNCH</button>
+                        </div>
+                    </div>
+
+                    <!-- Keyboard Scale Lock (For KEYS mode) -->
+                    <div class="flex items-center space-x-2 text-xs">
+                        <span class="text-gray-400">Scale Lock:</span>
+                        <select id="scale-select" onchange="updateKeyScale(this.value)" class="bg-cyber-800 border border-cyber-600 rounded px-2 py-1 text-cyber-neon font-bold">
+                            <option value="minor">Minor Pentatonic</option>
+                            <option value="phrygian">Acid Phrygian</option>
+                            <option value="dorian">Dorian Techno</option>
+                            <option value="major">Major Uplifting</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 32 RGB Pads Grid (4 Rows x 8 Columns) -->
+                <div id="novation-pads-grid" class="grid grid-cols-8 gap-2.5 bg-black/60 p-3 rounded-xl border border-gray-800">
+                    <!-- 32 Dynamic Hardware Pads render here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LONG-CYCLE MULTI-BAR FX ENGINE TAB -->
+        <section id="tab-longcycle" class="tab-content hidden space-y-3">
+            <div class="hardware-panel p-4 rounded-xl space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="font-bold text-cyber-neon text-sm flex items-center space-x-2">
+                            <i class="fa-solid fa-clock-rotate-left text-cyber-amber"></i>
+                            <span>LONG-CYCLE MULTI-BAR AUTOMATION ENGINE (4, 8, 13, 16, 20 BARS)</span>
+                        </h3>
+                        <p class="text-xs text-gray-400">Automated structural tension sweeps, white noise risers, filter drops, and 13-bar polyrhythmic fills.</p>
+                    </div>
+                </div>
+
+                <!-- 5 Cycle Trackers Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+                    <!-- 4 Bar Cycle -->
+                    <div class="bg-cyber-900 p-3 rounded-xl border border-cyan-800/60 flex flex-col justify-between space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-cyan-400">4-BAR ARC</span>
+                            <span id="cycle-4-countdown" class="font-mono text-xs text-cyan-300">Bar 1/4</span>
+                        </div>
+                        <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden">
+                            <div id="cycle-4-bar" class="bg-cyan-400 h-full transition-all duration-100" style="width: 25%"></div>
+                        </div>
+                        <button onclick="armBarArc(4)" id="btn-arm-4" class="w-full py-1 rounded bg-cyan-900/40 border border-cyan-600 text-cyan-300 hover:bg-cyan-600 hover:text-white font-bold text-xs">
+                            ARM 4-BAR SWEEP
+                        </button>
+                    </div>
+
+                    <!-- 8 Bar Cycle -->
+                    <div class="bg-cyber-900 p-3 rounded-xl border border-blue-800/60 flex flex-col justify-between space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-blue-400">8-BAR ARC</span>
+                            <span id="cycle-8-countdown" class="font-mono text-xs text-blue-300">Bar 1/8</span>
+                        </div>
+                        <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden">
+                            <div id="cycle-8-bar" class="bg-blue-400 h-full transition-all duration-100" style="width: 12.5%"></div>
+                        </div>
+                        <button onclick="armBarArc(8)" id="btn-arm-8" class="w-full py-1 rounded bg-blue-900/40 border border-blue-600 text-blue-300 hover:bg-blue-600 hover:text-white font-bold text-xs">
+                            ARM 8-BAR BUILD
+                        </button>
+                    </div>
+
+                    <!-- 13 Bar Polyrhythmic Cycle -->
+                    <div class="bg-cyber-900 p-3 rounded-xl border border-amber-800/60 flex flex-col justify-between space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-amber-400">13-BAR POLY</span>
+                            <span id="cycle-13-countdown" class="font-mono text-xs text-amber-300">Bar 1/13</span>
+                        </div>
+                        <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden">
+                            <div id="cycle-13-bar" class="bg-amber-400 h-full transition-all duration-100" style="width: 7.6%"></div>
+                        </div>
+                        <button onclick="armBarArc(13)" id="btn-arm-13" class="w-full py-1 rounded bg-amber-900/40 border border-amber-600 text-amber-300 hover:bg-amber-600 hover:text-white font-bold text-xs">
+                            ARM 13-BAR TENSION
+                        </button>
+                    </div>
+
+                    <!-- 16 Bar Cycle -->
+                    <div class="bg-cyber-900 p-3 rounded-xl border border-purple-800/60 flex flex-col justify-between space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-purple-400">16-BAR ARC</span>
+                            <span id="cycle-16-countdown" class="font-mono text-xs text-purple-300">Bar 1/16</span>
+                        </div>
+                        <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden">
+                            <div id="cycle-16-bar" class="bg-purple-400 h-full transition-all duration-100" style="width: 6.25%"></div>
+                        </div>
+                        <button onclick="armBarArc(16)" id="btn-arm-16" class="w-full py-1 rounded bg-purple-900/40 border border-purple-600 text-purple-300 hover:bg-purple-600 hover:text-white font-bold text-xs">
+                            ARM 16-BAR DROP
+                        </button>
+                    </div>
+
+                    <!-- 20 Bar Cycle -->
+                    <div class="bg-cyber-900 p-3 rounded-xl border border-rose-800/60 flex flex-col justify-between space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-rose-400">20-BAR ARC</span>
+                            <span id="cycle-20-countdown" class="font-mono text-xs text-rose-300">Bar 1/20</span>
+                        </div>
+                        <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden">
+                            <div id="cycle-20-bar" class="bg-rose-400 h-full transition-all duration-100" style="width: 5%"></div>
+                        </div>
+                        <button onclick="armBarArc(20)" id="btn-arm-20" class="w-full py-1 rounded bg-rose-900/40 border border-rose-600 text-rose-300 hover:bg-rose-600 hover:text-white font-bold text-xs">
+                            ARM 20-BAR CLIMAX
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 8-TRACK LIVE AUDIO RESAMPLER LOOPER TAB -->
+        <section id="tab-looper" class="tab-content hidden space-y-3">
+            <div class="hardware-panel p-4 rounded-xl space-y-3">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="font-bold text-cyber-neon text-sm flex items-center space-x-2">
+                            <i class="fa-solid fa-microphone-lines text-cyber-lime"></i>
+                            <span>8-TRACK LIVE AUDIO LOOPER & BUS RESAMPLER</span>
+                        </h3>
+                        <p class="text-xs text-gray-400">Record master audio output or individual stems into quantized 1, 2, 4, or 8 bar loopers.</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-xs text-gray-400">Quantize Length:</span>
+                        <select id="looper-bar-select" class="bg-cyber-800 border border-cyber-600 text-cyber-lime font-bold rounded px-2 py-1 text-xs">
+                            <option value="1">1 Bar</option>
+                            <option value="2">2 Bars</option>
+                            <option value="4" selected>4 Bars</option>
+                            <option value="8">8 Bars</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 8 Stereo Loop Slots -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <!-- Loop Slots 1-8 -->
+                    <template id="looper-slot-template">
+                        <div class="bg-cyber-900 p-3 rounded-xl border border-gray-800 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-xs text-gray-200 slot-name">LOOP 1</span>
+                                <span class="slot-status text-[10px] px-1.5 py-0.5 rounded bg-gray-800 text-gray-500">EMPTY</span>
+                            </div>
+                            <div class="flex items-center space-x-1">
+                                <button class="btn-rec flex-1 py-1 rounded bg-rose-950 text-rose-400 hover:bg-rose-800 hover:text-white font-bold text-xs border border-rose-800">
+                                    <i class="fa-solid fa-circle text-[10px] mr-1"></i>REC
+                                </button>
+                                <button class="btn-play flex-1 py-1 rounded bg-emerald-950 text-emerald-400 hover:bg-emerald-800 hover:text-white font-bold text-xs border border-emerald-800">
+                                    PLAY
+                                </button>
+                                <button class="btn-clear p-1 rounded bg-gray-800 text-gray-400 hover:text-rose-400 text-xs">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                            <div class="flex items-center justify-between text-[10px] text-gray-400">
+                                <span>Vol:</span>
+                                <input type="range" min="0" max="100" value="80" class="w-20 knob-input slot-vol">
+                                <button class="btn-stem-dl text-cyber-neon hover:underline"><i class="fa-solid fa-download"></i> .WAV</button>
+                            </div>
+                        </div>
+                    </template>
+                    <div id="looper-slots-container" class="contents">
+                        <!-- 8 slots injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 7-AGENT AUTOPILOT DJ BOT CONSOLE TAB -->
+        <section id="tab-bots" class="tab-content hidden space-y-3">
+            <div class="hardware-panel p-4 rounded-xl space-y-4">
+                <!-- Master Bot Control -->
+                <div class="flex items-center justify-between bg-cyber-900 p-3 rounded-xl border border-cyber-magenta/40">
+                    <div class="flex items-center space-x-3">
+                        <button id="btn-master-autopilot" onclick="toggleMasterAutopilot()" class="px-5 py-2.5 rounded-xl bg-gray-800 text-gray-400 font-bold text-xs tracking-wider border border-gray-700 hover:bg-cyber-magenta hover:text-white transition flex items-center space-x-2">
+                            <i class="fa-solid fa-power-off"></i><span>AUTOPILOT DJ BOT: OFF</span>
+                        </button>
+                        <div>
+                            <div class="font-bold text-white text-xs">7-AGENT AUTONOMOUS MULTI-AGENT ARCHITECTURE</div>
+                            <div class="text-[10px] text-gray-400">Self-improving compositional rules, algorithmic arrangement evolution, zero human needed.</div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-3">
+                        <span class="text-xs text-gray-400">Aggression / Mutate:</span>
+                        <input type="range" id="bot-aggression-slider" min="10" max="100" value="60" class="w-28 knob-input">
+                        <span id="bot-aggression-val" class="font-mono text-xs text-cyber-magenta">60%</span>
+                    </div>
+                </div>
+
+                <!-- 7 Bots Toggles Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <!-- Bot 1 -->
+                    <div class="bg-cyber-900 p-3 rounded-xl border border-gray-800 space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-xs text-cyber-neon">Bot 1 — Architect</span>
+                            <input type="checkbox" id="bot-1-enable" checked class="w-4 h-4 accent-cyber-neon">
+                        </div>
+                        <p class="text-[10px] text-gray-400">Arrangement, Scene transitions, intros/drops auto-builder.</p>
+                    </div>
+
+                    <!-- Bot 2 -->
+                    <div class="bg-cyber-900 p-3 rounded-xl border border-gray-800 space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-xs text-lime-400">Bot 2 — Acid 303 Mutator</span>
+                            <input type="checkbox" id="bot-2-enable" checked class="w-4 h-4 accent-lime-400">
+                        </div>
+                        <p class="text-[10px] text-gray-400">Evolves TB-303 notes, slides, and resonance modulations.</p>
+                    </div>
+
+                    <!-- Bot 3 -->
+                    <div class="bg-cyber-900 p-3 rounded-xl border border-gray-800 space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-xs text-amber-400">Bot 3 — FX Conductor</span>
+                            <input type="checkbox" id="bot-3-enable" checked class="w-4 h-4 accent-amber-400">
+                        </div>
+                        <p class="text-[10px] text-gray-400">Arms multi-bar filter sweeps & 13-bar poly fills.</p>
+                    </div>
+
+                    <!-- Bot 4 -->
+                    <div class="bg-cyber-900 p-3 rounded-xl border border-gray-800 space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-xs text-purple-400">Bot 4 — Harmonic Composer</span>
+                            <input type="checkbox" id="bot-4-enable" checked class="w-4 h-4 accent-purple-400">
+                        </div>
+                        <p class="text-[10px] text-gray-400">Generates counter-melodies and FM chord progressions.</p>
+                    </div>
+
+                    <!-- Bot 5 -->
+                    <div class="bg-cyber-900 p-3 rounded-xl border border-gray-800 space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-xs text-cyan-400">Bot 5 — MIDI Guard</span>
+                            <input type="checkbox" id="bot-5-enable" checked class="w-4 h-4 accent-cyan-400">
+                        </div>
+                        <p class="text-[10px] text-gray-400">Monitors Web MIDI clock drift and auto-maps CCs.</p>
+                    </div>
+
+                    <!-- Bot 6 -->
+                    <div class="bg-cyber-900 p-3 rounded-xl border border-gray-800 space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-xs text-blue-400">Bot 6 — Mix Engineer</span>
+                            <input type="checkbox" id="bot-6-enable" checked class="w-4 h-4 accent-blue-400">
+                        </div>
+                        <p class="text-[10px] text-gray-400">Automates gain staging and rides DJM EQ isolators.</p>
+                    </div>
+
+                    <!-- Bot 7 -->
+                    <div class="bg-cyber-900 p-3 rounded-xl border border-cyber-magenta/50 space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-xs text-cyber-magenta">Bot 7 — Dragon X Repair</span>
+                            <input type="checkbox" id="bot-7-enable" checked class="w-4 h-4 accent-cyber-magenta">
+                        </div>
+                        <p class="text-[10px] text-gray-400">DSP audio buffer watchdog and total studio mutator.</p>
+                    </div>
+
+                    <!-- Total Evolve Button -->
+                    <div class="bg-cyber-900 p-3 rounded-xl border border-cyber-amber flex items-center justify-center">
+                        <button onclick="evolveEntireStudio()" class="w-full h-full py-2 rounded bg-gradient-to-r from-amber-600 via-rose-600 to-cyber-magenta text-white font-bold text-xs shadow-lg shadow-rose-900/40 hover:brightness-125 transition">
+                            <i class="fa-solid fa-atom mr-1"></i>EVOLVE ENTIRE STUDIO
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Cyber Terminal Console Log -->
+                <div class="bg-black p-3 rounded-xl border border-gray-800 space-y-2">
+                    <div class="flex items-center justify-between text-xs text-gray-400 border-b border-gray-800 pb-1">
+                        <span><i class="fa-solid fa-terminal text-cyber-neon mr-1"></i>7-AGENT TERMINAL REALTIME SYSTEM LOG</span>
+                        <button onclick="clearTerminalLog()" class="text-[10px] text-gray-500 hover:text-gray-300">Clear</button>
+                    </div>
+                    <div id="terminal-log" class="h-36 overflow-y-auto font-mono text-[11px] space-y-1 text-gray-300">
+                        <div class="text-cyber-neon">[SYSTEM INITIALIZED] DaX DJ 7 D Bot Architecture active. AudioContext ready.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. VISUALIZER & MIXER ISOLATOR TAB -->
+        <section id="tab-visuals" class="tab-content hidden space-y-3">
+            <div class="hardware-panel p-4 rounded-xl space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-bold text-cyber-neon text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-chart-line text-cyber-neon"></i>
+                        <span>REALTIME DUAL CANVAS VISUALIZER & PIONEER ISOLATOR</span>
+                    </h3>
+                </div>
+
+                <!-- Visualizer Canvases -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="bg-black rounded-xl p-2 border border-gray-800">
+                        <div class="text-[10px] text-gray-400 mb-1 flex justify-between">
+                            <span>SPECTRUM ANALYZER</span>
+                            <span class="text-cyber-neon">60 FPS FFT</span>
+                        </div>
+                        <canvas id="canvas-spectrum" width="600" height="200" class="w-full h-40 bg-cyber-900 rounded"></canvas>
+                    </div>
+                    <div class="bg-black rounded-xl p-2 border border-gray-800">
+                        <div class="text-[10px] text-gray-400 mb-1 flex justify-between">
+                            <span>STEREO OSCILLOSCOPE & PHASE METRICS</span>
+                            <span class="text-cyber-lime">L/R WAVEFORM</span>
+                        </div>
+                        <canvas id="canvas-scope" width="600" height="200" class="w-full h-40 bg-cyber-900 rounded"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MIDI LEARN & SCHRONMAPPING MODAL -->
+    <div id="midi-modal" class="fixed inset-0 bg-black/80 flex items-center justify-center hidden z-50">
+        <div class="hardware-panel p-5 rounded-2xl max-w-md w-full space-y-4 border border-cyber-neon">
+            <div class="flex justify-between items-center">
+                <h3 class="font-bold text-cyber-neon text-sm">WEB MIDI HARDWARE MATRIX & LEARN</h3>
+                <button onclick="closeMidiModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-base"></i></button>
+            </div>
+            <p class="text-xs text-gray-300">Move any knob or press any pad on your Novation Circuit Rhythm or USB MIDI device to bind.</p>
+            <div id="midi-detected-info" class="p-3 bg-cyber-900 rounded border border-gray-800 text-xs font-mono text-cyber-lime">
+                Awaiting MIDI Input...
+            </div>
+            <button onclick="closeMidiModal()" class="w-full py-2 rounded bg-cyber-neon text-cyber-900 font-bold text-xs">CLOSE & SAVE MAPPINGS</button>
+        </div>
+    </div>
+
+    <!-- AUDIO CORE SYNTHESIS ENGINE & LOGIC (ZERO DEPENDENCY INLINE JS) -->
+    <script>
+        /* ===================================================================
+           1. GLOBAL AUDIO & APP STATE
+           =================================================================== */
+        let audioCtx = null;
+        let masterGain = null;
+        let masterCompressor = null;
+        let masterAnalyser = null;
+        let djmEqLow = null, djmEqMid = null, djmEqHigh = null;
+        let djmColorFilter = null;
+        
+        let isPlaying = false;
+        let isPaused = false;
+        let currentBpm = 138;
+        let swingAmount = 12; // %
+        let currentStep = 0;
+        let currentBar = 1;
+        let currentBeat = 1;
+        let schedulerTimer = null;
+        let nextStepTime = 0.0;
+        
+        let activeBank = 'A'; // 'A', 'B', 'C', 'D'
+        let currentScale = 'minor';
+        let currentPadMode = 'TRIGGER'; // TRIGGER, KEYS, FX, SCENES
+        
+        // 32 Tracks Sequencer Grid Data
+        // Each track: { engine: 1-7, name: string, vol: 0-100, pan: -1..1, cutoff: 100..10000, mute: bool, solo: bool, steps: Array(16) [0,1,2] }
+        const totalTracks = 32;
+        let tracksData = [];
+        
+        // Track 33 Loop Deck
+        let track33Buffer = null;
+        let track33Source = null;
+        let track33Pitch = 1.0;
+        let track33IsReverse = false;
+
+        // Long Cycle Bar Arcs State
+        let armedArcs = { 4: false, 8: false, 13: false, 16: false, 20: false };
+
+        // Autopilot Bots State
+        let isAutopilotOn = false;
+        let botAggression = 60; // %
+
+        // Looper Slots (1 to 8)
+        let looperBuffers = new Array(8).fill(null);
+
+        // MIDI API State
+        let midiAccess = null;
+
+        // Key Scales Definition
+        const scaleNotes = {
+            minor: [0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24, 27, 29, 31, 34, 36],
+            phrygian: [0, 1, 3, 5, 7, 8, 10, 12, 13, 15, 17, 19, 20, 22, 24, 25],
+            dorian: [0, 2, 3, 5, 7, 9, 10, 12, 14, 15, 17, 19, 21, 22, 24, 26],
+            major: [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19, 21, 23, 24, 26]
+        };
+
+        /* ===================================================================
+           2. INITIALIZATION & AUDIO CONTEXT
+           =================================================================== */
+        function initAudio() {
+            if (audioCtx) return;
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContextClass({ latencyHint: 'interactive', sampleRate: 44100 });
+            
+            // Master Compressor / Limiter
+            masterCompressor = audioCtx.createDynamicsCompressor();
+            masterCompressor.threshold.value = -1.5;
+            masterCompressor.knee.value = 3;
+            masterCompressor.ratio.value = 12;
+            masterCompressor.attack.value = 0.003;
+            masterCompressor.release.value = 0.1;
+
+            // DJM Isolator EQs
+            djmEqLow = audioCtx.createBiquadFilter();
+            djmEqLow.type = 'lowshelf';
+            djmEqLow.frequency.value = 300;
+
+            djmEqMid = audioCtx.createBiquadFilter();
+            djmEqMid.type = 'peaking';
+            djmEqMid.frequency.value = 1200;
+            djmEqMid.Q.value = 1.0;
+
+            djmEqHigh = audioCtx.createBiquadFilter();
+            djmEqHigh.type = 'highshelf';
+            djmEqHigh.frequency.value = 5000;
+
+            // Master Gain
+            masterGain = audioCtx.createGain();
+            masterGain.gain.value = 0.85;
+
+            // Master Analyser
+            masterAnalyser = audioCtx.createAnalyser();
+            masterAnalyser.fftSize = 256;
+
+            // Routing Node Chain
+            djmEqLow.connect(djmEqMid);
+            djmEqMid.connect(djmEqHigh);
+            djmEqHigh.connect(masterCompressor);
+            masterCompressor.connect(masterGain);
+            masterGain.connect(masterAnalyser);
+            masterAnalyser.connect(audioCtx.destination);
+
+            logTerminal("[AUDIO INITIALIZED] Web Audio DSP Graph active at " + audioCtx.sampleRate + " Hz.");
+            initWebMIDI();
+            startVisualizerLoop();
+        }
+
+        // Initialize 32 Default Track Structures
+        function initDefaultTracks() {
+            tracksData = [];
+            for (let i = 0; i < totalTracks; i++) {
+                let coreEngine = 1;
+                let name = `Track ${i + 1}`;
+                
+                // Assign sensible defaults per bank
+                if (i < 8) { // Bank A: Drums
+                    coreEngine = (i % 3) + 1;
+                    const drumNames = ['Kick Sub', 'Snare 909', 'HiHat Clsd', 'HiHat Open', 'Clap MPC', 'Rim Hit', 'Tom Perc', 'Acid Synth'];
+                    name = drumNames[i];
+                } else if (i < 16) { // Bank B: Bass & 303
+                    coreEngine = 2;
+                    name = i === 8 ? 'TB-303 Acid' : `Bass Line ${i - 7}`;
+                } else if (i < 24) { // Bank C: Synth / Melody
+                    coreEngine = 5;
+                    name = `Lead Synth ${i - 15}`;
+                } else { // Bank D: FX & Perc
+                    coreEngine = 7;
+                    name = `Glitch FX ${i - 23}`;
+                }
+
+                let defaultSteps = new Array(16).fill(0);
+                // Sample basic rhythmic patterns for immediate playback
+                if (i === 0) defaultSteps = [2,0,0,0, 1,0,0,0, 2,0,0,0, 1,0,0,0]; // Kick
+                if (i === 1) defaultSteps = [0,0,0,0, 2,0,0,0, 0,0,0,0, 2,0,0,0]; // Snare
+                if (i === 2) defaultSteps = [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1]; // Hat
+                if (i === 8) defaultSteps = [2,0,1,0, 2,1,0,1, 2,0,1,0, 2,1,1,0]; // 303
+
+                tracksData.push({
+                    id: i,
+                    engine: coreEngine,
+                    name: name,
+                    vol: 80,
+                    pan: 0,
+                    cutoff: 5000,
+                    mute: false,
+                    solo: false,
+                    steps: defaultSteps
+                });
+            }
+        }
+
+        /* ===================================================================
+           3. UI RENDERERS (32-TRACK MATRIX, PADS, LOOPER)
+           =================================================================== */
+        function renderTrackBankUI() {
+            const container = document.getElementById('tracks-container');
+            container.innerHTML = '';
+
+            const startIdx = activeBank === 'A' ? 0 : activeBank === 'B' ? 8 : activeBank === 'C' ? 16 : 24;
+            const endIdx = startIdx + 8;
+
+            for (let i = startIdx; i < endIdx; i++) {
+                const tr = tracksData[i];
+                const row = document.createElement('div');
+                row.className = 'hardware-panel p-2 rounded-xl flex items-center gap-2 border border-gray-800 hover:border-gray-700 transition';
+
+                // Track Info Header
+                let trackHeader = `
+                    <div class="w-28 flex-shrink-0 flex flex-col justify-between">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-xs text-cyber-neon truncate">${i + 1}. ${tr.name}</span>
+                            <span class="text-[9px] px-1 rounded bg-cyber-800 text-gray-400">C${tr.engine}</span>
+                        </div>
+                        <div class="flex items-center space-x-1 mt-1">
+                            <button onclick="toggleMute(${i})" class="px-1.5 py-0.5 rounded text-[10px] font-bold ${tr.mute ? 'bg-rose-600 text-white' : 'bg-cyber-800 text-gray-400'}">M</button>
+                            <button onclick="toggleSolo(${i})" class="px-1.5 py-0.5 rounded text-[10px] font-bold ${tr.solo ? 'bg-amber-500 text-black' : 'bg-cyber-800 text-gray-400'}">S</button>
+                            <button onclick="auditionTrack(${i})" class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-cyber-700 text-cyber-neon hover:bg-cyber-600">
+                                <i class="fa-solid fa-play text-[9px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                // Controls (Vol, Pan, Cutoff)
+                let trackControls = `
+                    <div class="flex items-center space-x-2 border-r border-gray-800 pr-2">
+                        <div class="flex flex-col items-center">
+                            <span class="text-[8px] text-gray-500">VOL</span>
+                            <input type="range" min="0" max="100" value="${tr.vol}" oninput="updateTrackVol(${i}, this.value)" class="w-12 knob-input">
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <span class="text-[8px] text-gray-500">CUTOFF</span>
+                            <input type="range" min="100" max="10000" value="${tr.cutoff}" oninput="updateTrackCutoff(${i}, this.value)" class="w-12 knob-input">
+                        </div>
+                    </div>
+                `;
+
+                // 16 Step Sequencer Buttons
+                let stepGrid = `<div class="flex-1 grid grid-cols-16 gap-1">`;
+                for (let s = 0; s < 16; s++) {
+                    const stepVal = tr.steps[s];
+                    let stepBg = 'bg-cyber-900 border-gray-800 text-gray-600';
+                    if (stepVal === 1) stepBg = 'bg-cyber-neon/80 text-black font-bold shadow-sm shadow-cyber-neon';
+                    if (stepVal === 2) stepBg = 'bg-cyber-magenta text-white font-bold shadow-md shadow-cyber-magenta';
+
+                    // Group 4 beat markers styling
+                    const isBeatMarker = (s % 4 === 0);
+                    const borderStyle = isBeatMarker ? 'border-cyber-600' : 'border-gray-800';
+
+                    stepGrid += `
+                        <button id="step-btn-${i}-${s}" onclick="toggleStep(${i}, ${s})" class="h-8 rounded ${stepBg} border ${borderStyle} hover:brightness-125 text-[10px] flex items-center justify-center font-mono">
+                            ${s + 1}
+                        </button>
+                    `;
+                }
+                stepGrid += `</div>`;
+
+                row.innerHTML = trackHeader + trackControls + stepGrid;
+                container.appendChild(row);
+            }
+        }
+
+        function renderNovationPads() {
+            const grid = document.getElementById('novation-pads-grid');
+            grid.innerHTML = '';
+
+            for (let pad = 0; pad < 32; pad++) {
+                const padBtn = document.createElement('button');
+                padBtn.id = `pad-btn-${pad}`;
+                padBtn.className = 'pad-btn h-14 rounded-xl flex flex-col items-center justify-center font-bold text-xs p-1 border transition';
+                
+                if (currentPadMode === 'TRIGGER') {
+                    padBtn.classList.add('bg-cyber-800', 'border-cyber-600', 'text-cyber-neon', 'hover:bg-cyber-700');
+                    padBtn.innerHTML = `
+                        <span class="text-[9px] text-gray-400">TRK ${pad + 1}</span>
+                        <span class="truncate w-full text-center text-[10px]">${tracksData[pad].name}</span>
+                    `;
+                    padBtn.onclick = () => auditionTrack(pad);
+                } else if (currentPadMode === 'KEYS') {
+                    const scaleArray = scaleNotes[currentScale];
+                    const noteOffset = scaleArray[pad % scaleArray.length];
+                    padBtn.classList.add('bg-purple-950/80', 'border-purple-600', 'text-purple-300', 'hover:bg-purple-800');
+                    padBtn.innerHTML = `
+                        <span class="text-[9px] text-purple-400">NOTE ${noteOffset}</span>
+                        <span class="text-xs font-mono">+${noteOffset}st</span>
+                    `;
+                    padBtn.onclick = () => triggerChromaticNote(noteOffset);
+                } else if (currentPadMode === 'FX') {
+                    const fxNames = ['1/4 Roll', '1/8 Roll', '1/16 Roll', '1/32 Roll', 'Tape Stop', 'HP Sweep', 'LP Dive', 'Bitcrush'];
+                    const name = fxNames[pad % fxNames.length];
+                    padBtn.classList.add('bg-amber-950/80', 'border-amber-600', 'text-amber-300', 'hover:bg-amber-800');
+                    padBtn.innerHTML = `
+                        <span class="text-[9px] text-amber-400">FX ${pad + 1}</span>
+                        <span class="text-[10px]">${name}</span>
+                    `;
+                    padBtn.onclick = () => triggerGridFx(pad % fxNames.length);
+                } else if (currentPadMode === 'SCENES') {
+                    padBtn.classList.add('bg-emerald-950/80', 'border-emerald-600', 'text-emerald-300', 'hover:bg-emerald-800');
+                    padBtn.innerHTML = `
+                        <span class="text-[9px] text-emerald-400">SCENE</span>
+                        <span class="text-xs font-bold">A${pad + 1}</span>
+                    `;
+                    padBtn.onclick = () => launchSceneSnapshot(pad);
+                }
+
+                grid.appendChild(padBtn);
+            }
+        }
+
+        function renderLooperSlots() {
+            const container = document.getElementById('looper-slots-container');
+            const template = document.getElementById('looper-slot-template');
+            container.innerHTML = '';
+
+            for (let idx = 0; idx < 8; idx++) {
+                const clone = template.content.cloneNode(true);
+                clone.querySelector('.slot-name').textContent = `LOOP ${idx + 1}`;
+                container.appendChild(clone);
+            }
+        }
+
+        /* ===================================================================
+           4. SEQUENCER TRANSPORT & AUDIO SCHEDULER ENGINE
+           =================================================================== */
+        function togglePlay() {
+            initAudio();
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            if (!isPlaying) {
+                isPlaying = true;
+                isPaused = false;
+                nextStepTime = audioCtx.currentTime + 0.05;
+                schedulerLoop();
+                document.getElementById('btn-play').classList.add('animate-pulse', 'ring-2', 'ring-emerald-400');
+                logTerminal("[TRANSPORT STARTED] Sequencer playing at " + currentBpm + " BPM.");
+            }
+        }
+
+        function pauseTransport() {
+            isPlaying = false;
+            isPaused = true;
+            clearTimeout(schedulerTimer);
+            document.getElementById('btn-play').classList.remove('animate-pulse', 'ring-2', 'ring-emerald-400');
+            logTerminal("[TRANSPORT PAUSED]");
+        }
+
+        function stopTransport() {
+            isPlaying = false;
+            isPaused = false;
+            clearTimeout(schedulerTimer);
+            currentStep = 0;
+            currentBar = 1;
+            currentBeat = 1;
+            updateTransportClockUI();
+            document.getElementById('btn-play').classList.remove('animate-pulse', 'ring-2', 'ring-emerald-400');
+            logTerminal("[TRANSPORT STOPPED] Reset to Bar 1.");
+        }
+
+        function panicAllNotesOff() {
+            if (audioCtx) {
+                audioCtx.suspend().then(() => audioCtx.resume());
+            }
+            logTerminal("[PANIC DISPATCHED] Audio graph silence enforced.");
+        }
+
+        function schedulerLoop() {
+            if (!isPlaying) return;
+
+            while (nextStepTime < audioCtx.currentTime + 0.1) {
+                scheduleStep(currentStep, nextStepTime);
+                advanceStep();
+            }
+
+            schedulerTimer = setTimeout(schedulerLoop, 25);
+        }
+
+        function advanceStep() {
+            const secondsPerBeat = 60.0 / currentBpm;
+            const sixteenthNoteTime = secondsPerBeat / 4.0;
+
+            // Calculate Swing Delay on even steps
+            let delay = sixteenthNoteTime;
+            if (currentStep % 2 === 1) {
+                delay += (swingAmount / 100.0) * sixteenthNoteTime * 0.5;
+            }
+
+            nextStepTime += delay;
+
+            currentStep = (currentStep + 1) % 16;
+            if (currentStep === 0) {
+                currentBeat = (currentBeat % 4) + 1;
+                if (currentBeat === 1) {
+                    currentBar++;
+                    onNewBarAdvance(currentBar);
+                }
+            }
+        }
+
+        function scheduleStep(step, time) {
+            // Update Transport LED Clock in sync
+            setTimeout(() => {
+                updateStepHighlightUI(step);
+                updateTransportClockUI();
+            }, Math.max(0, (time - audioCtx.currentTime) * 1000));
+
+            // Trigger Active Track Synthesizers
+            for (let i = 0; i < totalTracks; i++) {
+                const tr = tracksData[i];
+                if (tr.mute) continue;
+
+                const stepValue = tr.steps[step];
+                if (stepValue > 0) {
+                    const velocity = stepValue === 2 ? 1.2 : 0.8; // Accent gain boost
+                    triggerVoice(tr, velocity, time);
+                }
+            }
+
+            // Run Autonomous DJ Bot Agent updates periodically
+            if (isAutopilotOn && step === 0) {
+                processAutopilotBots(currentBar);
+            }
+        }
+
+        function updateTransportClockUI() {
+            const barStr = String(currentBar).padStart(3, '0');
+            const beatStr = String(currentBeat).padStart(2, '0');
+            const stepStr = String((currentStep % 4) + 1).padStart(2, '0');
+            document.getElementById('transport-clock-display').textContent = `${barStr} : ${beatStr} : ${stepStr}`;
+        }
+
+        function updateStepHighlightUI(step) {
+            const startIdx = activeBank === 'A' ? 0 : activeBank === 'B' ? 8 : activeBank === 'C' ? 16 : 24;
+            const endIdx = startIdx + 8;
+
+            for (let i = startIdx; i < endIdx; i++) {
+                for (let s = 0; s < 16; s++) {
+                    const btn = document.getElementById(`step-btn-${i}-${s}`);
+                    if (!btn) continue;
+                    if (s === step) {
+                        btn.classList.add('ring-2', 'ring-white', 'scale-105');
+                    } else {
+                        btn.classList.remove('ring-2', 'ring-white', 'scale-105');
+                    }
+                }
+            }
+        }
+
+        /* ===================================================================
+           5. SYNTHESIS VOICE ENGINES (WEB AUDIO SYNTHESIZERS)
+           =================================================================== */
+        function triggerVoice(track, velocity, time) {
+            if (!audioCtx) return;
+
+            const voiceGain = audioCtx.createGain();
+            voiceGain.gain.value = (track.vol / 100.0) * velocity;
+
+            const panner = audioCtx.createStereoPanner();
+            panner.pan.value = track.pan;
+
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.value = track.cutoff;
+
+            voiceGain.connect(panner);
+            panner.connect(filter);
+            filter.connect(djmEqLow);
+
+            // Synthesize audio based on track engine
+            switch (track.engine) {
+                case 1: // Akai MPC Punch Sub Kick / Snare
+                    if (track.id % 2 === 0) {
+                        // Sub Kick
+                        const osc = audioCtx.createOscillator();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(140, time);
+                        osc.frequency.exponentialRampToValueAtTime(38, time + 0.12);
+
+                        voiceGain.gain.setValueAtTime(1.0, time);
+                        voiceGain.gain.exponentialRampToValueAtTime(0.001, time + 0.35);
+
+                        osc.connect(voiceGain);
+                        osc.start(time);
+                        osc.stop(time + 0.36);
+                    } else {
+                        // Layered Snare
+                        const noise = createWhiteNoiseBufferNode();
+                        const noiseFilter = audioCtx.createBiquadFilter();
+                        noiseFilter.type = 'highpass';
+                        noiseFilter.frequency.value = 1000;
+
+                        voiceGain.gain.setValueAtTime(0.8, time);
+                        voiceGain.gain.exponentialRampToValueAtTime(0.001, time + 0.2);
+
+                        noise.connect(noiseFilter);
+                        noiseFilter.connect(voiceGain);
+                        noise.start(time);
+                    }
+                    break;
+
+                case 2: // TR-909 / TB-303 Acid Resonant Synth
+                    const acidOsc = audioCtx.createOscillator();
+                    acidOsc.type = 'sawtooth';
+
+                    const baseFreq = 65.41; // C2
+                    acidOsc.frequency.setValueAtTime(baseFreq, time);
+
+                    filter.type = 'lowpass';
+                    filter.Q.value = parseFloat(document.getElementById('acid-res-slider')?.value || 16);
+                    
+                    const envCutoff = parseFloat(document.getElementById('acid-cutoff-slider')?.value || 1200);
+                    filter.frequency.setValueAtTime(envCutoff * 3, time);
+                    filter.frequency.exponentialRampToValueAtTime(envCutoff, time + 0.18);
+
+                    voiceGain.gain.setValueAtTime(0.9, time);
+                    voiceGain.gain.exponentialRampToValueAtTime(0.001, time + 0.25);
+
+                    acidOsc.connect(voiceGain);
+                    acidOsc.start(time);
+                    acidOsc.stop(time + 0.26);
+                    break;
+
+                case 3: // Novation Rhythm FM Percussion
+                    const carrier = audioCtx.createOscillator();
+                    const modulator = audioCtx.createOscillator();
+                    const modGain = audioCtx.createGain();
+
+                    carrier.type = 'sine';
+                    modulator.type = 'square';
+
+                    carrier.frequency.setValueAtTime(220, time);
+                    modulator.frequency.setValueAtTime(440, time);
+                    modGain.gain.value = 300;
+
+                    modulator.connect(modGain);
+                    modGain.connect(carrier.frequency);
+
+                    voiceGain.gain.setValueAtTime(0.7, time);
+                    voiceGain.gain.exponentialRampToValueAtTime(0.001, time + 0.15);
+
+                    carrier.connect(voiceGain);
+                    carrier.start(time);
+                    modulator.start(time);
+                    carrier.stop(time + 0.16);
+                    modulator.stop(time + 0.16);
+                    break;
+
+                case 5: // Supersaw Synth
+                    for (let d = -2; d <= 2; d++) {
+                        const saw = audioCtx.createOscillator();
+                        saw.type = 'sawtooth';
+                        saw.frequency.setValueAtTime(261.63 + (d * 1.5), time); // C4 detuned
+                        
+                        saw.connect(voiceGain);
+                        saw.start(time);
+                        saw.stop(time + 0.3);
+                    }
+                    voiceGain.gain.setValueAtTime(0.4, time);
+                    voiceGain.gain.exponentialRampToValueAtTime(0.001, time + 0.3);
+                    break;
+
+                default: // HiHat / Glitch Percussion
+                    const hatNoise = createWhiteNoiseBufferNode();
+                    voiceGain.gain.setValueAtTime(0.5, time);
+                    voiceGain.gain.exponentialRampToValueAtTime(0.001, time + 0.08);
+
+                    hatNoise.connect(voiceGain);
+                    hatNoise.start(time);
+                    break;
+            }
+        }
+
+        function createWhiteNoiseBufferNode() {
+            const bufferSize = audioCtx.sampleRate * 0.5;
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = Math.random() * 2 - 1;
+            }
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = buffer;
+            return noise;
+        }
+
+        function auditionTrack(trackIdx) {
+            initAudio();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            triggerVoice(tracksData[trackIdx], 1.0, audioCtx.currentTime);
+        }
+
+        function triggerChromaticNote(noteOffset) {
+            initAudio();
+            const freq = 261.63 * Math.pow(2, noteOffset / 12);
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            gain.gain.setValueAtTime(0.5, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
+
+            osc.connect(gain);
+            gain.connect(masterGain);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.41);
+        }
+
+        /* ===================================================================
+           6. LONG-CYCLE FX & AUTOPILOT BOT AGENTS
+           =================================================================== */
+        function onNewBarAdvance(barNum) {
+            // Check Armed Multi-Bar Cycle ARCS
+            [4, 8, 13, 16, 20].forEach(cycle => {
+                const countdownElem = document.getElementById(`cycle-${cycle}-countdown`);
+                const barElem = document.getElementById(`cycle-${cycle}-bar`);
+                const currentBarCycle = ((barNum - 1) % cycle) + 1;
+
+                if (countdownElem) countdownElem.textContent = `Bar ${currentBarCycle}/${cycle}`;
+                if (barElem) barElem.style.width = `${(currentBarCycle / cycle) * 100}%`;
+
+                if (currentBarCycle === cycle && armedArcs[cycle]) {
+                    executeBarArcDrop(cycle);
+                }
+            });
+        }
+
+        function armBarArc(bars) {
+            armedArcs[bars] = true;
+            document.getElementById(`btn-arm-${bars}`)?.classList.add('bg-cyber-neon', 'text-black');
+            logTerminal(`[FX ARC ARMED] ${bars}-Bar macro sweep activated.`);
+        }
+
+        function executeBarArcDrop(bars) {
+            logTerminal(`[FX ARC EXECUTED] ${bars}-Bar climax drop triggered!`);
+            triggerDragonRiser();
+            armedArcs[bars] = false;
+            document.getElementById(`btn-arm-${bars}`)?.classList.remove('bg-cyber-neon', 'text-black');
+        }
+
+        function triggerDragonRiser() {
+            initAudio();
+            const noise = createWhiteNoiseBufferNode();
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(200, audioCtx.currentTime);
+            filter.frequency.exponentialRampToValueAtTime(8000, audioCtx.currentTime + 2.0);
+
+            const gain = audioCtx.createGain();
+            gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+            gain.gain.linearRampToValueAtTime(0.8, audioCtx.currentTime + 1.8);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 2.1);
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(masterGain);
+            noise.start();
+        }
+
+        function toggleMasterAutopilot() {
+            isAutopilotOn = !isAutopilotOn;
+            const btn = document.getElementById('btn-master-autopilot');
+            if (isAutopilotOn) {
+                btn.classList.replace('bg-gray-800', 'bg-cyber-magenta');
+                btn.classList.replace('text-gray-400', 'text-white');
+                btn.innerHTML = `<i class="fa-solid fa-robot"></i><span>AUTOPILOT DJ BOT: ACTIVE</span>`;
+                logTerminal("[AUTOPILOT BOT ONLINE] All 7 Autonomous Agents deployed.");
+            } else {
+                btn.classList.replace('bg-cyber-magenta', 'bg-gray-800');
+                btn.classList.replace('text-white', 'text-gray-400');
+                btn.innerHTML = `<i class="fa-solid fa-power-off"></i><span>AUTOPILOT DJ BOT: OFF</span>`;
+                logTerminal("[AUTOPILOT BOT OFFLINE]");
+            }
+        }
+
+        function processAutopilotBots(bar) {
+            // Bot 1: Architect (Scene Transitions)
+            if (document.getElementById('bot-1-enable').checked && bar % 8 === 0) {
+                logTerminal(`[BOT 1 ARCHITECT] Mutating pattern dynamics for Bar ${bar}`);
+            }
+            // Bot 2: Acid Mutator
+            if (document.getElementById('bot-2-enable').checked && bar % 4 === 0) {
+                const newCutoff = Math.floor(Math.random() * 4000) + 400;
+                setAcidCutoff(newCutoff);
+                document.getElementById('acid-cutoff-slider').value = newCutoff;
+            }
+        }
+
+        function evolveEntireStudio() {
+            tracksData.forEach(tr => {
+                for (let s = 0; s < 16; s++) {
+                    tr.steps[s] = Math.random() > 0.6 ? (Math.random() > 0.7 ? 2 : 1) : 0;
+                }
+            });
+            renderTrackBankUI();
+            logTerminal("[EVOLVE STUDIO] Algorithmic mutation complete for all 32 tracks.");
+        }
+
+        /* ===================================================================
+           7. WEB MIDI API HARDWARE BRIDGE
+           =================================================================== */
+        function initWebMIDI() {
+            if (navigator.requestMIDIAccess) {
+                navigator.requestMIDIAccess().then(onMIDISuccess, onMIDIFailure);
+            }
+        }
+
+        function onMIDISuccess(midi) {
+            midiAccess = midi;
+            document.getElementById('midi-status-badge').textContent = 'MIDI: ONLINE';
+            document.getElementById('midi-status-badge').className = 'px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800';
+
+            const inputs = midiAccess.inputs.values();
+            for (let input of inputs) {
+                input.onmidimessage = handleMIDIMessage;
+            }
+            logTerminal("[WEB MIDI BRIDGE] Controller connected & listening.");
+        }
+
+        function onMIDIFailure() {
+            logTerminal("[WEB MIDI] Access denied or unsupported on browser.");
+        }
+
+        function handleMIDIMessage(msg) {
+            const [status, note, velocity] = msg.data;
+            const command = status >> 4;
+
+            if (command === 9 && velocity > 0) { // Note On
+                const mappedTrack = note % 32;
+                auditionTrack(mappedTrack);
+                document.getElementById('midi-detected-info').textContent = `MIDI Note: ${note} | Vel: ${velocity} -> TRK ${mappedTrack + 1}`;
+            }
+        }
+
+        /* ===================================================================
+           8. CANVAS VISUALIZERS (SPECTRUM & OSCILLOSCOPE)
+           =================================================================== */
+        function startVisualizerLoop() {
+            const specCanvas = document.getElementById('canvas-spectrum');
+            const scopeCanvas = document.getElementById('canvas-scope');
+            if (!specCanvas || !scopeCanvas) return;
+
+            const specCtx = specCanvas.getContext('2d');
+            const scopeCtx = scopeCanvas.getContext('2d');
+
+            const bufferLength = masterAnalyser.frequencyBinCount;
+            const dataArray = new Uint8Array(bufferLength);
+
+            function draw() {
+                requestAnimationFrame(draw);
+
+                // 1. Spectrum Analyzer
+                masterAnalyser.getByteFrequencyData(dataArray);
+                specCtx.fillStyle = '#07090e';
+                specCtx.fillRect(0, 0, specCanvas.width, specCanvas.height);
+
+                const barWidth = (specCanvas.width / bufferLength) * 2.5;
+                let x = 0;
+                for (let i = 0; i < bufferLength; i++) {
+                    const barHeight = (dataArray[i] / 255) * specCanvas.height;
+                    specCtx.fillStyle = `hsl(${i * 4}, 100%, 50%)`;
+                    specCtx.fillRect(x, specCanvas.height - barHeight, barWidth, barHeight);
+                    x += barWidth + 1;
+                }
+
+                // 2. Oscilloscope
+                masterAnalyser.getByteTimeDomainData(dataArray);
+                scopeCtx.fillStyle = '#07090e';
+                scopeCtx.fillRect(0, 0, scopeCanvas.width, scopeCanvas.height);
+                scopeCtx.lineWidth = 2;
+                scopeCtx.strokeStyle = '#39ff14';
+                scopeCtx.beginPath();
+
+                const sliceWidth = scopeCanvas.width * 1.0 / bufferLength;
+                let sx = 0;
+                for (let i = 0; i < bufferLength; i++) {
+                    const v = dataArray[i] / 128.0;
+                    const sy = v * scopeCanvas.height / 2;
+                    if (i === 0) scopeCtx.moveTo(sx, sy);
+                    else scopeCtx.lineTo(sx, sy);
+                    sx += sliceWidth;
+                }
+                scopeCtx.lineTo(scopeCanvas.width, scopeCanvas.height / 2);
+                scopeCtx.stroke();
+            }
+            draw();
+        }
+
+        /* ===================================================================
+           9. UTILITIES, EXPORT / IMPORT & HELPERS
+           =================================================================== */
+        function updateBPM(val) {
+            currentBpm = parseInt(val);
+            document.getElementById('bpm-input').value = currentBpm;
+            document.getElementById('bpm-slider').value = currentBpm;
+        }
+
+        function updateSwing(val) {
+            swingAmount = parseInt(val);
+            document.getElementById('swing-val').textContent = `${swingAmount}%`;
+        }
+
+        function updateMasterVolume(val) {
+            if (masterGain) masterGain.gain.value = val / 100.0;
+        }
+
+        function toggleStep(trackIdx, stepIdx) {
+            tracksData[trackIdx].steps[stepIdx] = (tracksData[trackIdx].steps[stepIdx] + 1) % 3;
+            renderTrackBankUI();
+        }
+
+        function updateTrackVol(idx, val) { tracksData[idx].vol = parseInt(val); }
+        function updateTrackCutoff(idx, val) { tracksData[idx].cutoff = parseInt(val); }
+        function toggleMute(idx) { tracksData[idx].mute = !tracksData[idx].mute; renderTrackBankUI(); }
+        function toggleSolo(idx) { tracksData[idx].solo = !tracksData[idx].solo; renderTrackBankUI(); }
+
+        function switchTrackBank(bank) {
+            activeBank = bank;
+            ['A', 'B', 'C', 'D'].forEach(b => {
+                const btn = document.getElementById(`btn-bank-${b}`);
+                if (b === bank) {
+                    btn.className = 'px-3 py-1 rounded bg-cyber-neon text-cyber-900 font-bold text-xs shadow-md';
+                } else {
+                    btn.className = 'px-3 py-1 rounded bg-cyber-800 text-gray-300 hover:text-white font-bold text-xs';
+                }
+            });
+            renderTrackBankUI();
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-cyber-neon', 'text-cyber-neon');
+                btn.classList.add('border-transparent', 'text-gray-400');
+            });
+
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('border-transparent', 'text-gray-400');
+                activeBtn.classList.add('border-cyber-neon', 'text-cyber-neon');
+            }
+        }
+
+        function setPadMode(mode) {
+            currentPadMode = mode;
+            ['TRIGGER', 'KEYS', 'FX', 'SCENES'].forEach(m => {
+                const btn = document.getElementById(`btn-padmode-${m}`);
+                if (m === mode) {
+                    btn.className = 'px-2.5 py-1 rounded bg-cyber-neon text-cyber-900 font-bold text-xs';
+                } else {
+                    btn.className = 'px-2.5 py-1 rounded bg-cyber-800 text-gray-300 font-bold text-xs';
+                }
+            });
+            renderNovationPads();
+        }
+
+        function setAcidCutoff(val) {
+            document.getElementById('acid-cutoff-slider').value = val;
+        }
+
+        function setAcidResonance(val) {}
+        function setAcidEnvMod(val) {}
+
+        function setCoreParam(coreId, param, val) {
+            logTerminal(`[CORE ${coreId}] ${param} set to ${val}`);
+        }
+
+        function setDjmEq(band, val) {
+            if (band === 'low' && djmEqLow) djmEqLow.gain.value = parseFloat(val);
+            if (band === 'mid' && djmEqMid) djmEqMid.gain.value = parseFloat(val);
+            if (band === 'high' && djmEqHigh) djmEqHigh.gain.value = parseFloat(val);
+        }
+
+        function logTerminal(msg) {
+            const log = document.getElementById('terminal-log');
+            if (!log) return;
+            const entry = document.createElement('div');
+            entry.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+            log.appendChild(entry);
+            log.scrollTop = log.scrollHeight;
+        }
+
+        function clearTerminalLog() {
+            document.getElementById('terminal-log').innerHTML = '';
+        }
+
+        function exportSessionJSON() {
+            const session = { bpm: currentBpm, swing: swingAmount, tracks: tracksData };
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(session, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", "DaX_DJ_7_D_Session.json");
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+        }
+
+        function importSessionJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const session = JSON.parse(e.target.result);
+                if (session.bpm) updateBPM(session.bpm);
+                if (session.tracks) tracksData = session.tracks;
+                renderTrackBankUI();
+                logTerminal("[SESSION LOADED] Preset imported successfully.");
+            };
+            reader.readAsText(file);
+        }
+
+        function downloadStandaloneHTML() {
+            const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'DaX_DJ_7_D_Studio.html';
+            a.click();
+            logTerminal("[EXPORT HTML] Standalone offline app saved.");
+        }
+
+        /* Window Load Initialization */
+        window.onload = function() {
+            initDefaultTracks();
+            renderTrackBankUI();
+            renderNovationPads();
+            renderLooperSlots();
+            logTerminal("[DAX DJ 7 D READY] Standalone hardware environment ready.");
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DaX // NOVATION USB-C MIDI FIX & 24 PPQN SYNC BRIDGE</title>
+<style>
+  :root { --bg: #070a10; --panel: #101624; --border: #25324c; --cyan: #00f0ff; --green: #00e676; --pink: #ff0055; --amber: #ffab00; --text: #e6edf3; --muted: #8b949e; }
+  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; font-size: 13px; }
+  .wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  header { background: #101624; border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  h1 { margin: 0; font-size: 1.1rem; color: var(--cyan); }
+  .pill { padding: 4px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: bold; border: 1px solid var(--amber); color: var(--amber); background: rgba(255,171,0,0.12); }
+  .pill.ok { border-color: var(--green); color: var(--green); background: rgba(0,230,118,0.12); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 850px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .card h2 { margin: 0; font-size: 0.9rem; color: var(--cyan); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  button { background: #1c263b; color: #fff; border: 1px solid var(--border); padding: 9px 13px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+  button:hover { border-color: var(--cyan); }
+  button.primary { background: var(--cyan); color: #000; border: none; }
+  button.ok { background: var(--green); color: #000; border: none; }
+  button.stop { background: var(--pink); color: #fff; border: none; }
+  select, input { width: 100%; background: #080c14; border: 1px solid var(--border); color: #fff; padding: 7px 9px; border-radius: 6px; }
+  label { font-size: 0.75rem; color: var(--muted); display: block; margin-bottom: 3px; }
+  .pads { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
+  .pad { aspect-ratio: 1; background: #162033; border: 1px solid #2b3c5c; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: bold; cursor: pointer; user-select: none; }
+  .pad.lit { background: var(--cyan); color: #000; border-color: #fff; }
+  .console { background: #04060a; border: 1px solid var(--border); border-radius: 6px; padding: 10px; height: 210px; overflow-y: auto; font-family: monospace; font-size: 0.76rem; color: #7ee787; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>DaX // NOVATION CIRCUIT RHYTHM — USB-C MIDI FIX & 24 PPQN SYNC</h1>
+      <small style="color:var(--muted)">Hot-Plug Auto-Reconnect • MIDI Clock Out (0xF8) • Start/Stop (0xFA/0xFC) • LED Pad Feedback • CC Monitor</small>
+    </div>
+    <span class="pill" id="connBadge">NIEPOŁĄCZONY</span>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1. Połączenie USB-C & Wybór Portów Novation</h2>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="primary" onclick="initMidiFix(true)">🔌 AUTO-CONNECT NOVATION (USB-C)</button>
+        <button onclick="testLedSweep()">💡 TEST LED PADÓW (4×8)</button>
+      </div>
+      <div>
+        <label>Wejście MIDI (IN — z Novation do DaX)</label>
+        <select id="midiInSelect" onchange="bindSelectedPorts()"></select>
+      </div>
+      <div>
+        <label>Wyjście MIDI (OUT — Zegar 24 PPQN & LED do Novation)</label>
+        <select id="midiOutSelect" onchange="bindSelectedPorts()"></select>
+      </div>
+      <div style="display:flex; gap:8px; align-items:flex-end;">
+        <div style="flex:1;">
+          <label>BPM Sync (24 PPQN Clock Out): <strong id="bpmLabel">132</strong></label>
+          <input type="range" id="bpmRange" min="70" max="180" value="132" oninput="updateBpm(this.value)">
+        </div>
+        <button class="ok" id="btnClock" onclick="toggleClock()">▶ START CLOCK</button>
+        <button class="stop" onclick="stopClock()">■ STOP</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Matryca Padów Novation 4×8 (Dwukierunkowa)</h2>
+      <div class="pads" id="padGrid"></div>
+      <div style="font-size:0.75rem; color:var(--muted);">Kliknij pad powyżej aby wysłać MIDI Note + zapalić LED na Novation, albo naciśnij pad na sprzęcie, aby zobaczyć reakcję poniżej.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. Monitor MIDI USB-C (Diagnostyka w czasie rzeczywistym)</h2>
+    <div class="console" id="midiLog">[READY] Podłącz Novation Circuit Rhythm kablem USB-C (z transmisją danych) i kliknij AUTO-CONNECT NOVATION.
+[TIP] Jeśli przeglądarka blokuje MIDI, uruchom przez RUN_NOVATION_FIX.bat (localhost) zamiast bezpośrednio z pliku.</div>
+  </div>
+</div>
+
+<script>
+let midiAccess = null;
+let activeIn = null;
+let activeOut = null;
+let bpm = 132;
+let clockTimer = null;
+let audioCtx = null;
+
+function log(msg) {
+  const el = document.getElementById('midiLog');
+  el.textContent += "\n" + msg;
+  el.scrollTop = el.scrollHeight;
+}
+
+function beep(note) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.frequency.value = 440 * Math.pow(2, (note - 69) / 12);
+    g.gain.setValueAtTime(0.15, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
+    osc.connect(g); g.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + 0.13);
+  } catch (e) {}
+}
+
+function buildPads() {
+  const g = document.getElementById('padGrid');
+  g.innerHTML = '';
+  for (let i = 0; i < 32; i++) {
+    const d = document.createElement('div');
+    d.className = 'pad';
+    d.id = 'pad-' + i;
+    d.textContent = 'P' + (i + 1);
+    d.onmousedown = () => {
+      const note = 36 + i;
+      flashPad(i);
+      beep(note);
+      if (activeOut) {
+        activeOut.send([0x90, note, 127]);
+        setTimeout(() => activeOut && activeOut.send([0x80, note, 0]), 150);
+        log(`[OUT] Note ON ${note} (Pad ${i + 1}) -> ${activeOut.name}`);
+      }
+    };
+    g.appendChild(d);
+  }
+}
+
+function flashPad(idx) {
+  const el = document.getElementById('pad-' + idx);
+  if (!el) return;
+  el.classList.add('lit');
+  setTimeout(() => el.classList.remove('lit'), 160);
+}
+
+async function initMidiFix(trySysex) {
+  if (!navigator.requestMIDIAccess) {
+    log('[BŁĄD] Twoja przeglądarka nie obsługuje Web MIDI API. Użyj Google Chrome lub Microsoft Edge.');
+    return;
+  }
+  try {
+    midiAccess = await navigator.requestMIDIAccess({ sysex: trySysex });
+  } catch (e) {
+    log('[INFO] SysEx odrzucony, przełączam na standardowy tryb MIDI...');
+    try {
+      midiAccess = await navigator.requestMIDIAccess({ sysex: false });
+    } catch (e2) {
+      log('[BŁĄD] Brak dostępu do MIDI: ' + e2.message);
+      return;
+    }
+  }
+  midiAccess.onstatechange = (ev) => {
+    log(`[USB-C HOT-PLUG] ${ev.port.name} (${ev.port.type}) -> ${ev.port.state}`);
+    populatePorts();
+  };
+  populatePorts();
+}
+
+function populatePorts() {
+  const inSel = document.getElementById('midiInSelect');
+  const outSel = document.getElementById('midiOutSelect');
+  inSel.innerHTML = '';
+  outSel.innerHTML = '';
+
+  const inputs = Array.from(midiAccess.inputs.values());
+  const outputs = Array.from(midiAccess.outputs.values());
+
+  inputs.forEach((p, idx) => {
+    const opt = new Option(`${p.name} [${p.state}]`, p.id);
+    if (/novation|circuit|rhythm/i.test(p.name)) opt.selected = true;
+    inSel.add(opt);
+  });
+  outputs.forEach((p, idx) => {
+    const opt = new Option(`${p.name} [${p.state}]`, p.id);
+    if (/novation|circuit|rhythm/i.test(p.name)) opt.selected = true;
+    outSel.add(opt);
+  });
+
+  if (inputs.length === 0 && outputs.length === 0) {
+    document.getElementById('connBadge').textContent = 'BRAK URZĄDZEŃ USB-C';
+    document.getElementById('connBadge').className = 'pill';
+    log('[WARN] Nie wykryto żadnych urządzeń MIDI! Sprawdź kabel USB-C (czy przesyła dane) i zamknij inne DAW/Novation Components.');
+    return;
+  }
+  bindSelectedPorts();
+}
+
+function bindSelectedPorts() {
+  if (!midiAccess) return;
+  if (activeIn) activeIn.onmidimessage = null;
+  const inId = document.getElementById('midiInSelect').value;
+  const outId = document.getElementById('midiOutSelect').value;
+  activeIn = midiAccess.inputs.get(inId) || null;
+  activeOut = midiAccess.outputs.get(outId) || null;
+
+  if (activeIn) {
+    activeIn.onmidimessage = (e) => {
+      const [status, d1, d2] = e.data;
+      const cmd = status & 0xf0;
+      if (cmd === 0x90 && d2 > 0) {
+        const padIdx = Math.abs(d1 - 36) % 32;
+        flashPad(padIdx);
+        beep(d1);
+        log(`[IN] PAD/NOTE ON ch=${(status & 0x0f)+1} note=${d1} vel=${d2}`);
+      } else if (cmd === 0xB0) {
+        log(`[IN] KNOB/FADER CC#${d1} = ${d2}`);
+      }
+    };
+  }
+
+  const badge = document.getElementById('connBadge');
+  badge.textContent = `POŁĄCZONO: ${activeIn ? activeIn.name : (activeOut ? activeOut.name : 'OK')}`;
+  badge.className = 'pill ok';
+  log(`[OK] Aktywne porty -> IN: ${activeIn ? activeIn.name : 'brak'} | OUT: ${activeOut ? activeOut.name : 'brak'}`);
+}
+
+function updateBpm(v) {
+  bpm = Number(v);
+  document.getElementById('bpmLabel').textContent = bpm;
+  if (clockTimer) { stopClock(true); toggleClock(); }
+}
+
+function toggleClock() {
+  if (!activeOut) { log('[WARN] Najpierw połącz wyjście MIDI OUT (Novation).'); return; }
+  if (clockTimer) { stopClock(); return; }
+  activeOut.send([0xFA]); // MIDI Start
+  const tickMs = (60000 / bpm) / 24;
+  clockTimer = setInterval(() => { if (activeOut) activeOut.send([0xF8]); }, tickMs);
+  document.getElementById('btnClock').textContent = '⏸ CLOCK ON';
+  log(`[SYNC] Wysłano MIDI Start (0xFA) + Clock 24 PPQN @ ${bpm} BPM.`);
+}
+
+function stopClock(silent = false) {
+  if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
+  if (activeOut && !silent) activeOut.send([0xFC]); // MIDI Stop
+  document.getElementById('btnClock').textContent = '▶ START CLOCK';
+  if (!silent) log('[SYNC] Wysłano MIDI Stop (0xFC).');
+}
+
+function testLedSweep() {
+  if (!activeOut) { log('[WARN] Brak podłączonego wyjścia MIDI OUT.'); return; }
+  log('[TEST] Wysyłanie fali LED na pady 1-32...');
+  for (let i = 0; i < 32; i++) {
+    setTimeout(() => {
+      flashPad(i);
+      activeOut.send([0x90, 36 + i, 127]);
+      setTimeout(() => activeOut && activeOut.send([0x80, 36 + i, 0]), 120);
+    }, i * 35);
+  }
+}
+
+buildPads();
+</script>
+</body>
+</html>
